@@ -1,0 +1,42 @@
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+const nodes=new Map(),storage=new Map(),listeners={};
+const doc={querySelector:s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:"",classList:{toggle(){}},textContent:"",hidden:false});return nodes.get(s)},querySelectorAll:()=>[],addEventListener:(name,fn)=>listeners[name]=fn};
+const ctx=vm.createContext({document:doc,window:{NP_CONFIG:{},scrollTo(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},structuredClone,crypto:crypto.webcrypto,FormData:function(form){return Object.entries(form.fields)},console,location:{href:"http://localhost/"}});
+vm.runInContext(fs.readFileSync(__dirname+"/app.js","utf8"),ctx);
+const run=x=>vm.runInContext(x,ctx);
+(async()=>{
+ await run(`(async()=>{await refresh();await update("demo-admin");await refresh();render()})()`);
+ assert.match(nodes.get("#content").innerHTML,/name="prizeCount"/);
+ assert.match(nodes.get("#content").innerHTML,/name="prize_3"/);
+ assert.match(nodes.get("#content").innerHTML,/value="16" selected/);
+ await run(`(async()=>{await submit({dataset:{form:"create"},fields:{title:"Test tournament",kit:"Axe",size:"2",capacity:"8",start:"2027-01-01T12:00",servers:"Feelz, Aormio",prizeCount:"4",prize_1:"1000",prize_2:"600",prize_3:"400",prize_4:"200"}});await refresh()})()`);
+ assert.equal(run('prizeText(tour[0]).replace(/\\s/g,"")'),"2200₽");
+ assert.equal(run("prizePlaces(tour[0]).length"),4);
+ assert.match(run("detail(tour[0])"),/4 место/);
+ assert.match(run("detail(tour[0])"),/Общий призовой фонд/);
+ await run(`(async()=>{await update("edit-prizes","vanilla");render();})()`);
+ assert.match(nodes.get("#content").innerHTML,/Редактировать призовые/);
+ assert.match(nodes.get("#content").innerHTML,/value="1000"/);
+ await run(`(async()=>{await submit({dataset:{form:"edit-prizes",id:"vanilla"},fields:{prizeCount:"2",prize_1:"1500",prize_2:"500"}});await refresh()})()`);
+ assert.equal(run('prizePlaces(getT("vanilla")).length'),2);
+ assert.equal(run('prizeText(getT("vanilla")).replace(/\\s/g,"")'),"2000₽");
+ assert.equal(run("prizeText({prize:'1500'}).replace(/\\s/g,'')"),"1500₽");
+ assert.equal(run("prizeText({prize:'[]'})"),"Без призового фонда");
+ for(const id of ["op","beast"]){
+  const html=run(`bracket(getT("${id}"))`);
+  assert.equal((html.match(/class="archive-match"/g)||[]).length,16);
+  assert.equal((html.match(/class="podium-place/g)||[]).length,3);
+  assert.match(html,/Победители турнира/);
+  assert.match(html,/1\/8 финала/);
+  assert.match(html,/₽/);
+ }
+ assert.match(run('bracket(getT("beast"))'),/Неизвестно/);
+ assert.match(run('bracket(getT("op"))'),/Opasniy_Troll/);
+ assert.match(run('bracket(getT("op"))'),/Evil_Prime_Loki/);
+ await run(`(async()=>{await update("start","test");await refresh();for(const r of [1,2,0])for(const m of db.matches.filter(m=>m.round===r))await submit({dataset:{form:"score",id:m.id},fields:{a:4,b:1}});await refresh()})()`);
+ assert.equal(run('getT("test").status'),"completed");assert.match(run('bracket(getT("test"))'),/Победители турнира/);
+ await run('update("page","home")');assert.equal(run('page'),"home");
+ assert.equal(run('esc("<script>")'),"&lt;script&gt;");
+ assert.equal(JSON.parse(storage.get("np-safe-demo-1")).tour[0].prizes.length,4);
+ console.log('PASS: prize editor defaults, four-place ruble budget, persisted allocation, archive OP/BEAST with 16 matches each and podiums, unknown data, live podium after completion, logo navigation and escaping');
+})().catch(e=>{console.error(e);process.exit(1)});
