@@ -154,8 +154,8 @@ async function query(q){let {data,error}=await q;if(error)throw Error(error.mess
 async function rpc(name,args={}){return query(api.rpc("np_"+name,args))}
 async function refresh(){
  if(demo){tour=db.tour;entries=admin()?db.entries:db.entries.filter(own);matches=db.matches;reports=admin()?db.reports:db.reports.filter(r=>r.reporter===user?.id);news=db.news;counts={};db.entries.filter(e=>e.state!=="declined").forEach(e=>counts[e.tournament_id]=(counts[e.tournament_id]||0)+1);return}
- const [ts,ms,ns,settings]=await Promise.all([query(api.from("np_tournaments").select("*").order("starts_at",{ascending:false,nullsFirst:false})),query(api.from("np_matches").select("*")),query(api.from("np_announcements").select("*").order("created_at",{ascending:false})),query(api.from("np_settings").select("registration_enabled").eq("single_row",true).single())]);
- tour=ts;matches=ms;news=ns;registrationEnabled=settings.registration_enabled===true&&Boolean(captchaKey());counts=Object.fromEntries((await rpc("counts")).map(x=>[x.tournament_id,Number(x.used)]));
+ const [ts,ms,ns,settings,usedCounts]=await Promise.all([query(api.from("np_tournaments").select("*").order("starts_at",{ascending:false,nullsFirst:false})),query(api.from("np_matches").select("*")),query(api.from("np_announcements").select("*").order("created_at",{ascending:false})),query(api.from("np_settings").select("registration_enabled").eq("single_row",true).single()),rpc("counts")]);
+ tour=ts;matches=ms;news=ns;registrationEnabled=settings.registration_enabled===true&&Boolean(captchaKey());counts=Object.fromEntries(usedCounts.map(x=>[x.tournament_id,Number(x.used)]));
  await loadAuthState();audit=admin()?await query(api.from("np_audit").select("action,target,created_at").order("created_at",{ascending:false}).limit(20)):[];
 }
 function cards(ts){return ts.length?`<div class="cards">${ts.map(t=>`<article class="card"><span class="tag ${t.status==="open"?"live":""}">${esc(stages[t.status])}</span><div class="kitlogo">${esc(t.kit.slice(0,5))}</div><h3>${esc(t.title)}</h3><div class="sub">${t.team_size}×${t.team_size} · ${esc(prizeText(t))}</div><div class="progress"><span style="width:${Math.min(100,historicalCount(t)/t.capacity*100)}%"></span></div><div class="sub">${historicalCount(t)}/${t.capacity} ${t.team_size===2?"команд":"игроков"}</div><div class="cardfoot">${esc(eventDate(t))}${btn("Подробнее","detail",t.id)}</div></article>`).join("")}</div>`:`<div class="empty">Турниров в этой категории пока нет.</div>`}
@@ -211,9 +211,9 @@ async function init(){
    api=window.supabase.createClient(c.url,c.publishableKey,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
    // Event callbacks must not await other Auth methods synchronously.
    api.auth.onAuthStateChange((event,session)=>{const priorId=user?.id;user=session?.user||null;if(priorId!==user?.id){pendingFactor=null;role=null;assurance=null;}if(event==="PASSWORD_RECOVERY"){recovery=true;page="account"}if(remoteReady&&(event==="PASSWORD_RECOVERY"||event==="SIGNED_OUT"||event==="MFA_CHALLENGE_VERIFIED"))setTimeout(()=>run(async()=>{}),0);});
-   const session=await withTimeout(query(api.auth.getSession()),10000,"Session timeout");user=session.session?.user||null;
+   const session=await withTimeout(query(api.auth.getSession()),30000,"Session timeout");user=session.session?.user||null;
    if(user&&new URLSearchParams(location.search).get("recover")==="1"){recovery=true;page="account";}
-   stage="Получение данных из базы";await withTimeout(refresh(),12000,"Database timeout");remoteReady=true;render();
+   stage="Получение данных из базы";$("#mode").textContent="Получаем данные из Supabase… Это может занять до минуты.";await withTimeout(refresh(),60000,"Database timeout");remoteReady=true;render();
    // Only refresh non-form views automatically. Never erase a form being filled.
    setInterval(()=>{if(!busy&&document.visibilityState==="visible"&&["home","tournaments","news"].includes(page))run(async()=>{});},30000);
    return;
