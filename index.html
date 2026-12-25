@@ -558,6 +558,7 @@ function loadPrivateView(){
  profileStatus="checking";task("Игровой профиль",api.from("np_profiles").select("*").eq("id",identity).maybeSingle(),v=>{profile=v;profileStatus="ready"},()=>{profileStatus="error"},["account","detail"]);}
  if(profileStatus==="ready"&&profile?.nick&&teamStatus==="idle"&&["account","detail"].includes(page)){
  teamStatus="checking";task("Команды",api.rpc("np_team_action",{p_action:"list"}),v=>{myTeams=Array.isArray(v)?v:[];teamStatus="ready"},()=>{myTeams=[];teamStatus="error"},["account","detail"]);}
+ if(page==="account"&&profileStatus==="ready"&&profile?.nick)loadAppearance();
  if(privateStatus==="idle"&&["account","admin","detail","bracket"].includes(page)){
  privateStatus="checking";task("Заявки",api.from("np_entries").select("*"),v=>{entries=v;privateStatus="ready"},()=>{privateStatus="error"},["account","admin","detail","bracket"]);}
  if(admin()&&reportsStatus==="idle"&&page==="bracket"){
@@ -857,9 +858,37 @@ document.addEventListener("keydown",e=>{const b=e.target.closest?.("[data-medal-
 
 /* Enhancements use the site's existing public match results and checked account state. */
 const profilePalettes=Object.freeze({amethyst:{label:"Аметист",color:"#b49afa"},emerald:{label:"Изумруд",color:"#5adab8"},ember:{label:"Закат",color:"#f3a674"},ice:{label:"Лёд",color:"#86baff"}});
-function appearanceKey(){return "np-profile-look-v1:"+String(user?.id||"guest")}
-function getAppearance(){try{const p=JSON.parse(localStorage.getItem(appearanceKey())||"{}");return {palette:Object.hasOwn(profilePalettes,p.palette)?p.palette:"amethyst",skin:typeof p.skin==="string"&&p.skin.length<130000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(p.skin)?p.skin:""}}catch{return {palette:"amethyst",skin:""}}}
-function saveAppearance(p){try{localStorage.setItem(appearanceKey(),JSON.stringify(p));return true}catch{msg("Не удалось сохранить оформление в этом браузере",true);return false}}
+/* Cache only for fast preview; the confirmed account row is authoritative. */
+let lookState={owner:null,value:null,loaded:false,reading:false,writing:false,revision:0,lastAttempt:0};
+function appearanceKey(identity=user?.id){return "np-profile-look-v1:"+String(identity||"guest")}
+function normalAppearance(p){return {palette:Object.hasOwn(profilePalettes,p?.palette)?p.palette:"amethyst",skin:typeof p?.skin==="string"&&p.skin.length<130000&&/^data:image\/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABA[A-Za-z0-9+/]*={0,2}$/.test(p.skin)?p.skin:""}}
+function localAppearance(identity=user?.id){try{return normalAppearance(JSON.parse(localStorage.getItem(appearanceKey(identity))||"{}"))}catch{return normalAppearance(null)}}
+function currentLook(){const identity=user?.id||null;if(lookState.owner!==identity)lookState={owner:identity,value:null,loaded:false,reading:false,writing:false,revision:0,lastAttempt:0};return lookState}
+function getAppearance(){return currentLook().value||localAppearance()}
+function acceptAppearance(state,p){if(state!==currentLook()||!user||state.owner!==user.id)return false;const before=getAppearance(),next=normalAppearance(p);state.value=next;state.loaded=true;try{localStorage.setItem(appearanceKey(state.owner),JSON.stringify(next))}catch{}if(before.palette!==next.palette||before.skin!==next.skin)redrawAppearance();return true}
+async function loadAppearance(force=false){
+ if(demo||offline||!remoteReady||!user||authStatus!=="ready"||profileStatus!=="ready"||!profile?.nick||page!=="account")return;
+ const state=currentLook();if(state.reading||state.writing||(!force&&(state.loaded||Date.now()-state.lastAttempt<3000)))return;
+ state.reading=true;state.lastAttempt=Date.now();const revision=state.revision;
+ const fresh=()=>state===currentLook()&&state.revision===revision&&!state.writing;
+ try{
+  let row=await readData("Оформление",api.from("np_profile_appearance").select("palette,skin,updated_at").eq("user_id",state.owner).maybeSingle());
+  if(!fresh())return;
+  if(!row){const previous=localAppearance(state.owner);if(previous.palette!=="amethyst"||previous.skin){row=await rpc("save_appearance",{p_palette:previous.palette,p_skin:previous.skin,p_import:true});if(!fresh())return;}}
+  acceptAppearance(state,row||normalAppearance(null));
+ }catch(e){if(fresh())console.warn("NullPoints appearance sync:",e?.message)}finally{state.reading=false}
+}
+async function saveAppearance(patch){
+ if(!user)return false;const state=currentLook();
+ if(state.writing){msg("Оформление ещё сохраняется. Подожди немного.");return false;}
+ const values=normalAppearance({...getAppearance(),...patch});
+ if(demo)return acceptAppearance(state,values);
+ if(offline||!remoteReady||authStatus!=="ready"||!profile?.nick){msg("Сначала подключись к аккаунту, чтобы сохранить оформление на всех устройствах.",true);return false;}
+ const args={p_import:false};if(Object.hasOwn(patch,"palette"))args.p_palette=values.palette;if(Object.hasOwn(patch,"skin"))args.p_skin=values.skin;
+ state.writing=true;state.revision++;
+ try{const row=await rpc("save_appearance",args);if(!row||typeof row.palette!=="string")throw Error("База не подтвердила сохранение оформления");return acceptAppearance(state,row)}catch(e){if(state===currentLook())msg(e.message||"Не удалось синхронизировать оформление",true);return false}finally{state.writing=false;state.lastAttempt=Date.now()}
+}
+
 const skinUV={
  head:[[8,8,8,8],[24,8,8,8],[16,8,8,8],[0,8,8,8],[8,0,8,8],[16,0,8,8]],
  torso:[[20,20,8,12],[32,20,8,12],[28,20,4,12],[16,20,4,12],[20,16,8,4],[28,16,8,4]],
@@ -869,9 +898,9 @@ const skinUV={
  "leg-right":[[20,52,4,12],[28,52,4,12],[24,52,4,12],[16,52,4,12],[20,48,4,4],[24,48,4,4]]
 };
 function skinBlock(kind){return '<span class="voxel-part voxel-'+kind+'">'+["front","back","left","right","top","bottom"].map((face,i)=>{const [x,y,w,h]=skinUV[kind][i];return '<span class="voxel-face voxel-'+face+'" style="--texture-size:'+(6400/w)+'% '+(6400/h)+'%;--texture-position:'+(100*x/(64-w))+'% '+(100*y/(64-h))+'%">'+(kind==="head"&&face==="front"?"<i></i><i></i>":"")+'</span>'}).join("")+"</span>"}
-function profileBanner(){const a=getAppearance(),nick=profile?.nick||"Игровой профиль";return `<section class="profile-custom" data-palette="${a.palette}"><div class="profile-side"><span class="profile-role">${admin()?"Администратор":staff()?"Требуется 2FA":"Игрок NullPoints"}</span><h2>${esc(nick)}</h2><p>Личный профиль</p><span class="profile-label">Цвет оформления</span><div class="palette-picker">${Object.entries(profilePalettes).map(([v,p])=>`<button type="button" data-profile-color="${v}" style="--swatch:${p.color}" aria-pressed="${v===a.palette}" aria-label="${p.label}" title="${p.label}">${v===a.palette?"✓":""}</button>`).join("")}</div><div class="profile-actions">${staff()?btn("Админ-панель →","page","admin","primary"):""}<label class="skin-upload">Загрузить скин<input type="file" accept="image/png" aria-label="Загрузить собственный PNG-скин 64 на 64" data-skin-upload></label>${a.skin?'<button class="secondary" type="button" data-reset-skin>Сбросить скин</button>':""}</div><p style="font-size:11px;margin:9px 0 0">Скин подбирается по Minecraft-нику. Свой PNG и оформление — только на этом устройстве.</p></div><div class="profile-figure">${playerFigureHTML(profile?.nick,"profile",a.skin)}<small>↔ Поверни фигурку</small></div></section>`;}
+function profileBanner(){const a=getAppearance(),nick=profile?.nick||"Игровой профиль";return `<section class="profile-custom" data-palette="${a.palette}"><div class="profile-side"><span class="profile-role">${admin()?"Администратор":staff()?"Требуется 2FA":"Игрок NullPoints"}</span><h2>${esc(nick)}</h2><p>Личный профиль</p><span class="profile-label">Цвет оформления</span><div class="palette-picker">${Object.entries(profilePalettes).map(([v,p])=>`<button type="button" data-profile-color="${v}" style="--swatch:${p.color}" aria-pressed="${v===a.palette}" aria-label="${p.label}" title="${p.label}">${v===a.palette?"✓":""}</button>`).join("")}</div><div class="profile-actions">${staff()?btn("Админ-панель →","page","admin","primary"):""}<label class="skin-upload">Загрузить скин<input type="file" accept="image/png" aria-label="Загрузить собственный PNG-скин 64 на 64" data-skin-upload></label>${a.skin?'<button class="secondary" type="button" data-reset-skin>Сбросить скин</button>':""}</div><p style="font-size:11px;margin:9px 0 0">Скин подбирается по Minecraft-нику. Свой PNG и цвет сохраняются в аккаунте и доступны на других устройствах.</p></div><div class="profile-figure">${playerFigureHTML(profile?.nick,"profile",a.skin)}<small>↔ Поверни фигурку</small></div></section>`;}
 function redrawAppearance(){const el=$("#content .profile-custom");if(el){el.outerHTML=profileBanner();hydratePlayerSkins()}}
-async function uploadSkin(file){if(!user||!file)return;const identity=user.id;if(file.type!=="image/png"||file.size>512000){msg("Выбери PNG-скин размером до 500 КБ",true);return}let url;try{url=URL.createObjectURL(file);const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});if(img.naturalWidth!==64||img.naturalHeight!==64)throw Error("Нужен скин PNG 64×64");if(user?.id!==identity)return;const canvas=document.createElement("canvas");canvas.width=canvas.height=64;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0);if(saveAppearance({...getAppearance(),skin:canvas.toDataURL("image/png")})){redrawAppearance();msg("Скин установлен")}}catch(e){if(user?.id===identity)msg(e.message||"Не удалось открыть скин",true)}finally{if(url)URL.revokeObjectURL(url)}}
+async function uploadSkin(file){if(!user||!file)return;const identity=user.id;if(file.type!=="image/png"||file.size>512000){msg("Выбери PNG-скин размером до 500 КБ",true);return}let url;try{url=URL.createObjectURL(file);const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});if(img.naturalWidth!==64||img.naturalHeight!==64)throw Error("Нужен скин PNG 64×64");if(user?.id!==identity)return;const canvas=document.createElement("canvas");canvas.width=canvas.height=64;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0);if(await saveAppearance({skin:canvas.toDataURL("image/png")})){msg("Скин сохранён в аккаунте")}}catch(e){if(user?.id===identity)msg(e.message||"Не удалось открыть скин",true)}finally{if(url)URL.revokeObjectURL(url)}}
 
 function rankNicknames(label){return String(label||"").split(/\s*\+\s*/).filter(n=>/^[A-Za-z0-9_]{3,16}$/.test(n))}
 function liveFinal(t,ms=matches.filter(m=>m.tournament_id===t.id)){const finalRound=Math.max(0,...ms.map(m=>Number(m.round)||0));return finalRound>0?ms.find(m=>Number(m.round)===finalRound&&m.a&&m.b&&m.a!==m.b&&[m.a,m.b].includes(m.winner)):null}
@@ -1036,7 +1065,7 @@ function installShortcut(){if(window.matchMedia?.("(display-mode: standalone)").
 window.addEventListener?.("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
 window.addEventListener?.("appinstalled",()=>{installPrompt=null;msg("NullPoints установлен")});
 async function installApp(){if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt()}catch{const help=$("#install-help");if(help)help.hidden=false}}else{const help=$("#install-help");if(help)help.hidden=!help.hidden}}
-document.addEventListener("click",e=>{const b=e.target.closest?.("button");if(!b)return;if(b.dataset.profileColor&&user&&Object.hasOwn(profilePalettes,b.dataset.profileColor)){if(saveAppearance({...getAppearance(),palette:b.dataset.profileColor}))redrawAppearance();return}if(b.hasAttribute("data-reset-skin")&&user){if(saveAppearance({...getAppearance(),skin:""}))redrawAppearance();return}if(b.hasAttribute("data-install-app")){installApp();return}const w=b.closest(".bracket-workspace");if(!w)return;if(b.dataset.zoom){const board=w.querySelector(".bracket-board"),z=Number(board.style.zoom)||1;applyZoom(w,b.dataset.zoom==="reset"?1:z+(b.dataset.zoom==="in"?.15:-.15));return}if(b.hasAttribute("data-path-toggle")){const hidden=w.classList.toggle("no-path");b.setAttribute("aria-pressed",String(!hidden))}});
+document.addEventListener("click",e=>{const b=e.target.closest?.("button");if(!b)return;if(b.dataset.profileColor&&user&&Object.hasOwn(profilePalettes,b.dataset.profileColor)){saveAppearance({palette:b.dataset.profileColor}).then(ok=>{if(ok)msg("Оформление сохранено")});return}if(b.hasAttribute("data-reset-skin")&&user){saveAppearance({skin:""}).then(ok=>{if(ok)msg("Скин сброшен на всех устройствах")});return}if(b.hasAttribute("data-install-app")){installApp();return}const w=b.closest(".bracket-workspace");if(!w)return;if(b.dataset.zoom){const board=w.querySelector(".bracket-board"),z=Number(board.style.zoom)||1;applyZoom(w,b.dataset.zoom==="reset"?1:z+(b.dataset.zoom==="in"?.15:-.15));return}if(b.hasAttribute("data-path-toggle")){const hidden=w.classList.toggle("no-path");b.setAttribute("aria-pressed",String(!hidden))}});
 document.addEventListener("change",e=>{if(e.target.matches?.("[data-skin-upload]"))uploadSkin(e.target.files?.[0])});
 
 /* Retry read-only public requests, never repeat writes or 2FA automatically. */
@@ -1113,6 +1142,41 @@ async function updateTeam(action,id){
  await rpc("team_action",{p_action:action.slice(5),p_team:team,p_value:target||null});
  msg({"team-accept":"Приглашение принято","team-leave":"Ты покинул команду или отклонил приглашение","team-kick":"Игрок удалён из состава","team-disband":"Команда распущена"}[action]);return true;
 }
+
+
+/* Lightweight background refresh. No loading screen, no re-render over edited forms. */
+let sharedSyncRunning=false,sharedSyncAt=0,sharedRenderPending=false;
+const syncSignature=(rows,key="id")=>JSON.stringify([...rows].sort((a,b)=>String(a[key]||"").localeCompare(String(b[key]||""))));
+async function syncSharedState(){
+ if(demo||offline||!remoteReady||!publicApi||publicStatus!=="ready"||publicPending||busy||document.hidden||window.navigator?.onLine===false||sharedSyncRunning||Date.now()-sharedSyncAt<1500)return;
+ sharedSyncAt=Date.now();sharedSyncRunning=true;
+ const stamp=countsEpoch,identity=user?.id,authStamp=authEpoch,view=page;
+ const valid=()=>stamp===countsEpoch&&!offline&&!busy&&publicStatus==="ready";
+ const ownValid=()=>valid()&&identity&&user?.id===identity&&authEpoch===authStamp&&authStatus==="ready";
+ let changed=false,eventsChanged=false;
+ const attempt=(name,q,apply,check=valid)=>readData(name,q).then(v=>{if(check())apply(v)}).catch(e=>console.warn("NullPoints background sync:",name,e?.message));
+ try{
+  const jobs=[attempt("Турниры",publicApi.from("np_tournaments").select("*").order("starts_at",{ascending:false,nullsFirst:false}),rows=>{if(Array.isArray(rows)&&syncSignature(rows)!==syncSignature(tour)){tour=rows;eventsChanged=changed=true;}})];
+  if(["home","tournaments","detail","admin"].includes(view)&&countsStatus!=="checking")jobs.push(attempt("Места",publicApi.rpc("np_counts",undefined,{get:true}),rows=>{if(!Array.isArray(rows))return;const next=Object.fromEntries(rows.map(x=>[x.tournament_id,Number(x.used)]));if(!countsKnown||JSON.stringify(Object.entries(next).sort())!==JSON.stringify(Object.entries(counts).sort()))changed=true;counts=next;countsKnown=true;countsStatus="ready"}));
+  if(identity&&authStatus==="ready"&&["account","admin","detail","bracket"].includes(view)&&privateStatus==="ready")jobs.push(attempt("Мои заявки",api.from("np_entries").select("*"),rows=>{if(Array.isArray(rows)&&syncSignature(rows)!==syncSignature(entries)){entries=rows;changed=true}},ownValid));
+  if(identity&&authStatus==="ready"&&["account","detail"].includes(view)&&profileStatus==="ready")jobs.push(attempt("Игровой профиль",api.from("np_profiles").select("*").eq("id",identity).maybeSingle(),row=>{if(JSON.stringify(row)!==JSON.stringify(profile)){profile=row;changed=true}},ownValid));
+  if(identity&&authStatus==="ready"&&["account","detail"].includes(view)&&profile?.nick&&teamStatus==="ready")jobs.push(attempt("Команды",api.rpc("np_team_action",{p_action:"list"}),rows=>{if(Array.isArray(rows)&&syncSignature(rows)!==syncSignature(myTeams)){myTeams=rows;changed=true}},ownValid));
+  if(view==="account")jobs.push(loadAppearance(true));
+  await Promise.all(jobs);
+  if(valid()){
+   if(eventsChanged&&["account","ranking","bracket"].includes(page)&&matchesStatus!=="checking")matchesStatus="idle";
+   if(changed)sharedRenderPending=true;
+   if(sharedRenderPending&&!editingForm()){sharedRenderPending=false;render();}
+   else if(eventsChanged)loadPublicView();
+  }
+ }finally{sharedSyncRunning=false;}
+}
+if(typeof setInterval==="function"){
+ const sharedTimer=setInterval(syncSharedState,15000);sharedTimer.unref?.();
+}
+window.addEventListener?.("focus",syncSharedState);
+window.addEventListener?.("online",syncSharedState);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSharedState()});
 
 init().catch(e=>{console.warn("NullPoints startup",e);$("#mode").hidden=false;$("#mode").textContent="Не удалось запустить сайт";$("#content").innerHTML='<div class="err">Обновите страницу и повторите попытку.</div>';});
 </script></body></html>
