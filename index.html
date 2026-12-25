@@ -345,6 +345,72 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 @media(max-width:350px){.rank-hero-card .rank-award-spin{height:75px}.rank-award-spin .medal-object{width:54px}.award-gold .rank-award-spin .medal-object{width:59px}.rank-coin-number{font-size:24px}.rank-coin-brand{font-size:4px}}
 .trophy-handle{width:35px;height:38px;top:15px}
 
+/* The trophy stays centred in its reserved grid cell; scale never changes the layout. */
+.rank-link{grid-template-columns:104px minmax(0,1fr) auto;align-items:center}
+.rank-link .trophy-spin{position:relative;display:block;grid-column:1;align-self:start;justify-self:start;margin-left:-4px;margin-top:-3px}
+.rank-link .trophy-object{position:absolute;left:calc(50% - 55px);top:calc(50% - 64px);transform:rotateX(-8deg) rotateY(var(--yaw,-8deg));scale:.76}
+.rank-link .trophy-ground{bottom:8px}
+.rank-link .rank-teaser-info{padding-block:3px}
+.skin-model{flex:none;isolation:isolate}
+.skin-model .voxel-object{pointer-events:none}
+.skin-model .skin-overlay{display:none;scale:1.075}
+.skin-model[data-skin-ready] .skin-overlay{display:block}
+.skin-model[data-legacy-skin] .skin-overlay:not(.voxel-head){display:none}
+.skin-model[data-skin-ready] .voxel-face,.skin-model[data-skin-ready] .voxel-head .voxel-front{background:transparent var(--skin-image) no-repeat;background-size:var(--texture-size);background-position:var(--texture-position);image-rendering:pixelated;border:0;box-shadow:none}
+.skin-model[data-legacy-skin] .voxel-face,.skin-model[data-legacy-skin] .voxel-head .voxel-front{background-size:var(--legacy-size);background-position:var(--legacy-position)}
+.skin-model[data-skin-ready] .voxel-head .voxel-front i{display:none}
+.skin-model .voxel-face.voxel-left{filter:brightness(.83)}
+.skin-model .voxel-face.voxel-right{filter:brightness(.94)}
+.skin-model .voxel-face.voxel-top{filter:brightness(1.09)}
+.skin-model .voxel-face.voxel-bottom{filter:brightness(.7)}
+.skin-model .voxel-part{transform-style:preserve-3d}
+.skin-avatar{position:relative;display:block;flex:0 0 34px;width:34px;height:34px;border-radius:7px;overflow:hidden;background:var(--accent-soft);box-shadow:0 0 0 1px var(--line);image-rendering:pixelated}
+.skin-avatar[data-skin-ready]{background:var(--accent-soft) var(--skin-image) no-repeat;background-size:800% 800%;background-position:14.285714% 14.285714%}
+.skin-avatar[data-skin-ready]:after{content:"";position:absolute;inset:0;background:var(--skin-image) no-repeat;background-size:800% 800%;background-position:71.428571% 14.285714%}
+.skin-avatar[data-legacy-skin],.skin-avatar[data-legacy-skin]:after{background-size:800% 400%;background-position-y:33.333333%}
+.rank-podium{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rank-hero-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,.83fr);grid-template-rows:auto;align-items:center;text-align:left;min-height:205px;padding:15px 13px;gap:4px;isolation:isolate;background:radial-gradient(ellipse at 87% 35%,var(--award-haze),transparent 72%),linear-gradient(135deg,var(--surface),var(--raised));}
+.rank-hero-card:first-child{background:radial-gradient(ellipse at 90% 30%,var(--award-haze),transparent 70%),linear-gradient(135deg,var(--surface),var(--raised))}
+.rank-hero-card:before{content:"";position:absolute;z-index:-1;right:-20%;top:10%;width:65%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--award) 18%,transparent);rotate:45deg;border-radius:13px;box-shadow:0 0 0 13px color-mix(in srgb,var(--award) 5%,transparent),0 0 0 27px color-mix(in srgb,var(--award) 4%,transparent);pointer-events:none}
+.rank-card-copy{display:grid;align-content:center;justify-items:start;gap:2px;min-width:0;z-index:1}
+.rank-card-copy .rank-award-spin{width:78px;height:74px;margin:0 0 4px;justify-self:start}
+.rank-card-copy .rank-award-spin .medal-object{width:61px}
+.award-gold .rank-card-copy .rank-award-spin .medal-object{width:67px}
+.rank-card-copy .rank-coin-number{font-size:27px}
+.rank-card-copy .rank-coin-back .rank-coin-number{font-size:21px}
+.rank-card-copy .rank-coin-brand{font-size:4.7px;letter-spacing:.38px}
+.rank-card-copy .rank-award-spin .medal-face{box-shadow:inset 0 0 0 3px var(--award-deep),inset 0 0 0 4px var(--award-bright),inset 0 0 0 5.5px var(--award),inset 0 0 8px #44341d50}
+.rank-card-copy .rank-place-label{margin:0;font-size:12px}
+.rank-card-copy .rank-player-nick{font-size:clamp(14px,1.35vw,17px);min-height:0;display:block;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.rank-card-copy .rank-points{margin:7px 0 0;font-size:clamp(25px,3vw,34px)}
+.rank-card-figure{display:grid;place-items:center;min-width:0;position:relative;height:172px;overflow:visible}
+.rank-card-figure:before{content:"";position:absolute;bottom:4px;left:14%;right:14%;height:13px;border-radius:50%;filter:blur(6px);background:#0005}
+.rank-card-figure .skin-model{width:100%;height:100%;perspective:650px;display:block}
+.rank-card-figure .voxel-object{position:absolute;top:calc(50% - 31.5px);left:calc(50% - 23px);scale:2.28;transform-origin:center}
+.rank-card-figure .skin-model:hover .voxel-object{animation-play-state:paused}
+.rank-card-figure .skin-model[data-dragging] .voxel-object{animation-play-state:paused}
+.rank-name .skin-avatar{flex-shrink:0}
+.profile-figure .skin-model .voxel-object{position:absolute;left:calc(50% - 23px);top:calc(50% - 31.5px)}
+@media(max-width:850px){.rank-podium{grid-template-columns:1fr}.rank-hero-card{padding:14px 20px;grid-template-columns:minmax(0,1fr) minmax(92px,38%);min-height:205px;gap:10px}.rank-card-figure{height:185px}.rank-card-figure .voxel-object{scale:2.6}.rank-card-copy .rank-player-nick{font-size:clamp(17px,4.5vw,25px)}.rank-card-copy .rank-points{font-size:32px}.rank-card-copy .rank-award-spin{width:74px;height:72px}}
+@media(max-width:600px){
+ .rank-link{grid-template-columns:68px minmax(0,1fr);padding:11px 12px 12px;gap:9px 12px;min-height:0}
+ .rank-link .trophy-spin{width:68px;height:75px;grid-column:1;grid-row:1;margin-left:-4px;margin-top:-2px;align-self:center}
+ .rank-link .trophy-object{scale:.54;top:calc(50% - 64px);left:calc(50% - 57px)}
+ .rank-link .trophy-ground{bottom:5px}
+ .rank-link .rank-teaser-info{grid-row:1;grid-column:2;padding:0}
+ .rank-link>.primary{grid-column:1/-1;width:100%}
+ .rank-link h3{font-size:18px}
+ .rank-name{gap:7px}.rank-name .skin-avatar{flex:0 0 25px;width:25px;height:25px;border-radius:5px}
+ .rank-table .rank-row{grid-template-columns:22px minmax(0,1fr) 42px 49px;gap:5px}
+ .rank-card-copy .rank-player-nick{min-height:0;font-size:19px}
+ .rank-card-copy .rank-place-label{font-size:12px}
+ .rank-card-copy .rank-points{font-size:31px}
+ .rank-card-figure{height:168px}
+ .rank-card-figure .voxel-object{scale:2.35}
+}
+@media(min-width:851px) and (max-width:1050px){.rank-card-figure .voxel-object{scale:1.9}.rank-hero-card{padding-inline:10px;grid-template-columns:minmax(0,1fr) minmax(65px,.75fr)}}
+@media(prefers-reduced-motion:reduce){.skin-model .voxel-object{animation:none}}
+
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
 <header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
@@ -420,7 +486,7 @@ function voxelBlock(kind){return `<span class="voxel-part voxel-${kind}">${["fro
 function podiumHTML(t,winners){
  if(!winners||!winners[0])return "";
  const p=prizePlaces(t);
- const people=name=>String(name).split(" + ").map(n=>`<div class="podium-player"><button class="voxel-spin" type="button" data-medal-spin data-yaw="-24" aria-label="Повернуть декоративную фигурку ${esc(n)}"><span class="voxel-object" aria-hidden="true">${voxelBlock("head")}${voxelBlock("torso")}${voxelBlock("arm-left")}${voxelBlock("arm-right")}${voxelBlock("leg-left")}${voxelBlock("leg-right")}</span></button><b>${esc(n)}</b></div>`).join("");
+ const people=name=>String(name).split(" + ").map(n=>`<div class="podium-player">${playerFigureHTML(n,"podium:"+t.id)}<b>${esc(n)}</b></div>`).join("");
  const award=i=>`<button class="medal-spin" type="button" data-medal-spin data-yaw="-16" aria-label="Медаль за ${i+1} место: нажмите или поверните перетаскиванием"><span class="medal-aura" aria-hidden="true"></span><span class="medal-shadow" aria-hidden="true"></span><span class="medal-object" aria-hidden="true">${Array.from({length:7},()=>'<span class="medal-layer"></span>').join("")}<span class="medal-face medal-front"><span class="medal-stamp"><strong>${i+1}</strong><small>NullPoints</small></span></span><span class="medal-face medal-back"><span class="medal-stamp"><strong>NP</strong><small>Winner</small></span></span></span></button>`;
  return `<section class="podium-panel"><div class="podium-heading"><div><h2>Победители турнира</h2><p>${esc(t.title)} · Итоговые места</p></div><div class="podium-hint"><b aria-hidden="true">↻</b> Поворачивай медали и фигурки</div></div><div class="podium-grid">${[1,0,2].filter(i=>winners[i]).map(i=>`<article class="podium-place place-${i+1}"><div class="medal-label">${["ЗОЛОТО","СЕРЕБРО","БРОНЗА"][i]}</div>${award(i)}<div class="podium-players">${people(winners[i])}</div>${p[i]!=null?`<span class="podium-prize">${money(p[i])}</span>`:""}<div class="pedestal"><span>${i+1}</span><small>МЕСТО</small></div></article>`).join("")}</div></section>`;
 }
@@ -695,7 +761,7 @@ function render(){saveBracketPosition();const kitScroll=$("#content .kit-filters
  else if(page==="ranking")body=rankingPage();
  else if(page==="tournaments"){const statusLabels={all:"Все",active:"Активные",completed:"Завершённые"};body=title("Турниры","Выбери турнир и открой его сетку.")+`<div class="status-tabs">${Object.entries(statusLabels).map(([v,label])=>btn(label,"status-filter",v,statusFilter===v?"primary":"secondary")).join("")}</div>`+kitFilters()+cards(visibleTournaments().filter(t=>(filter==="Все"||t.kit===filter)&&(statusFilter==="all"||(statusFilter==="active"?activeEvent(t):t.status===statusFilter))));}
  else if(["detail","bracket"].includes(page)&&selected&&!selectedEvent)body=(publicStatus==="loading"?loadingState("Загружаем выбранный турнир…"):title("Турнир недоступен","",btn("Все турниры","page","tournaments"))+'<div class="empty">Этот турнир пока не найден.</div>');else if(page==="detail")body=detail(t);else if(page==="bracket")body=bracket(t);else if(page==="account")body=account();else if(page==="admin")body=adminPage();else if(page==="edit-prizes")body=editPrizes(t);else if(page==="news"){page="home";return render();}
- clearCaptcha();const view=page+":"+String(["detail","bracket","edit-prizes"].includes(page)?selected||"":"");const animate=view!==lastRenderedView;lastRenderedView=view;$("#content").innerHTML='<div class="section'+(animate?' page-enter':'')+'">'+body+'</div>';const kitRow=$("#content .kit-filters");if(kitRow)kitRow.scrollLeft=kitScroll;restoreBracketPosition();rememberView();syncCountdowns();setupCaptcha();loadPublicView();loadPrivateView();notifyNextOpponent();scheduleAccountRecovery();
+ clearCaptcha();const view=page+":"+String(["detail","bracket","edit-prizes"].includes(page)?selected||"":"");const animate=view!==lastRenderedView;lastRenderedView=view;$("#content").innerHTML='<div class="section'+(animate?' page-enter':'')+'">'+body+'</div>';hydratePlayerSkins();const kitRow=$("#content .kit-filters");if(kitRow)kitRow.scrollLeft=kitScroll;restoreBracketPosition();rememberView();syncCountdowns();setupCaptcha();loadPublicView();loadPrivateView();notifyNextOpponent();scheduleAccountRecovery();
 }
 async function update(action,id){if(offline){if(action==="refresh"){location.reload();return}if(action==="page"&&["home","tournaments","bracket","news"].includes(id)){page=id;return}if(action==="filter"){filter=id;return}if(["detail","bracket"].includes(action)&&getT(id)){page=action;selected=id;return}return}if(action==="refresh")return;if(!demo&&await authAction(action,id))return;if(action==="page"){page=id;window.scrollTo?.({top:0,behavior:"auto"});return}if(action==="filter"){filter=id;return}if(action==="detail"||action==="bracket"||action==="edit-prizes"){page=action;selected=id;window.scrollTo?.({top:0,behavior:"auto"});return}
  if(action==="logout"){if(!demo)await query(api.auth.signOut());user=null;role=null;profile=null;assurance=null;pendingFactor=null;recovery=false;page="home";return}
@@ -782,8 +848,8 @@ const skinUV={
  "leg-right":[[20,52,4,12],[28,52,4,12],[24,52,4,12],[16,52,4,12],[20,48,4,4],[24,48,4,4]]
 };
 function skinBlock(kind){return '<span class="voxel-part voxel-'+kind+'">'+["front","back","left","right","top","bottom"].map((face,i)=>{const [x,y,w,h]=skinUV[kind][i];return '<span class="voxel-face voxel-'+face+'" style="--texture-size:'+(6400/w)+'% '+(6400/h)+'%;--texture-position:'+(100*x/(64-w))+'% '+(100*y/(64-h))+'%">'+(kind==="head"&&face==="front"?"<i></i><i></i>":"")+'</span>'}).join("")+"</span>"}
-function profileBanner(){const a=getAppearance(),nick=profile?.nick||"Игровой профиль";return `<section class="profile-custom ${a.skin?"has-skin":""}" data-palette="${a.palette}" ${a.skin?'style="--skin-image:url('+a.skin+')"':""}><div class="profile-side"><span class="profile-role">${admin()?"Администратор":staff()?"Требуется 2FA":"Игрок NullPoints"}</span><h2>${esc(nick)}</h2><p>Личный профиль</p><span class="profile-label">Цвет оформления</span><div class="palette-picker">${Object.entries(profilePalettes).map(([v,p])=>`<button type="button" data-profile-color="${v}" style="--swatch:${p.color}" aria-pressed="${v===a.palette}" aria-label="${p.label}" title="${p.label}">${v===a.palette?"✓":""}</button>`).join("")}</div><div class="profile-actions">${staff()?btn("Админ-панель →","page","admin","primary"):""}<label class="skin-upload">Загрузить скин<input type="file" accept="image/png" aria-label="Загрузить собственный PNG-скин 64 на 64" data-skin-upload></label>${a.skin?'<button class="secondary" type="button" data-reset-skin>Сбросить скин</button>':""}</div><p style="font-size:11px;margin:9px 0 0">PNG 64×64 · оформление хранится на этом устройстве</p></div><div class="profile-figure"><button class="voxel-spin" type="button" data-medal-spin data-yaw="-24" aria-label="Повернуть 3D-аватар"><span class="voxel-object" aria-hidden="true">${Object.keys(skinUV).map(skinBlock).join("")}</span></button><small>↔ Поверни фигурку</small></div></section>`;}
-function redrawAppearance(){const el=$("#content .profile-custom");if(el)el.outerHTML=profileBanner()}
+function profileBanner(){const a=getAppearance(),nick=profile?.nick||"Игровой профиль";return `<section class="profile-custom" data-palette="${a.palette}"><div class="profile-side"><span class="profile-role">${admin()?"Администратор":staff()?"Требуется 2FA":"Игрок NullPoints"}</span><h2>${esc(nick)}</h2><p>Личный профиль</p><span class="profile-label">Цвет оформления</span><div class="palette-picker">${Object.entries(profilePalettes).map(([v,p])=>`<button type="button" data-profile-color="${v}" style="--swatch:${p.color}" aria-pressed="${v===a.palette}" aria-label="${p.label}" title="${p.label}">${v===a.palette?"✓":""}</button>`).join("")}</div><div class="profile-actions">${staff()?btn("Админ-панель →","page","admin","primary"):""}<label class="skin-upload">Загрузить скин<input type="file" accept="image/png" aria-label="Загрузить собственный PNG-скин 64 на 64" data-skin-upload></label>${a.skin?'<button class="secondary" type="button" data-reset-skin>Сбросить скин</button>':""}</div><p style="font-size:11px;margin:9px 0 0">Скин подбирается по Minecraft-нику. Свой PNG и оформление — только на этом устройстве.</p></div><div class="profile-figure">${playerFigureHTML(profile?.nick,"profile",a.skin)}<small>↔ Поверни фигурку</small></div></section>`;}
+function redrawAppearance(){const el=$("#content .profile-custom");if(el){el.outerHTML=profileBanner();hydratePlayerSkins()}}
 async function uploadSkin(file){if(!user||!file)return;const identity=user.id;if(file.type!=="image/png"||file.size>512000){msg("Выбери PNG-скин размером до 500 КБ",true);return}let url;try{url=URL.createObjectURL(file);const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});if(img.naturalWidth!==64||img.naturalHeight!==64)throw Error("Нужен скин PNG 64×64");if(user?.id!==identity)return;const canvas=document.createElement("canvas");canvas.width=canvas.height=64;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0);if(saveAppearance({...getAppearance(),skin:canvas.toDataURL("image/png")})){redrawAppearance();msg("Скин установлен")}}catch(e){if(user?.id===identity)msg(e.message||"Не удалось открыть скин",true)}finally{if(url)URL.revokeObjectURL(url)}}
 
 function rankNicknames(label){return String(label||"").split(/\s*\+\s*/).filter(n=>/^[A-Za-z0-9_]{3,16}$/.test(n))}
@@ -795,6 +861,88 @@ function rankMedalHTML(r){
  const key="rank:"+r.nick.toLowerCase(),yaw=awardStart(key),rank=Number(r.rank)||1;
  return `<button class="medal-spin rank-award-spin" type="button" data-medal-spin data-award-key="${esc(key)}" data-yaw="${yaw}" style="--yaw:${yaw}deg" aria-label="Повернуть медаль за ${rank} место: ${esc(r.nick)}"><span class="medal-aura" aria-hidden="true"></span><span class="medal-shadow" aria-hidden="true"></span><span class="medal-object" aria-hidden="true">${Array.from({length:7},()=>'<span class="medal-layer"></span>').join("")}<span class="medal-face medal-front"><span class="rank-coin-accent"></span><span class="rank-coin-accent right"></span><span class="rank-coin-stamp"><span class="rank-coin-number">${rank}</span><span class="rank-coin-brand">NullPoints</span></span></span><span class="medal-face medal-back rank-coin-back"><span class="rank-coin-accent"></span><span class="rank-coin-accent right"></span><span class="rank-coin-stamp"><span class="rank-coin-number">NP</span><span class="rank-coin-brand">Ranking</span></span></span></span></button>`;
 }
+/* Player skins: public Java nickname only; never use account IDs, emails or credentials.
+   No API request blocks rendering, and each name has a stable original locally rendered fallback. */
+const npSkinCache=new Map(), npFallbackCache=new Map();
+const npSkinQueue=[];
+let npSkinActive=0;
+function skinNick(value){const n=String(value||"").trim();return /^[A-Za-z0-9_]{3,16}$/.test(n)?n:""}
+function skinHash(value){let h=2166136261;for(const c of String(value).toLowerCase()){h=Math.imul(h^c.charCodeAt(0),16777619)}return h>>>0}
+function skinSource(nick){return "https://mc-heads.net/skin/"+encodeURIComponent(nick)}
+function originalSkin(nick){
+ const key=String(nick||"guest").toLowerCase();if(npFallbackCache.has(key))return npFallbackCache.get(key);
+ if(typeof document.createElement!=="function")return "";
+ let url="";
+ try{
+  const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");if(!g)return "";
+  const seed=skinHash(key),schemes=[["#4d397f","#8070bd","#29263c"],["#18645f","#3ea697","#243e4b"],["#324d7b","#699ac4","#25364d"],["#743a48","#c16c74","#3f2a40"],["#745225","#d5a45c","#38373b"]];
+  const [coat,light,trim]=schemes[seed%schemes.length],faces=["#d9b28f","#bd8f6e","#e8c5a5","#a77153"],hair=["#2a232c","#54382e","#775440","#272e39","#68514b"],skin=faces[(seed>>>4)%faces.length],hairColor=hair[(seed>>>9)%hair.length];
+  const rect=(color,x,y,w,h)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+  for(const [kind,uv] of Object.entries(skinUV))uv.forEach(([x,y,w,h],face)=>{
+   if(kind==="head"){
+    rect(skin,x,y,w,h);rect(hairColor,x,y,w,face===4||face===1?h:2);
+    if(face===0){rect(hairColor,x,y+2,2,2);rect(hairColor,x+6,y+2,2,1);rect("#f3eee7",x+1,y+4,2,1);rect("#f3eee7",x+5,y+4,2,1);rect("#292535",x+2,y+4,1,1);rect("#292535",x+5,y+4,1,1);rect("#916855",x+3,y+6,2,1);rect("#c49172",x+3,y+5,1,1)}
+    else if(face===2||face===3)rect(hairColor,x,y+2,2,4);
+   }else if(kind.startsWith("leg")){
+    rect(trim,x,y,w,h);rect("#20242c",x,y+h-3,w,3);rect(light,x,y+h-3,w,1);
+   }else{
+    rect(coat,x,y,w,h);rect(light,x,y,1,h);rect(trim,x+w-1,y,1,h);
+    if(kind==="torso"&&face===0){rect(trim,x+3,y,2,h);rect(light,x+3,y+2,1,3);rect(light,x+5,y+2,1,3);rect(trim,x+1,y+h-3,w-2,2)}
+    if(kind.startsWith("arm")){rect(trim,x,y+h-4,w,2);rect(skin,x,y+h-2,w,2)}
+   }
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=(Math.imul(seed+i+x*7+j*19+y*13,2654435761)>>>0)%17;if(v===0)rect("#ffffff13",x+i,y+j,1,1);else if(v===1)rect("#00000013",x+i,y+j,1,1)}
+  });
+  url=c.toDataURL("image/png");
+ }catch{}
+ npFallbackCache.set(key,url);return url
+}
+const npOverlayOffsets={head:[32,0],torso:[0,16],"arm-left":[0,16],"arm-right":[16,0],"leg-left":[0,16],"leg-right":[-16,0]};
+function playerSkinBlock(kind,overlay=false){
+ const name=["front","back","left","right","top","bottom"],shift=overlay?npOverlayOffsets[kind]:[0,0];
+ return '<span class="voxel-part voxel-'+kind+(overlay?' skin-overlay':'')+'">'+skinUV[kind].map(([x,y,w,h],i)=>{
+  let ox=x+shift[0],oy=y+shift[1];const old=({"arm-right":"arm-left","leg-right":"leg-left"})[kind];
+  let [lx,ly,lw,lh]=!overlay&&old?skinUV[old][i]:[ox,oy,w,h];
+  const pos=(n,d,size)=>100*n/(size-d);
+  return '<span class="voxel-face voxel-'+name[i]+'" style="--texture-size:'+(6400/w)+'% '+(6400/h)+'%;--texture-position:'+pos(ox,w,64)+'% '+pos(oy,h,64)+'%;--legacy-size:'+(6400/lw)+'% '+(3200/lh)+'%;--legacy-position:'+pos(lx,lw,64)+'% '+pos(ly,lh,32)+'%">'+(!overlay&&kind==="head"&&i===0?'<i></i><i></i>':'')+'</span>';
+ }).join("")+'</span>'
+}
+let playerSkinMesh="";
+function playerFigureHTML(nick,context,custom=""){
+ const name=skinNick(nick),key="skin:"+context+":"+String(nick||"guest").toLowerCase(),yaw=Number(awardYaw.get(key)??-24);
+ if(!playerSkinMesh)playerSkinMesh=Object.keys(skinUV).map(k=>playerSkinBlock(k)+playerSkinBlock(k,true)).join("");
+ const manual=typeof custom==="string"&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(custom);
+ return '<button class="voxel-spin skin-model" type="button" data-medal-spin data-award-key="'+esc(key)+'" data-yaw="'+yaw+'" '+(manual?'data-skin-ready data-skin-status="custom"':'data-player-skin="'+esc(name)+'"')+' style="--yaw:'+yaw+'deg'+(manual?';--skin-image:url('+custom+')':'')+'" aria-label="'+esc(context==="profile"?"Повернуть 3D-аватар":"Повернуть скин: "+String(nick||"Игрок"))+'"><span class="voxel-object" aria-hidden="true">'+playerSkinMesh+'</span></button>'
+}
+function playerFaceHTML(nick){return '<span class="skin-avatar" data-player-skin="'+esc(skinNick(nick))+'" aria-hidden="true"></span>'}
+function paintPlayerSkin(el,entry){
+ if(!el?.style)return;
+ let source=entry?.status==="loaded"?entry.url:originalSkin(el.dataset.playerSkin);
+ if(source){el.style.setProperty("--skin-image",'url("'+source+'")');el.setAttribute("data-skin-ready","")}
+ el.dataset.skinStatus=entry?.status==="loaded"?"remote":"fallback";
+ if(entry?.legacy)el.setAttribute("data-legacy-skin","");else el.removeAttribute("data-legacy-skin");
+}
+function refreshSkinViews(key){for(const el of document.querySelectorAll("[data-player-skin]"))if(el.dataset.playerSkin.toLowerCase()===key)paintPlayerSkin(el,npSkinCache.get(key))}
+function drainSkinQueue(){
+ while(npSkinActive<4&&npSkinQueue.length){
+  const [key,entry]=npSkinQueue.shift();npSkinActive++;entry.status="loading";
+  const image=new Image();let done=false;image.referrerPolicy="no-referrer";
+  const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;entry.status=ok?"loaded":"failed";entry.legacy=ok&&image.naturalHeight*2===image.naturalWidth;npSkinActive--;refreshSkinViews(key);drainSkinQueue()};
+  const timer=setTimeout(()=>finish(false),8500);
+  image.onload=()=>finish(image.naturalWidth>=64&&image.naturalHeight>=32&&(image.naturalWidth===image.naturalHeight||image.naturalWidth===image.naturalHeight*2));
+  image.onerror=()=>finish(false);image.src=entry.url;
+ }
+}
+function hydratePlayerSkins(){
+ if(typeof Image!=="function")return;
+ for(const el of document.querySelectorAll("[data-player-skin]")){
+  const nick=skinNick(el.dataset.playerSkin),key=nick.toLowerCase();
+  let entry=npSkinCache.get(key);
+  if(nick&&!entry){entry={status:"queued",url:skinSource(nick),legacy:false};npSkinCache.set(key,entry);npSkinQueue.push([key,entry])}
+  paintPlayerSkin(el,entry);
+ }
+ drainSkinQueue();
+}
+
 let trophyMeshCache="";
 function trophyMesh(){
  if(trophyMeshCache)return trophyMeshCache;
@@ -819,12 +967,12 @@ function trophyMesh(){
  return trophyMeshCache;
 }
 function trophyHTML(kind){
- const key="trophy:"+kind,yaw=awardStart(key);
+ const key="trophy:"+kind,yaw=Number(awardYaw.get(key)??(kind==="home"?-8:-18));
  return `<button type="button" class="trophy-spin" data-medal-spin data-award-key="${key}" data-yaw="${yaw}" style="--yaw:${yaw}deg" aria-label="Повернуть 3D-кубок NullPoints"><span class="trophy-glow" aria-hidden="true"></span><span class="trophy-ground" aria-hidden="true"></span><span class="trophy-object" aria-hidden="true">${trophyMesh()}</span></button>`;
 }
 
 function rankTeaser(){return `<section class="rank-link">${trophyHTML("home")}<div class="rank-teaser-info"><h3>Рейтинг игроков</h3><p>Турнирные очки и лучшие игроки NullPoints</p></div>${btn("Открыть рейтинг →","page","ranking","primary")}</section>`}
-function rankingPage(){const rows=rankingRows(),complete=demo||(!offline&&publicStatus==="ready"&&matchesStatus==="ready");return title("Рейтинг игроков","",btn("← На главную","page","home"))+`<section class="rank-head"><div class="rank-head-copy"><h2>NullPoints Ranking</h2><p>Очки за подтверждённые места: <strong>1-е — 100, 2-е — 60, 3-е — 30.</strong> Каждый участник команды получает очки за её место. Очки — только статистика, не деньги.</p></div>${trophyHTML("ranking")}</section>${!complete?'<p class="muted">'+(matchesStatus==="error"||offline||publicStatus==="error"?"Показаны только доступные архивные результаты. "+btn("Обновить","retry-public"):"Обновляем рейтинг по матчам… Пока показаны известные результаты.")+'</p>':""}${rows.length?`<div class="rank-podium">${rows.slice(0,3).map((r)=>`<div class="rank-hero-card award-${["gold","silver","bronze"][r.rank-1]||"other"}">${rankMedalHTML(r)}<small class="rank-place-label">${r.rank} место</small><b class="rank-player-nick">${esc(r.nick)}</b><strong class="rank-points">${r.points}</strong><small class="rank-points-caption">очков</small></div>`).join("")}</div><p class="rank-award-hint">Поворачивай медали и кубок пальцем или мышью ↔</p><div class="panel rank-table"><h3>Все игроки</h3><div class="rank-row head-row"><span>№</span><span>Игрок</span><span class="rank-places">Топ-3</span><span class="rank-number">Очки</span></div>${rows.map(r=>`<div class="rank-row"><span class="rank-position">${r.rank}</span><span class="rank-name"><span class="rank-initial" aria-hidden="true">${esc(r.nick.slice(0,2).toUpperCase())}</span><b>${esc(r.nick)}</b></span><span class="rank-places">${r.places.reduce((a,b)=>a+b,0)}</span><strong class="rank-number">${r.points}</strong></div>`).join("")}<p class="rank-rule">Рейтинг по публичным игровым никам, включая достоверные архивные призовые места. Неизвестные результаты не учитываются.</p></div>`:'<div class="empty">Подтверждённых призовых мест пока нет.</div>'}`}
+function rankingPage(){const rows=rankingRows(),complete=demo||(!offline&&publicStatus==="ready"&&matchesStatus==="ready");return title("Рейтинг игроков","",btn("← На главную","page","home"))+`<section class="rank-head"><div class="rank-head-copy"><h2>NullPoints Ranking</h2><p>Очки за подтверждённые места: <strong>1-е — 100, 2-е — 60, 3-е — 30.</strong> Каждый участник команды получает очки за её место. Очки — только статистика, не деньги.</p></div>${trophyHTML("ranking")}</section>${!complete?'<p class="muted">'+(matchesStatus==="error"||offline||publicStatus==="error"?"Показаны только доступные архивные результаты. "+btn("Обновить","retry-public"):"Обновляем рейтинг по матчам… Пока показаны известные результаты.")+'</p>':""}${rows.length?`<div class="rank-podium">${rows.slice(0,3).map((r)=>`<div class="rank-hero-card award-${["gold","silver","bronze"][r.rank-1]||"other"}"><div class="rank-card-copy">${rankMedalHTML(r)}<small class="rank-place-label">${r.rank} место</small><b class="rank-player-nick">${esc(r.nick)}</b><strong class="rank-points">${r.points}</strong><small class="rank-points-caption">очков</small></div><div class="rank-card-figure">${playerFigureHTML(r.nick,"ranking")}</div></div>`).join("")}</div><p class="rank-award-hint">Поворачивай медали, кубок и скины ↔</p><div class="panel rank-table"><h3>Все игроки</h3><div class="rank-row head-row"><span>№</span><span>Игрок</span><span class="rank-places">Топ-3</span><span class="rank-number">Очки</span></div>${rows.map(r=>`<div class="rank-row"><span class="rank-position">${r.rank}</span><span class="rank-name">${playerFaceHTML(r.nick)}<b>${esc(r.nick)}</b></span><span class="rank-places">${r.places.reduce((a,b)=>a+b,0)}</span><strong class="rank-number">${r.points}</strong></div>`).join("")}<p class="rank-rule">Рейтинг по публичным игровым никам, включая достоверные архивные призовые места. Неизвестные результаты не учитываются.</p></div>`:'<div class="empty">Подтверждённых призовых мест пока нет.</div>'}`}
 
 function personalResults(){const eReady=demo||(privateStatus==="ready"&&publicStatus==="ready"),mReady=demo||matchesStatus==="ready";const mine=eReady?entries.filter(e=>own(e)&&["accepted","ready"].includes(e.state)&&publicTournament(getT(e.tournament_id))):[];const ids=new Set(mine.map(e=>e.id));const known=eReady&&mReady;const linked=known?matches.filter(m=>m.a&&m.b&&m.winner&&[m.a,m.b].includes(m.winner)&&(ids.has(m.a)||ids.has(m.b))):[];return {known,eReady,mReady,mine,ids,linked,wins:linked.filter(m=>ids.has(m.winner)).length}}
 function favoriteKit(mine){const tally=new Map();for(const id of new Set(mine.map(e=>e.tournament_id))){const k=getT(id)?.kit;if(k)tally.set(k,(tally.get(k)||0)+1)}return [...tally.entries()].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])))[0]?.[0]||"—"}
