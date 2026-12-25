@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Восстановление — NullPoints</title><style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,-apple-system,Arial,sans-serif;background:#101016;color:#f5f4fb}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 5%,#29213f,transparent 55%)}main{max-width:520px;margin:0 auto;padding:32px 18px}header{font-weight:850;font-size:26px;letter-spacing:-.7px;margin-bottom:24px}header small{display:block;color:#a6a4b8;font-size:11px;letter-spacing:3px}.panel{padding:24px;border:1px solid #37343e;border-radius:20px;background:#1a1921}h1{font-size:26px;line-height:1.2;margin:0 0 16px}p{color:#b4b1c0}label{display:block;margin:16px 0;color:#e6e2f5;font-weight:600}input{font:inherit;font-size:16px;display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #4b465a;border-radius:12px;background:#111119;color:white}button,.link{display:block;width:100%;border:0;border-radius:12px;padding:15px 12px;font:inherit;font-weight:750;text-align:center;text-decoration:none;cursor:pointer;background:#ad92ff;color:#151121;margin-top:12px}button:disabled{opacity:.5;cursor:default}.secondary{background:transparent;color:#e8e4f8;border:1px solid #4b465a}#status{min-height:1.4em;overflow-wrap:anywhere}#status.error{color:#ffb1b1}[hidden]{display:none!important}.warning{font-size:14px;color:#cfc5ef}
+</style></head>
+<body><main><header>NullPoints<small>TOURNAMENTS</small></header><section class="panel"><h1 id="heading">Восстановление доступа</h1><p id="status" role="status" aria-live="polite">Подключение…</p>
+<div id="owner-tools" hidden><p>Создайте одноразовую ссылку для второго администратора и отправьте письмо на указанный адрес. Не открывайте ссылку самостоятельно.</p><button id="generate" type="button">Подготовить письмо</button><div id="mail-tools" hidden><p id="recipient"></p><a id="mail" class="link">Открыть письмо</a><button type="button" class="secondary" id="copy">Скопировать текст письма</button><p class="warning">Отправьте только на указанный адрес. Не пересылайте ссылку в чат и не публикуйте её.</p></div></div>
+<div id="recipient-tools" hidden><p>Нажмите кнопку, чтобы подтвердить одноразовую ссылку. Затем задайте новый пароль.</p><button id="verify" type="button">Продолжить</button></div>
+<form id="password-form" hidden><label>Новый пароль<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label><label>Повторите пароль<input name="confirm" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label><button type="submit">Сохранить пароль</button></form>
+<a class="link secondary" href="./">На сайт NullPoints</a></section></main>
+<script>/* capture fragment immediately; never send it in an HTTP URL */
+const rawHash=location.hash;const recoveryHash=new URLSearchParams(rawHash.slice(1)).get("recover");if(rawHash)history.replaceState(null,"",location.pathname);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+const URL_BASE="https://bcnrintpkmlujhcciibh.supabase.co",PUBLIC_KEY="sb_publishable_HeelQ4mH6R-Te3pQQJDbdQ_lZfIySkW",q=id=>document.getElementById(id);
+function status(message,error=false){q("status").textContent=message;q("status").classList.toggle("error",error);}
+let client=null, mailText="", recoveryVerified=false;
+function clearMail(){mailText="";q("mail").removeAttribute("href");q("recipient").textContent="";q("mail-tools").hidden=true;}
+function show(id){q(id).hidden=false;}
+async function boot(){
+ if(!window.supabase?.createClient){status("Не загрузилась библиотека. Обновите страницу.",true);return;}
+ if(recoveryHash){
+   client=window.supabase.createClient(URL_BASE,PUBLIC_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"np-temporary-recovery"}});
+   if(!/^[a-zA-Z0-9_-]{16,256}$/.test(recoveryHash)){status("Ссылка недействительна.",true);return;}
+   status("Вход по одноразовой ссылке");show("recipient-tools");return;
+ }
+ if(rawHash){status("Ссылка недействительна.",true);return;}
+ client=window.supabase.createClient(URL_BASE,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:"pkce"}});
+ const {data:{session},error}=await client.auth.getSession();
+ if(error||!session){status("Сначала войдите на основной сайт под аккаунтом владельца и подтвердите двухфакторную защиту.",true);return;}
+ const {data:{user},error:userError}=await client.auth.getUser();
+ if(userError||!user){status("Сессия истекла. Войдите на сайт заново.",true);return;}
+ const [{data:role,error:roleError},{data:aal,error:aalError}]=await Promise.all([client.from("np_roles").select("role").eq("user_id",user.id).maybeSingle(),client.auth.mfa.getAuthenticatorAssuranceLevel()]);
+ if(roleError||aalError||role?.role!=="owner"){status("Доступ есть только у владельца сайта.",true);return;}
+ if(aal?.currentLevel!=="aal2"){status("Подтвердите двухфакторную защиту в профиле NullPoints и откройте эту страницу снова.",true);return;}
+ q("heading").textContent="Приглашение администратора";status("Владелец подтверждён");show("owner-tools");
+}
+q("generate").addEventListener("click",async()=>{
+ const b=q("generate");b.disabled=true;clearMail();status("Подготавливаю одноразовую ссылку…");
+ try{
+ const {data,error}=await client.functions.invoke("np-admin-recovery-once",{body:{}});
+ if(error){let message="Ссылка не выпущена. Проверьте соединение и права.";try{const result=await error.context?.json();if(typeof result?.error==="string")message=result.error}catch{}throw Error(message);}
+ if(!data?.email||!data?.link||!data.link.startsWith(location.origin+"/nullpoints-tournaments/recovery.html#recover="))throw Error("Некорректный ответ сервера.");
+ mailText="Привет! Открой эту одноразовую ссылку, чтобы установить свой пароль для NullPoints Tournaments. Не пересылай её другим.\n\n"+data.link+"\n\nПосле установки пароля войди на сайт и настрой двухфакторную защиту.";
+ q("recipient").textContent="Получатель: "+data.email;
+ q("mail").href="mailto:"+data.email+"?subject="+encodeURIComponent("Доступ к NullPoints Tournaments")+"&body="+encodeURIComponent(mailText);
+ show("mail-tools");status("Письмо готово. Отправьте его получателю.");}
+ catch(e){status(e.message||"Не удалось подготовить письмо.",true);}
+ finally{b.disabled=false;}
+});
+q("copy").addEventListener("click",async()=>{if(!mailText)return;try{await navigator.clipboard.writeText(mailText);status("Текст скопирован. Вставьте его в письмо указанному получателю.")}catch{status("Не получилось скопировать. Нажмите «Открыть письмо».",true)}});
+q("verify").addEventListener("click",async()=>{
+ const b=q("verify");b.disabled=true;status("Проверяю ссылку…");
+ try{
+ const {data,error}=await client.auth.verifyOtp({token_hash:recoveryHash,type:"recovery"});
+ if(error||!data?.session||!data.user?.email_confirmed_at)throw Error("Ссылка недействительна или истекла. Попросите владельца выпустить новую.");
+ recoveryVerified=true;q("recipient-tools").hidden=true;show("password-form");status("Почта подтверждена. Установите новый пароль.");
+ }catch(e){status(e.message||"Ошибка проверки.",true);b.disabled=false;}
+});
+q("password-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!recoveryVerified)return;const form=e.currentTarget,button=form.querySelector("button"),p=form.elements.password.value,c=form.elements.confirm.value;
+ if(p.length<12||p!==c){status("Пароли должны совпадать и быть не короче 12 символов.",true);return;}
+ button.disabled=true;status("Сохраняю пароль…");
+ try{const {error}=await client.auth.updateUser({password:p});if(error)throw Error("Не удалось сохранить пароль. "+error.message);
+ recoveryVerified=false;form.reset();form.hidden=true;await client.auth.signOut({scope:"local"});status("Пароль сохранён. Теперь откройте основной сайт, войдите с почтой и новым паролем и настройте двухфакторную защиту.");
+ }catch(e){status(e.message,true);button.disabled=false;}
+});
+boot().catch(()=>status("Не удалось подключиться к NullPoints. Обновите страницу.",true));
+</script></body></html>
