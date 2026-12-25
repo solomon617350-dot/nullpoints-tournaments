@@ -182,6 +182,15 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 @media(max-width:760px){#alert{top:116px;left:12px;right:12px;width:auto;max-width:none}#alert .toast{font-size:13px;padding:11px 9px 11px 12px}}
 @media(prefers-reduced-motion:reduce){#alert .toast,#alert .toast.leaving{animation:none}}
 
+
+/* iOS Safari focuses small form controls by zooming the visual viewport.
+   Keep every editable control at a readable 16px on touch/small screens;
+   preserve manual pinch zoom and accessibility settings. */
+@media (max-width:900px),(pointer:coarse){
+ input:not([type=checkbox]):not([type=radio]),select,textarea{
+  font-size:16px!important;
+ }
+}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
 <header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
