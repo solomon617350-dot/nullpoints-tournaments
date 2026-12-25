@@ -411,6 +411,14 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 @media(min-width:851px) and (max-width:1050px){.rank-card-figure .voxel-object{scale:1.9}.rank-hero-card{padding-inline:10px;grid-template-columns:minmax(0,1fr) minmax(65px,.75fr)}}
 @media(prefers-reduced-motion:reduce){.skin-model .voxel-object{animation:none}}
 
+/* Centre the full-size mesh before scaling it; WebKit otherwise lays out the
+   110×118px child at the top-left of the tiny achievement grid cell. */
+.rank-head .trophy-object{position:absolute;left:calc(50% - 55px);top:calc(50% - 59px)}
+.achievement .badge-emblem.trophy-emblem{position:relative;display:block;width:36px;height:36px;overflow:hidden;padding:0;isolation:isolate}
+.achievement .trophy-spin{position:relative;display:block;width:36px;height:36px;padding:0;margin:0;overflow:visible;perspective:270px;border-radius:9px}
+.achievement .trophy-object{position:absolute;display:block;left:calc(50% - 55px);top:calc(50% - 59px);scale:.25;animation:none;transform:rotateX(-9deg) rotateY(var(--yaw,-18deg));transform-origin:center}
+.achievement .trophy-spin:focus-visible{outline-offset:-2px}
+
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
 <header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
@@ -632,7 +640,7 @@ const admin=()=>staff()&&(demo||assurance==="aal2");
 const getT=id=>tour.find(t=>t.id===id);
 const label=e=>e?e.captain_nick+(e.partner_nick?" + "+e.partner_nick:""):"";
 const own=e=>user&&(e.captain===user.id||e.partner===user.id);
-async function query(q){let {data,error}=await q;if(error)throw Error(error.message);return data}
+async function query(q){let {data,error}=await q;if(error){const failure=Error(error.message);failure.code=error.code;throw failure}return data}
 async function readData(name,q){const controller=new AbortController();let timedOut=false;let timer;try{
  const task=typeof q?.abortSignal==="function"?q.abortSignal(controller.signal):q;
  return await Promise.race([query(task),new Promise((_,reject)=>{timer=setTimeout(()=>{timedOut=true;controller.abort();reject(Error("превышено время ожидания"))},25000)})]);
@@ -771,7 +779,7 @@ async function update(action,id){if(offline){if(action==="refresh"){location.rel
 }
 async function submit(form){if(offline||(!demo&&!remoteReady))return;const formData=new FormData(form),f=Object.fromEntries(formData),type=form.dataset.form,id=form.dataset.id;
  if(await authSubmit(type,f,id))return;
- if(type==="profile"){await rpc("set_profile",{p_nick:f.nick,p_telegram:f.telegram});msg("Профиль сохранён");return}
+ if(type==="profile"){const nick=String(f.nick||"").trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(nick))throw Error("Minecraft-ник: 3–16 латинских букв, цифр или знаков _");try{await rpc("set_profile",{p_nick:nick,p_telegram:f.telegram})}catch(e){if(e?.code==="23505"||/np_unique_nick/.test(e?.message||""))throw Error("Этот Minecraft-ник уже занят другим аккаунтом. Выбери другой.");throw e}msg("Профиль сохранён");return}
  if(type==="join"){if(!user||!profile)throw Error("Войдите и заполните профиль");if(demo){let t=getT(id),partner=t.team_size===2?["demo1","demo2"].find(d=>"demoplayer"+d.slice(-1)===f.partner.toLowerCase()):null;if(t.team_size===2&&(!partner||partner===user.id))throw Error("Для теста используй DemoPlayer1 или DemoPlayer2");if(db.entries.some(e=>e.tournament_id===id&&e.state!=="declined"&&[e.captain,e.partner].some(x=>x&&(x===user.id||x===partner))))throw Error("Игрок уже записан");if((counts[id]||0)>=t.capacity)throw Error("Нет мест");db.entries.push({id:crypto.randomUUID(),tournament_id:id,captain:user.id,captain_nick:profile.nick,partner,partner_nick:partner?"DemoPlayer"+partner.slice(-1):null,server:f.server,state:partner?"invited":"accepted"});save()}else await rpc("join",{p_tid:id,p_server:f.server,p_partner:f.partner||null});msg("Заявка сохранена");return}
  if(type==="edit-prizes"){if(!admin())throw Error("Недостаточно прав");const t=getT(id);if(!t||archived(t)||!["open","checkin"].includes(t.status))throw Error("Редактирование недоступно");const prizes=readPrizes(f,t.capacity);if(demo){t.prizes=prizes;t.prize=JSON.stringify(prizes);save()}else await rpc("edit_prizes",{p_tid:id,p_prizes:prizes});page="admin";msg("Призовые сохранены");return}
 
