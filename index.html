@@ -174,7 +174,12 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 #alert .toast .toast-text{flex:1;min-width:0;overflow-wrap:anywhere;padding-top:3px}
 #alert .toast-close{flex:0 0 29px;height:29px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:22px;line-height:1;display:grid;place-items:center}
 #alert .toast-close:hover{color:var(--ink);background:var(--raised)}
-#alert .toast.leaving{animation:toast-leave .20s ease-in both;pointer-events:none}
+#alert .toast{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+#alert .toast.leaving{animation:toast-leave .20s ease-in both;pointer-events:none;transition:none}
+#alert .toast.toast-dragging{animation:none;transition:none;transform:translateX(var(--swipe-x,0px));opacity:var(--swipe-opacity,1);cursor:grabbing}
+#alert .toast.toast-reset:not(.leaving){animation:none;transition:transform .18s ease,opacity .18s ease;transform:translateX(0);opacity:1}
+#alert .toast.toast-swipe-out{animation:none;transition:transform .23s ease-in,opacity .20s ease;transform:translateX(var(--swipe-exit,110vw));opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#alert .toast.toast-reset:not(.leaving),#alert .toast.toast-swipe-out{transition:none}}
 @keyframes toast-enter{from{opacity:0;transform:translateY(-9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes toast-leave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
 #mode:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -353,17 +358,61 @@ const title=(t,sub="",extra="")=>`<div class="head"><div><h2>${esc(t)}</h2>${sub
 const btn=(label,action,id="",cl="secondary")=>`<button class="${cl}" data-action="${action}" data-id="${esc(id)}">${esc(label)}</button>`;
 const input=(name,label,opts="")=>`<label class="label">${esc(label)}<input class="field" name="${name}" ${opts}></label>`;
 const select=(name,label,values,selected)=>`<label class="label">${esc(label)}<select class="field" name="${name}">${values.map(v=>`<option value="${esc(v)}"${String(v)===String(selected)?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`;
-let toastTimer=null,toastRemoveTimer=null,toastActive=false,toastRevision=0,connectionAnnounced=false,mfaNoticeIdentity=null;
-function clearToast(){clearTimeout(toastTimer);clearTimeout(toastRemoveTimer);toastTimer=toastRemoveTimer=null;toastActive=false;toastRevision++;$("#alert").innerHTML="";}
-function dismissToast(){if(!toastActive)return;clearTimeout(toastTimer);clearTimeout(toastRemoveTimer);const revision=toastRevision;$("#alert .toast")?.classList.toggle("leaving",true);toastRemoveTimer=setTimeout(()=>{if(revision===toastRevision)clearToast();},210);}
+let toastTimer=null,toastRemoveTimer=null,toastActive=false,toastRevision=0,connectionAnnounced=false,mfaNoticeIdentity=null,toastDeadline=0,toastSwipe=null;
+function clearToast(){clearTimeout(toastTimer);clearTimeout(toastRemoveTimer);toastTimer=toastRemoveTimer=null;toastActive=false;toastDeadline=0;toastSwipe=null;toastRevision++;$("#alert").innerHTML="";}
+function scheduleToastDismiss(duration){const revision=toastRevision;clearTimeout(toastTimer);toastDeadline=Date.now()+duration;toastTimer=setTimeout(()=>{if(revision===toastRevision)dismissToast();},duration);}
+function dismissToast(direction=0){
+ if(!toastActive||toastRemoveTimer!==null)return;
+ clearTimeout(toastTimer);toastTimer=null;toastDeadline=0;toastSwipe=null;
+ const revision=toastRevision,el=$("#alert .toast");
+ if(el){
+  el.classList.toggle("toast-dragging",false);el.classList.toggle("toast-reset",false);
+  if(direction){el.style.setProperty("--swipe-exit",direction>0?"110vw":"-110vw");el.classList.toggle("toast-swipe-out",true);}
+  else el.classList.toggle("leaving",true);
+ }
+ toastRemoveTimer=setTimeout(()=>{if(revision===toastRevision)clearToast();},direction?250:210);
+}
 function msg(s,err=false){
- clearTimeout(toastTimer);clearTimeout(toastRemoveTimer);toastTimer=toastRemoveTimer=null;
+ clearTimeout(toastTimer);clearTimeout(toastRemoveTimer);toastTimer=toastRemoveTimer=null;toastDeadline=0;toastSwipe=null;
  if(!s){clearToast();return;}
- const revision=++toastRevision,kind=err?"error":/Обращаемся|Подождите|Дождитесь|Операция ещё/.test(s)?"info":"success";
+ toastRevision++;const kind=err?"error":/Обращаемся|Подождите|Дождитесь|Операция ещё/.test(s)?"info":"success";
  toastActive=true;$("#alert").innerHTML=`<div class="toast toast-${kind}"><span class="toast-mark" aria-hidden="true">${kind==="error"?"!":kind==="info"?"…":"✓"}</span><span class="toast-text">${esc(s)}</span><button type="button" class="toast-close" data-action="dismiss-toast" aria-label="Закрыть уведомление">×</button></div>`;
  const requiresCheck=err&&/Нет подтверждения операции/.test(s);
- if(!requiresCheck){const duration=err?9000:/письмо|почту/i.test(s)?8000:kind==="info"?3500:4200;toastTimer=setTimeout(()=>{if(revision===toastRevision)dismissToast();},duration);}
+ if(!requiresCheck){const duration=err?9000:/письмо|почту/i.test(s)?8000:kind==="info"?3500:4200;scheduleToastDismiss(duration);}
 }
+function startToastSwipe(e){
+ const el=e.target.closest?.("#alert .toast");
+ if(!el||!toastActive||toastRemoveTimer!==null||toastSwipe||e.isPrimary===false||e.button!==0||e.target.closest?.(".toast-close"))return;
+ const remaining=toastDeadline?Math.max(0,toastDeadline-Date.now()):null;
+ clearTimeout(toastTimer);toastTimer=null;
+ toastSwipe={el,id:e.pointerId,x:e.clientX,y:e.clientY,lastX:0,start:Date.now(),remaining,revision:toastRevision,dragging:false};
+}
+function moveToastSwipe(e){
+ const d=toastSwipe;if(!d||d.id!==e.pointerId||d.revision!==toastRevision)return;
+ const dx=e.clientX-d.x,dy=e.clientY-d.y;
+ if(!d.dragging){
+  if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){finishToastSwipe(e,false);return;}
+  if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.15)return;
+  d.dragging=true;
+  d.el.classList.toggle("toast-reset",false);d.el.classList.toggle("toast-dragging",true);
+  try{d.el.setPointerCapture?.(e.pointerId);}catch{}
+ }
+ d.lastX=dx;d.el.style.setProperty("--swipe-x",dx+"px");
+ d.el.style.setProperty("--swipe-opacity",String(Math.max(.35,1-Math.abs(dx)/Math.max(180,d.el.offsetWidth)*.65)));
+}
+function finishToastSwipe(e,allowDismiss=true){
+ const d=toastSwipe;if(!d||d.id!==e.pointerId)return;toastSwipe=null;
+ if(d.revision!==toastRevision||!toastActive)return;
+ const dx=d.lastX,threshold=Math.min(100,Math.max(55,(d.el.offsetWidth||300)*.23)),quick=Math.abs(dx)>=30&&Date.now()-d.start<260;
+ if(allowDismiss&&d.dragging&&(Math.abs(dx)>=threshold||quick)){dismissToast(Math.sign(dx));return;}
+ if(d.dragging){d.el.classList.toggle("toast-dragging",false);d.el.classList.toggle("toast-reset",true);}
+ if(d.remaining!==null)scheduleToastDismiss(Math.max(600,d.remaining));
+}
+document.addEventListener("pointerdown",startToastSwipe);
+document.addEventListener("pointermove",moveToastSwipe);
+document.addEventListener("pointerup",e=>finishToastSwipe(e,true));
+document.addEventListener("pointercancel",e=>finishToastSwipe(e,false));
+document.addEventListener("lostpointercapture",e=>finishToastSwipe(e,false));
 const admin=()=>staff()&&(demo||assurance==="aal2");
 const getT=id=>tour.find(t=>t.id===id);
 const label=e=>e?e.captain_nick+(e.partner_nick?" + "+e.partner_nick:""):"";
