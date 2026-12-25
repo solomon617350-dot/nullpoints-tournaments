@@ -246,6 +246,105 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 .install-shortcut{margin:18px 0 0;padding:13px 15px;border-radius:13px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface)}.install-shortcut p{font-size:12px;color:var(--muted);margin:3px 0 0}.install-shortcut button{white-space:nowrap}.install-help{margin:10px 0 0;padding:13px;border-radius:11px;background:var(--accent-soft);font-size:13px}
 @media(max-width:600px){.rank-link{grid-template-columns:42px minmax(0,1fr);padding:13px;gap:10px}.rank-link .rank-glyph{width:42px;height:42px;font-size:23px}.rank-link button{grid-column:1/-1;width:100%}.rank-head{padding:22px 15px}.rank-podium{gap:6px}.rank-hero-card{padding:12px 5px}.rank-hero-card b{font-size:12px}.rank-hero-card strong{font-size:22px}.rank-table .rank-row{grid-template-columns:25px minmax(0,1fr) 47px 55px;gap:5px}.rank-name .rank-initial{display:none}.rank-name b{font-size:12px}.rank-places{font-size:11px}.rank-number{font-size:13px}.profile-custom{grid-template-columns:minmax(0,1fr) 111px;padding:16px 12px;gap:9px}.profile-custom .voxel-spin{height:121px}.profile-custom .voxel-object{scale:1.65}.profile-custom .profile-actions .primary{flex-basis:100%}.profile-custom .profile-actions{gap:6px}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bracket-workspace .bracket-viewport{padding:9px}.bracket-controls{padding:8px}.bracket-controls .bracket-path-toggle{font-size:11px}.install-shortcut{align-items:flex-start;flex-direction:column}.install-shortcut button{width:100%}.countdown{font-size:11px;padding:7px}}
 
+/* Sculpted, fully rotatable NullPoints awards. */
+.rank-podium{gap:12px;align-items:stretch}
+.rank-hero-card{--award:#c1cfdf;--award-deep:#67788d;--award-bright:#f4f8ff;--award-ink:#222c3d;--award-glow:#a5badb;--award-haze:#9fb1d619;--medal:var(--award);--medal-deep:var(--award-deep);--medal-bright:var(--award-bright);--glow:var(--award-glow);padding:17px 9px 16px;justify-content:flex-start;background:radial-gradient(ellipse at 50% 2%,var(--award-haze),transparent 75%),var(--surface);border-color:color-mix(in srgb,var(--award) 30%,var(--line));box-shadow:0 6px 23px #0000000a}
+.rank-hero-card.award-gold{--award:#e3ba63;--award-deep:#946022;--award-bright:#fff0a8;--award-ink:#492a11;--award-glow:#f0c468;--award-haze:#cba04b2b;border-color:#b99757a0}
+.rank-hero-card.award-bronze{--award:#d5946c;--award-deep:#844a32;--award-bright:#ffddbe;--award-ink:#47291f;--award-glow:#e9a47e;--award-haze:#bc7e4f22}
+.rank-hero-card.award-other{--award:#ac99ec;--award-deep:#5e4796;--award-bright:#eee4ff;--award-ink:#32234f;--award-glow:#b8a1ff;--award-haze:#9b74e722}
+.rank-hero-card .rank-award-spin{display:grid;place-items:center;position:relative;width:100%;height:111px;padding:0;margin:0 0 7px;perspective:600px;background:none;border:0;border-radius:12px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+.rank-hero-card .rank-award-spin:active{cursor:grabbing}
+.rank-award-spin .medal-object{width:88px;max-width:90%;transform:rotateX(-11deg) rotateY(var(--yaw,-18deg));animation:rankAwardFloat 4.3s ease-in-out infinite}
+.award-gold .rank-award-spin .medal-object{width:94px}
+.rank-award-spin .medal-aura{width:100%;height:82%;opacity:.23;filter:blur(11px)}
+.rank-award-spin .medal-shadow{left:34%;width:32%;bottom:4px;opacity:.5}
+.rank-award-spin .medal-layer{background:repeating-conic-gradient(from 6deg,var(--award-deep) 0deg 7deg,var(--award) 8deg 10deg,var(--award-deep) 11deg 13deg);border-color:var(--award-deep)}
+.rank-award-spin .medal-face{color:var(--award-ink);border:1.5px solid var(--award-bright);background:radial-gradient(ellipse at 23% 18%,#ffffff66,transparent 34%),conic-gradient(from 30deg,var(--award-bright),var(--award),var(--award-deep),var(--award),var(--award-bright),var(--award-deep),var(--award-bright));box-shadow:inset 0 0 0 4px var(--award-deep),inset 0 0 0 5.5px var(--award-bright),inset 0 0 0 8px var(--award),inset 0 0 14px #44341d50}
+.rank-award-spin .medal-face:before{inset:15%;border-color:#ffffff75 #49352160 #49352168 #ffffff75;box-shadow:0 0 0 1px #34231633;background:radial-gradient(circle at 35% 22%,#fff5,transparent 63%)}
+.rank-award-spin .medal-face:after{animation-delay:-.8s}
+.rank-coin-stamp{position:relative;display:grid;place-items:center;gap:3px;z-index:1;line-height:1;color:var(--award-ink);text-shadow:0 1px 0 #ffffff80}
+.rank-coin-number{font-size:37px;font-weight:950;letter-spacing:-2px;line-height:.98}
+.rank-coin-brand{font-size:6.5px;line-height:1;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
+.rank-coin-back .rank-coin-number{font-size:28px;letter-spacing:-1.6px}
+.rank-coin-accent{position:absolute;width:4px;height:4px;background:var(--award-ink);transform:rotate(45deg);opacity:.62;top:48%;left:18%;box-shadow:0 1px 0 #fff6}
+.rank-coin-accent.right{left:auto;right:18%}
+.rank-hero-card .rank-place-label{display:block;color:var(--muted);font-size:11px;font-weight:760;letter-spacing:.25px;margin-bottom:4px;white-space:nowrap}
+.rank-hero-card.award-gold .rank-place-label{color:color-mix(in srgb,var(--award-deep) 58%,var(--ink))}
+:root[data-theme=dark] .rank-hero-card.award-gold .rank-place-label{color:#e7c780}
+.rank-hero-card .rank-player-nick{font-size:clamp(12px,1.3vw,16px);min-height:2.5em;display:flex;align-items:center;justify-content:center;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.rank-hero-card .rank-points{display:block;color:var(--accent);font-size:clamp(25px,3vw,33px);margin:7px 0 2px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.7px}
+.rank-hero-card .rank-points-caption{font-size:10px;color:var(--muted)}
+.rank-award-hint{margin:8px 0 17px;color:var(--muted);font-size:12px;text-align:right}
+@keyframes rankAwardFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.rank-award-spin:focus-visible,.trophy-spin:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rank-award-spin[data-dragging] .medal-object,.rank-award-spin:hover .medal-object{animation-play-state:paused}
+
+/* Original faceted gold trophy with a dark pedestal and purple NP crest. */
+.trophy-spin{position:relative;display:grid;place-items:center;isolation:isolate;width:124px;height:134px;padding:0;border:0;border-radius:14px;background:transparent;color:inherit;perspective:480px;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;cursor:grab;overflow:visible}
+.trophy-spin:active{cursor:grabbing}
+.trophy-spin .trophy-glow{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(ellipse,#e2b6555a,transparent 67%);filter:blur(4px);pointer-events:none}
+.trophy-spin .trophy-ground{position:absolute;bottom:3px;left:25%;width:50%;height:9px;background:#0006;border-radius:50%;filter:blur(4px);pointer-events:none}
+.trophy-object{width:110px;height:118px;position:relative;display:block;flex:none;transform-style:preserve-3d;transform:rotateX(-13deg) rotateY(var(--yaw,-18deg));transition:transform .65s cubic-bezier(.2,.8,.2,1);animation:rankAwardFloat 4.8s ease-in-out infinite;pointer-events:none}
+.trophy-spin[data-dragging] .trophy-object{transition:none;animation-play-state:paused}
+.trophy-spin:hover .trophy-object{animation-play-state:paused}
+.trophy-face{position:absolute;display:block;backface-visibility:hidden;transform-origin:center;box-shadow:inset 0 1px 0 #fff2}
+.trophy-cap{position:absolute;display:block;transform-origin:center;background:radial-gradient(circle at 30% 20%,#fff1c1,#d9aa50 58%,#955b26);border:1px solid #e6ba62;border-radius:50%}
+.trophy-cap.cup-mouth{background:radial-gradient(ellipse,#2c1a13 8%,#553114 66%,#8d531f 75%,#ffe4a0 78%,#e4b359 90%,#aa6929);border:1px solid #f8d78e}
+.trophy-cap.obsidian{background:linear-gradient(130deg,#52485c,#191622);border-color:#6d5f73}
+.trophy-handle{position:absolute;width:28px;height:43px;top:21px;left:4px;clip-path:polygon(0 0,100% 0,100% 19%,23% 19%,23% 50%,43% 74%,100% 74%,100% 94%,31% 94%,0 58%);background:linear-gradient(146deg,#fff1ad 0%,#d19c46 38%,#945621 75%,#f0c675);transform:translateZ(var(--z));transform-origin:50% 50%}
+.trophy-handle.handle-right{left:auto;right:4px;scale:-1 1}
+.trophy-crest{position:absolute;left:44px;top:30px;width:22px;height:19px;border:1px solid #f6db95;border-radius:5px;display:grid;place-items:center;background:linear-gradient(145deg,#b993f1,#6950ac 45%,#2f254d);color:#fff1c5;font-size:8px;font-weight:950;letter-spacing:-.3px;box-shadow:inset 0 0 0 1px #2c2049,0 1px 1px #523212;backface-visibility:hidden;transform:translateZ(23px) rotateX(-15deg)}
+.trophy-crest.back{transform:rotateY(180deg) translateZ(23px) rotateX(-15deg)}
+.trophy-plaque{position:absolute;left:40px;top:98px;width:30px;height:9px;display:grid;place-items:center;background:linear-gradient(120deg,#fbdc88,#ae762c);color:#332418;font-size:5px;font-weight:950;letter-spacing:.25px;backface-visibility:hidden;border-radius:1px;transform:translateZ(22px)}
+.trophy-plaque.back{transform:rotateY(180deg) translateZ(22px)}
+.rank-link{grid-template-columns:104px minmax(0,1fr) auto;min-height:130px;padding:13px 19px;gap:12px;background:radial-gradient(ellipse at 6% 40%,#d4ab5920,transparent 28%),var(--surface)}
+.rank-link .trophy-spin{grid-column:1;width:104px;height:103px}
+.rank-link .trophy-object{scale:.78}
+.rank-link .trophy-spin .trophy-ground{bottom:4px}
+.rank-link h3{font-size:20px;letter-spacing:-.4px}
+.rank-link .rank-teaser-info{min-width:0}
+.rank-head{display:grid;grid-template-columns:minmax(0,1fr) 126px;align-items:center;gap:9px;padding:22px 24px}
+.rank-head .trophy-spin{width:126px;height:128px}
+.rank-head .trophy-glow{inset:-8px;background:radial-gradient(ellipse,#e7bd6470,transparent 65%)}
+.rank-head .trophy-ground{background:#0007}
+.rank-head h2{margin-bottom:6px}
+.rank-head .rank-head-copy{min-width:0}
+.achievement .badge-emblem.trophy-emblem{display:block;position:relative;overflow:visible;padding:0}
+.achievement .trophy-spin{width:36px;height:36px;perspective:270px;border-radius:9px}
+.achievement .trophy-object{scale:.29}
+.achievement .trophy-glow{display:none}
+.achievement .trophy-ground{bottom:1px;width:40%;left:30%;height:4px;filter:blur(2px)}
+@media(max-width:600px){
+ .rank-podium{gap:7px}
+ .rank-hero-card{padding:10px 5px 13px;border-radius:12px}
+ .rank-hero-card .rank-award-spin{height:83px;margin-bottom:6px}
+ .rank-award-spin .medal-object{width:61px;max-width:90%}
+ .award-gold .rank-award-spin .medal-object{width:66px}
+ .rank-award-spin .medal-face{box-shadow:inset 0 0 0 3px var(--award-deep),inset 0 0 0 4px var(--award-bright),inset 0 0 0 5.5px var(--award),inset 0 0 8px #44341d50}
+ .rank-coin-number{font-size:27px;letter-spacing:-1px}
+ .rank-coin-back .rank-coin-number{font-size:21px;letter-spacing:-1px}
+ .rank-coin-brand{font-size:4.7px;letter-spacing:.38px}
+ .rank-coin-accent{width:3px;height:3px;left:17%}
+ .rank-coin-accent.right{left:auto;right:17%}
+ .rank-hero-card .rank-player-nick{font-size:12px;min-height:2.55em}
+ .rank-hero-card .rank-place-label{font-size:10px}
+ .rank-hero-card .rank-points{font-size:25px}
+ .rank-award-hint{font-size:11px;text-align:center;margin:8px 0 12px}
+ .rank-link{grid-template-columns:77px minmax(0,1fr);padding:10px 12px;gap:8px}
+ .rank-link .trophy-spin{grid-column:1;grid-row:1;width:77px;height:85px}
+ .rank-link .trophy-object{scale:.63}
+ .rank-link .rank-teaser-info{grid-row:1;grid-column:2}
+ .rank-link>.primary{grid-column:1/-1;width:100%}
+ .rank-link h3{font-size:18px}
+ .rank-head{grid-template-columns:minmax(0,1fr) 80px;padding:16px 13px;gap:5px}
+ .rank-head h2{font-size:clamp(21px,5.4vw,27px);line-height:1.15;overflow-wrap:anywhere}
+ .rank-head p{font-size:12px;line-height:1.5}
+ .rank-head .trophy-spin{width:80px;height:103px}
+ .rank-head .trophy-object{scale:.7}
+}
+@media(max-width:350px){.rank-hero-card .rank-award-spin{height:75px}.rank-award-spin .medal-object{width:54px}.award-gold .rank-award-spin .medal-object{width:59px}.rank-coin-number{font-size:24px}.rank-coin-brand{font-size:4px}}
+.trophy-handle{width:35px;height:38px;top:15px}
+
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
 <header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
@@ -660,7 +759,8 @@ function syncTheme(){const dark=document.documentElement.dataset.theme==="dark";
 syncTheme();
 document.getElementById("theme-toggle").addEventListener("click",()=>{const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.setItem("np-theme",theme)}catch{}syncTheme();});
 const medalDrags=new WeakMap();
-function medalRotate(b,angle){b.dataset.yaw=String(angle);b.style.setProperty("--yaw",angle+"deg");}
+const awardYaw=new Map();
+function medalRotate(b,angle){b.dataset.yaw=String(angle);b.style.setProperty("--yaw",angle+"deg");if(b.dataset.awardKey)awardYaw.set(b.dataset.awardKey,angle);}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest?.("[data-medal-spin]");if(!b||e.button!==0)return;b.removeAttribute("data-dragged");medalDrags.set(b,{id:e.pointerId,x:e.clientX,base:Number(b.dataset.yaw)||0,moved:false});b.setPointerCapture?.(e.pointerId);});
 document.addEventListener("pointermove",e=>{const b=e.target.closest?.("[data-medal-spin]"),d=b&&medalDrags.get(b);if(!d||d.id!==e.pointerId)return;const delta=e.clientX-d.x;if(Math.abs(delta)>5||d.moved){d.moved=true;b.setAttribute("data-dragging","");medalRotate(b,d.base+delta*2.15);}});
 function endMedalDrag(e){const b=e.target.closest?.("[data-medal-spin]"),d=b&&medalDrags.get(b);if(!d)return;medalDrags.delete(b);b.removeAttribute("data-dragging");if(d.moved)b.setAttribute("data-dragged","");}
@@ -690,12 +790,45 @@ function rankNicknames(label){return String(label||"").split(/\s*\+\s*/).filter(
 function liveFinal(t,ms=matches.filter(m=>m.tournament_id===t.id)){const finalRound=Math.max(0,...ms.map(m=>Number(m.round)||0));return finalRound>0?ms.find(m=>Number(m.round)===finalRound&&m.a&&m.b&&m.a!==m.b&&[m.a,m.b].includes(m.winner)):null}
 function tournamentPlacements(t){if(t.status!=="completed")return [];const a=archived(t);if(a)return a.podium;const ms=matches.filter(m=>m.tournament_id===t.id),final=liveFinal(t,ms);if(!final)return [];const bronze=ms.find(m=>Number(m.round)===0&&m.a&&m.b&&[m.a,m.b].includes(m.winner));return [final.winner===final.a?final.a_name:final.b_name,final.winner===final.a?final.b_name:final.a_name,bronze?(bronze.winner===bronze.a?bronze.a_name:bronze.b_name):null]}
 function rankingRows(){const rows=new Map(),seen=new Set();for(const t of visibleTournaments()){if(t.status!=="completed")continue;const key=t.archive_key||t.id;if(seen.has(key))continue;seen.add(key);const credited=new Set();tournamentPlacements(t).forEach((team,i)=>rankNicknames(team).forEach(n=>{const k=n.toLowerCase();if(credited.has(k))return;credited.add(k);const row=rows.get(k)||{nick:n,points:0,places:[0,0,0]};row.points+=[100,60,30][i]||0;row.places[i]++;rows.set(k,row)}))}return [...rows.values()].sort((a,b)=>b.points-a.points||b.places[0]-a.places[0]||b.places[1]-a.places[1]||a.nick.localeCompare(b.nick)).map((r,i,arr)=>({...r,rank:i&&r.points===arr[i-1].points&&r.places[0]===arr[i-1].places[0]&&r.places[1]===arr[i-1].places[1]?1+arr.findIndex(x=>x.points===r.points&&x.places[0]===r.places[0]&&x.places[1]===r.places[1]):i+1}))}
-function rankTeaser(){return `<section class="rank-link"><span class="rank-glyph" aria-hidden="true">🏆</span><div><h3>Рейтинг игроков</h3><p>Турнирные очки и лучшие игроки NullPoints</p></div>${btn("Открыть рейтинг →","page","ranking","primary")}</section>`}
-function rankingPage(){const rows=rankingRows(),complete=demo||(!offline&&publicStatus==="ready"&&matchesStatus==="ready");return title("Рейтинг игроков","",btn("← На главную","page","home"))+`<section class="rank-head"><h2>NullPoints Ranking</h2><p>Очки за подтверждённые места: <strong>1-е — 100, 2-е — 60, 3-е — 30.</strong> Каждый игрок команды получает очки за её место. Очки — только статистика, не деньги.</p></section>${!complete?'<p class="muted">'+(matchesStatus==="error"||offline||publicStatus==="error"?"Показаны только доступные архивные результаты. "+btn("Обновить","retry-public"):"Обновляем рейтинг по матчам… Пока показаны известные результаты.")+'</p>':""}${rows.length?`<div class="rank-podium">${rows.slice(0,3).map((r)=>`<div class="rank-hero-card"><span class="rank-medal" aria-hidden="true">${["🥇","🥈","🥉"][r.rank-1]||"🏅"}</span><small>${r.rank} место</small><b>${esc(r.nick)}</b><strong>${r.points}</strong><small>очков</small></div>`).join("")}</div><div class="panel rank-table"><h3>Все игроки</h3><div class="rank-row head-row"><span>№</span><span>Игрок</span><span class="rank-places">Топ-3</span><span class="rank-number">Очки</span></div>${rows.map(r=>`<div class="rank-row"><span class="rank-position">${r.rank}</span><span class="rank-name"><span class="rank-initial" aria-hidden="true">${esc(r.nick.slice(0,2).toUpperCase())}</span><b>${esc(r.nick)}</b></span><span class="rank-places">${r.places.reduce((a,b)=>a+b,0)}</span><strong class="rank-number">${r.points}</strong></div>`).join("")}<p class="rank-rule">Рейтинг по публичным игровым никам, включая достоверные архивные призовые места. Неизвестные результаты не учитываются.</p></div>`:'<div class="empty">Подтверждённых призовых мест пока нет.</div>'}`}
+function awardStart(key){return Number(awardYaw.get(key)??-18)}
+function rankMedalHTML(r){
+ const key="rank:"+r.nick.toLowerCase(),yaw=awardStart(key),rank=Number(r.rank)||1;
+ return `<button class="medal-spin rank-award-spin" type="button" data-medal-spin data-award-key="${esc(key)}" data-yaw="${yaw}" style="--yaw:${yaw}deg" aria-label="Повернуть медаль за ${rank} место: ${esc(r.nick)}"><span class="medal-aura" aria-hidden="true"></span><span class="medal-shadow" aria-hidden="true"></span><span class="medal-object" aria-hidden="true">${Array.from({length:7},()=>'<span class="medal-layer"></span>').join("")}<span class="medal-face medal-front"><span class="rank-coin-accent"></span><span class="rank-coin-accent right"></span><span class="rank-coin-stamp"><span class="rank-coin-number">${rank}</span><span class="rank-coin-brand">NullPoints</span></span></span><span class="medal-face medal-back rank-coin-back"><span class="rank-coin-accent"></span><span class="rank-coin-accent right"></span><span class="rank-coin-stamp"><span class="rank-coin-number">NP</span><span class="rank-coin-brand">Ranking</span></span></span></span></button>`;
+}
+let trophyMeshCache="";
+function trophyMesh(){
+ if(trophyMeshCache)return trophyMeshCache;
+ const n=12,half=Math.tan(Math.PI/n),rad=Math.PI/180,nice=v=>Math.round(v*1000)/1000;
+ // Each trapezoid is a plane in 3D; rims and base have actual depth.
+ const band=(y0,r0,y1,r1,material="gold")=>{
+  const h=y1-y0,s=Math.hypot(h,r1-r0),w=2*Math.max(r0,r1)*half,top=2*r0*half/w*100,bottom=2*r1*half/w*100;
+  const polygon=`polygon(${nice((100-top)/2)}% 0%,${nice((100+top)/2)}% 0%,${nice((100+bottom)/2)}% 100%,${nice((100-bottom)/2)}% 100%)`;
+  return Array.from({length:n},(_,i)=>{
+   const a=360*i/n,light=.5+.5*Math.cos((a-32)*rad),base=material==="dark"?18+light*18:material==="rim"?48+light*27:36+light*28;
+   const hue=material==="dark"?265:39,sat=material==="dark"?15:70;
+   const color=`linear-gradient(112deg,hsl(${hue} ${sat}% ${nice(Math.min(96,base+14))}%),hsl(${hue} ${sat}% ${nice(base)}%) 54%,hsl(${hue} ${sat}% ${nice(Math.max(8,base-8))}%))`;
+   return `<span class="trophy-face" style="left:${nice(55-w/2)}px;top:${nice((y0+y1-s)/2)}px;width:${nice(w)}px;height:${nice(s)}px;clip-path:${polygon};background:${color};transform:rotateY(${a}deg) translateZ(${nice((r0+r1)/2)}px) rotateX(${nice(Math.atan2(r1-r0,h)/rad)}deg)"></span>`;
+  }).join("");
+ };
+ const cap=(y,r,cls="",up=true)=>{
+  const d=2*r/Math.cos(Math.PI/n);
+  return `<span class="trophy-cap ${cls}" style="left:${nice(55-d/2)}px;top:${nice(y-d/2)}px;width:${nice(d)}px;height:${nice(d)}px;transform:rotateX(${up?-90:90}deg)"></span>`;
+ };
+ const handles=Array.from({length:7},(_,i)=>[-1,1].map(side=>`<span class="trophy-handle ${side===1?"handle-right":""}" style="--z:${i-3}px"></span>`).join("")).join("");
+ trophyMeshCache=handles+band(8,25,11,27,"rim")+band(11,27,15,26,"rim")+cap(8,25,"cup-mouth")+band(15,26,27,23)+band(27,23,42,18)+band(42,18,53,11)+band(53,11,59,7,"rim")+band(59,7,63,8,"rim")+band(63,8,66,5)+band(66,5,80,5)+band(80,5,86,14)+band(86,14,90,17,"rim")+band(90,17,94,22,"dark")+cap(94,22,"obsidian")+band(94,22,108,22,"dark")+band(108,22,111,25,"rim")+band(111,25,114,25,"dark")+cap(114,25,"obsidian",false)+'<span class="trophy-crest">NP</span><span class="trophy-crest back">NP</span><span class="trophy-plaque">NULLPOINTS</span><span class="trophy-plaque back">NULLPOINTS</span>';
+ return trophyMeshCache;
+}
+function trophyHTML(kind){
+ const key="trophy:"+kind,yaw=awardStart(key);
+ return `<button type="button" class="trophy-spin" data-medal-spin data-award-key="${key}" data-yaw="${yaw}" style="--yaw:${yaw}deg" aria-label="Повернуть 3D-кубок NullPoints"><span class="trophy-glow" aria-hidden="true"></span><span class="trophy-ground" aria-hidden="true"></span><span class="trophy-object" aria-hidden="true">${trophyMesh()}</span></button>`;
+}
+
+function rankTeaser(){return `<section class="rank-link">${trophyHTML("home")}<div class="rank-teaser-info"><h3>Рейтинг игроков</h3><p>Турнирные очки и лучшие игроки NullPoints</p></div>${btn("Открыть рейтинг →","page","ranking","primary")}</section>`}
+function rankingPage(){const rows=rankingRows(),complete=demo||(!offline&&publicStatus==="ready"&&matchesStatus==="ready");return title("Рейтинг игроков","",btn("← На главную","page","home"))+`<section class="rank-head"><div class="rank-head-copy"><h2>NullPoints Ranking</h2><p>Очки за подтверждённые места: <strong>1-е — 100, 2-е — 60, 3-е — 30.</strong> Каждый участник команды получает очки за её место. Очки — только статистика, не деньги.</p></div>${trophyHTML("ranking")}</section>${!complete?'<p class="muted">'+(matchesStatus==="error"||offline||publicStatus==="error"?"Показаны только доступные архивные результаты. "+btn("Обновить","retry-public"):"Обновляем рейтинг по матчам… Пока показаны известные результаты.")+'</p>':""}${rows.length?`<div class="rank-podium">${rows.slice(0,3).map((r)=>`<div class="rank-hero-card award-${["gold","silver","bronze"][r.rank-1]||"other"}">${rankMedalHTML(r)}<small class="rank-place-label">${r.rank} место</small><b class="rank-player-nick">${esc(r.nick)}</b><strong class="rank-points">${r.points}</strong><small class="rank-points-caption">очков</small></div>`).join("")}</div><p class="rank-award-hint">Поворачивай медали и кубок пальцем или мышью ↔</p><div class="panel rank-table"><h3>Все игроки</h3><div class="rank-row head-row"><span>№</span><span>Игрок</span><span class="rank-places">Топ-3</span><span class="rank-number">Очки</span></div>${rows.map(r=>`<div class="rank-row"><span class="rank-position">${r.rank}</span><span class="rank-name"><span class="rank-initial" aria-hidden="true">${esc(r.nick.slice(0,2).toUpperCase())}</span><b>${esc(r.nick)}</b></span><span class="rank-places">${r.places.reduce((a,b)=>a+b,0)}</span><strong class="rank-number">${r.points}</strong></div>`).join("")}<p class="rank-rule">Рейтинг по публичным игровым никам, включая достоверные архивные призовые места. Неизвестные результаты не учитываются.</p></div>`:'<div class="empty">Подтверждённых призовых мест пока нет.</div>'}`}
 
 function personalResults(){const eReady=demo||(privateStatus==="ready"&&publicStatus==="ready"),mReady=demo||matchesStatus==="ready";const mine=eReady?entries.filter(e=>own(e)&&["accepted","ready"].includes(e.state)&&publicTournament(getT(e.tournament_id))):[];const ids=new Set(mine.map(e=>e.id));const known=eReady&&mReady;const linked=known?matches.filter(m=>m.a&&m.b&&m.winner&&[m.a,m.b].includes(m.winner)&&(ids.has(m.a)||ids.has(m.b))):[];return {known,eReady,mReady,mine,ids,linked,wins:linked.filter(m=>ids.has(m.winner)).length}}
 function favoriteKit(mine){const tally=new Map();for(const id of new Set(mine.map(e=>e.tournament_id))){const k=getT(id)?.kit;if(k)tally.set(k,(tally.get(k)||0)+1)}return [...tally.entries()].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])))[0]?.[0]||"—"}
-function achievements(s){const gold=s.known&&visibleTournaments().some(t=>t.status==="completed"&&!archived(t)&&s.ids.has(liveFinal(t)?.winner)),items=[["⚔","Первый матч","1 подтверждённый матч",s.linked.length>=1],["★","Первая победа","1 победа",s.wins>=1],["◆","Три победы","3 победы за всё время",s.wins>=3],["🏆","Чемпион","Победа в финале турнира",gold]];return `<section class="panel achievement-card"><div class="head"><div><h3>Достижения</h3><p class="sub">${s.known?items.filter(i=>i[3]).length+" из "+items.length+" открыто":"Проверяем результаты…"}</p></div></div><div class="achievement-grid">${items.map(([icon,name,info,on])=>`<div class="achievement ${s.known&&on?"on":""}"><span class="badge-emblem" aria-hidden="true">${icon}</span><strong>${name}</strong><small>${info}</small><small>${s.known?(on?"✓ Открыто":"Закрыто"):"—"}</small></div>`).join("")}</div></section>`}
+function achievements(s){const gold=s.known&&visibleTournaments().some(t=>t.status==="completed"&&!archived(t)&&s.ids.has(liveFinal(t)?.winner)),items=[["⚔","Первый матч","1 подтверждённый матч",s.linked.length>=1],["★","Первая победа","1 победа",s.wins>=1],["◆","Три победы","3 победы за всё время",s.wins>=3],["cup","Чемпион","Победа в финале турнира",gold]];return `<section class="panel achievement-card"><div class="head"><div><h3>Достижения</h3><p class="sub">${s.known?items.filter(i=>i[3]).length+" из "+items.length+" открыто":"Проверяем результаты…"}</p></div></div><div class="achievement-grid">${items.map(([icon,name,info,on])=>`<div class="achievement ${s.known&&on?"on":""}">${icon==="cup"?`<span class="badge-emblem trophy-emblem">${trophyHTML("achievement")}</span>`:`<span class="badge-emblem" aria-hidden="true">${icon}</span>`}<strong>${name}</strong><small>${info}</small><small>${s.known?(on?"✓ Открыто":"Закрыто"):"—"}</small></div>`).join("")}</div></section>`}
 function nextOpponent(s=personalResults()){if(!s.known)return null;return matches.filter(m=>!m.winner&&m.a&&m.b&&getT(m.tournament_id)?.status==="live"&&(s.ids.has(m.a)||s.ids.has(m.b))).sort((a,b)=>Number(a.round)-Number(b.round)||Number(a.slot)-Number(b.slot))[0]||null}
 function nextOpponentHTML(s){const m=nextOpponent(s);if(!m)return "";return `<div class="next-match"><h3>Следующий матч</h3><b>${esc((s.ids.has(m.a)?m.b_name:m.a_name)||"Соперник определён")}</b><p>${esc(getT(m.tournament_id)?.title||"Турнир")} · ${m.round===0?"Матч за 3 место":"Раунд "+m.round}</p>${btn("Открыть сетку","bracket",m.tournament_id,"primary")}</div>`}
 let noticedMatch="";
