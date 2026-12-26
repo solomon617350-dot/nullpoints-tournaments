@@ -554,6 +554,8 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 .registration-full{padding:14px;text-align:left}
 .field[readonly]{opacity:.85}
 @media(max-width:600px){.match .scoreform input{font-size:16px}.admin-summary .btnrow{flex-wrap:wrap}.draw-disabled{max-width:100%}}
+
+.archive-score{display:inline-flex;flex-shrink:0;gap:6px;align-items:center;font-variant-numeric:tabular-nums}.archive-score b{font-size:13px}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
 <header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
@@ -566,6 +568,15 @@ const $=s=>document.querySelector(s), esc=x=>String(x??"").replace(/[&<>"']/g,c=
 let sessionStatus="connecting", statusFilter="all";
 let audit=[],api=null, demo=true, user=null,role=null,profile=null, page="home",filter="Все",selected=null, tour=[], entries=[],matches=[],reports=[],news=[],counts={},busy=false;
 const archiveData={
+ vanilla:{
+  places:[1000,600,400],
+  podium:["6vnt + catboymeowfia","tendars + gryaznylka1639","LIMONnub + vvestixide"],
+  note:"Турнир 26 декабря 2026 года. Показаны подтверждённые итоговые места, финал и матч за третье место. Остальные стадии будут добавлены после сверки составов и результатов.",
+  rounds:[
+   {title:"Финал",matches:[["6vnt + catboymeowfia","tendars + gryaznylka1639",0,null,[6,4]]]},
+   {title:"Матч за 3 место",matches:[["LIMONnub + vvestixide","Luki66613 + Rewinduz",0,null,[4,0]]]}
+  ]
+ },
  op:{
   places:[1000,700,300],
   podium:["Opasniy_Troll + 3lou_h1zle","ytggre + dahuphastel","maksim113 + Evil_Prime_Loki"],
@@ -624,7 +635,7 @@ const prizePlaces=t=>{
 function prizeText(t){const p=prizePlaces(t);if(p.length)return money(p.reduce((a,b)=>a+b,0));const raw=String(t?.prize||"").trim();if(!raw||raw==="[]"||raw==="Без призового фонда"||raw==="Без взноса")return "Без призового фонда";if(/^\d[\d\s]*$/.test(raw))return money(Number(raw.replace(/\s/g,"")));return raw;}
 function prizeDetail(t){const p=prizePlaces(t);if(!p.length)return "";return `<div class="prize-detail"><h3>Призовые места</h3>${p.map((v,i)=>`<div class="prize-row"><span>${i+1} место</span><strong>${money(v)}</strong></div>`).join("")}<div class="prize-row sum"><span>Общий призовой фонд</span><strong>${prizeText(t)}</strong></div></div>`;}
 function historicalCount(t){return archived(t)?t.capacity:(demo||countsKnown?counts[t.id]||0:"—");}
-function archiveBracket(t){const a=archived(t);return `${podiumHTML(t,a.podium)}<div class="archive-note">${esc(a.note)}</div>${bracketWorkspace(`<div class="archive-scroll"><div class="archive-bracket">${a.rounds.map(r=>`<div class="archive-col"><h4>${esc(r.title)}</h4><div class="archive-stack">${r.matches.map(m=>`<article class="archive-match">${m[3]?`<div class="group-label">${esc(m[3])}</div>`:""}${m.slice(0,2).map((name,i)=>`<div class="archive-team ${m[2]===i?"archive-winner"+(name===a.podium[0]?" champion-path":""):""}"><span>${esc(name)}</span>${m[2]===i?'<span class="win-mark" title="Победитель" aria-label="Победитель">✓</span>':""}</div>`).join("")}</article>`).join("")}</div></div>`).join("")}</div></div>`,t,Boolean(a.podium[0]))}`;}
+function archiveBracket(t){const a=archived(t);return `${podiumHTML(t,a.podium)}<div class="archive-note">${esc(a.note)}</div>${bracketWorkspace(`<div class="archive-scroll"><div class="archive-bracket">${a.rounds.map(r=>`<div class="archive-col"><h4>${esc(r.title)}</h4><div class="archive-stack">${r.matches.map(m=>`<article class="archive-match">${m[3]?`<div class="group-label">${esc(m[3])}</div>`:""}${m.slice(0,2).map((name,i)=>`<div class="archive-team ${m[2]===i?"archive-winner"+(name===a.podium[0]?" champion-path":""):""}"><span>${esc(name)}</span><span class="archive-score" aria-label="${Array.isArray(m[4])?"Счёт "+esc(m[4][i]):""}">${Array.isArray(m[4])?'<b>'+esc(m[4][i])+'</b>':""}${m[2]===i?'<span class="win-mark" title="Победитель" aria-label="Победитель">✓</span>':""}</span></div>`).join("")}</article>`).join("")}</div></div>`).join("")}</div></div>`,t,Boolean(a.podium[0]))}`;}
 function voxelBlock(kind){return `<span class="voxel-part voxel-${kind}">${["front","back","left","right","top","bottom"].map(face=>`<span class="voxel-face voxel-${face}">${kind==="head"&&face==="front"?'<i></i><i></i>':""}</span>`).join("")}</span>`;}
 function podiumHTML(t,winners){
  if(!winners||!winners[0])return "";
@@ -715,7 +726,7 @@ async function authSubmit(type,f,id){
  }finally{if(captchaWidget!==null&&window.turnstile){try{window.turnstile.reset(captchaWidget)}catch{}captchaToken=null;}}
 }
 
-const original=[{id:"vanilla",title:"Vanilla 2×2",kit:"Vanilla",team_size:2,capacity:16,starts_at:"2026-12-26T09:00:00Z",servers:["Aormio","Feelz","Pvpcult"],prize:"2 000 ₽ · 1 000 / 600 / 400 ₽",status:"open"},{id:"beast",title:"BEAST 1×1",kit:"BEAST",team_size:1,capacity:16,starts_at:"2026-12-11T09:00:00Z",servers:[],prize:"1 500 ₽",status:"completed",arch:"1. welfinnn · 2. Aryr4ek6969gay67 · 3. 3lou_h1zle"},{id:"op",title:"OP 2×2",kit:"OP",team_size:2,capacity:16,starts_at:"2026-11-28T09:00:00Z",servers:[],prize:"2 000 ₽",status:"completed",arch:"1. Opasniy_Troll + 3lou_h1zle · 2. ytggre + dahuphastel · 3. maksim113 + Evil_Prime_Loki"}];
+const original=[{id:"vanilla",archive_key:"vanilla",archive_date:"2026-12-26",title:"Vanilla 2×2",kit:"Vanilla",team_size:2,capacity:16,starts_at:"2026-12-26T09:00:00Z",servers:[],prizes:[1000,600,400],status:"completed"},{id:"beast",title:"BEAST 1×1",kit:"BEAST",team_size:1,capacity:16,starts_at:"2026-12-11T09:00:00Z",servers:[],prize:"1 500 ₽",status:"completed",arch:"1. welfinnn · 2. Aryr4ek6969gay67 · 3. 3lou_h1zle"},{id:"op",title:"OP 2×2",kit:"OP",team_size:2,capacity:16,starts_at:"2026-11-28T09:00:00Z",servers:[],prize:"2 000 ₽",status:"completed",arch:"1. Opasniy_Troll + 3lou_h1zle · 2. ytggre + dahuphastel · 3. maksim113 + Evil_Prime_Loki"}];
 const sample={tour:[...original,{id:"test",title:"Тестовый турнир OP",kit:"OP",team_size:1,capacity:4,starts_at:"2026-12-26T09:00:00Z",servers:["Aormio","Feelz"],prize:"Без призового фонда",status:"checkin"}],entries:[1,2,3,4].map(i=>({id:"e"+i,tournament_id:"test",captain:"demo"+i,captain_nick:"DemoPlayer"+i,partner:null,server:"Aormio",state:"ready"})),matches:[],news:[],reports:[]};
 let db; try{db=JSON.parse(localStorage.getItem("np-safe-demo-1")||"null")}catch{} if(!db||!Array.isArray(db.tour))db=JSON.parse(JSON.stringify(sample));
 const save=()=>{try{localStorage.setItem("np-safe-demo-1",JSON.stringify(db))}catch{}};
@@ -840,7 +851,7 @@ async function refresh(){if(demo){tour=db.tour;entries=admin()?db.entries:db.ent
 const publicTournament=t=>Boolean(t&&t.status!=="cancelled");
 const visibleTournaments=()=>tour.filter(publicTournament);
 const activeEvent=t=>["open","checkin","live"].includes(t.status);
-function sortedTournaments(ts){return [...ts].sort((a,b)=>Number(activeEvent(b))-Number(activeEvent(a))||(activeEvent(a)?(Date.parse(a.starts_at)||Infinity)-(Date.parse(b.starts_at)||Infinity):(Date.parse(b.starts_at)||0)-(Date.parse(a.starts_at)||0)));}
+function sortedTournaments(ts){return [...ts].sort((a,b)=>Number(activeEvent(b))-Number(activeEvent(a))||(activeEvent(a)?(Date.parse(a.starts_at)||Infinity)-(Date.parse(b.starts_at)||Infinity):(Date.parse(b.archive_date||b.starts_at)||0)-(Date.parse(a.archive_date||a.starts_at)||0)));}
 function kitIcon(kit){const k=kits.includes(kit)?kit:"OP";return `<span class="kit-icon icon-${k}" aria-hidden="true"></span>`;}
 function kitFilters(){return `<div class="kit-picker"><div class="kit-picker-heading"><strong>Киты · ${esc(filter==="Все"?"Все":filter)}</strong><span>Листай в сторону →</span></div><div class="kit-filters" aria-label="Фильтр по китам">${["Все",...kits].map(k=>`<button type="button" class="kit-filter ${k==="Все"?"all-kits":""}" data-action="filter" data-id="${esc(k)}" aria-label="${esc(k==="Все"?"Все киты":k)}" title="${esc(k==="Все"?"Все киты":k)}" aria-pressed="${k===filter}">${k==="Все"?"Все":kitIcon(k)}</button>`).join("")}</div></div>`;}
 function cards(ts){const visible=sortedTournaments(ts.filter(publicTournament));return visible.length?`<div class="cards">${visible.map(t=>`<article class="card tournament-card"><div class="card-art kit-${kits.includes(t.kit)?t.kit:"OP"}"><div class="card-top"><span class="tag ${activeEvent(t)?"live":""}">${esc(stages[t.status])}</span><small>${esc(eventDate(t))}</small></div><div class="card-art-content"><div class="kitlogo" title="${esc(t.kit)}">${kitIcon(t.kit)}</div><h3>${esc(t.title)}</h3></div></div><div class="card-information">${countdownHTML(t)}<div class="sub">${t.team_size}×${t.team_size} · ${esc(prizeText(t))}</div><div class="progress"><span style="width:${Math.min(100,(Number(historicalCount(t))||0)/t.capacity*100)}%"></span></div><div class="sub">${historicalCount(t)}/${t.capacity} ${t.team_size===2?"команд":"игроков"}</div><div class="card-actions">${btn("Подробнее","detail",t.id,"primary")}${btn("Сетка →","bracket",t.id)}</div></div></article>`).join("")}</div>`:`<div class="empty">Турниров в этой категории пока нет.</div>`;}
