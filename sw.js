@@ -1,5 +1,5 @@
 /* Only cache the public, static HTML shell. Never intercept Supabase or account requests. */
-const CACHE = "np-static-shell-v1";
+const CACHE = "np-static-shell-v3";
 const scopeURL = new URL(self.registration.scope);
 self.addEventListener("install", event => { self.skipWaiting(); });
 self.addEventListener("activate", event => {
@@ -15,7 +15,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(request);
+      const response = await fetch(request, { cache: "reload" });
       if (response.ok && response.type === "basic") {
         try { await cache.put(scopeURL.href, response.clone()); } catch {}
       }
