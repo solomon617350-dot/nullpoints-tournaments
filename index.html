@@ -666,8 +666,47 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 @media (prefers-reduced-motion:reduce){.np-orbit-pixel{animation:none}}
 
 #content .np-staff-wallet-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}#content .np-staff-wallet-notice h3{margin:0 0 4px}#content .np-staff-wallet-notice p{margin:0;font-size:13px}
+/* Player browser: compact previews, full avatar only on a detail page. */
+.account{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.directory-nav{display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:11px;background:var(--raised);color:var(--ink);font-weight:750;padding:8px 11px;font-size:13px}
+.directory-nav:hover,.directory-nav[aria-current=page]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.directory-nav-icon{display:inline-block;width:17px;height:17px;position:relative;flex-shrink:0}
+.directory-nav-icon:before{content:"";position:absolute;top:0;left:5px;width:7px;height:7px;border:1.6px solid currentColor;border-radius:50%}
+.directory-nav-icon:after{content:"";position:absolute;bottom:0;left:1px;width:15px;height:8px;box-sizing:border-box;border:1.6px solid currentColor;border-radius:7px 7px 2px 2px}
+.directory-visibility{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:15px 17px}
+.directory-visibility h3,.directory-visibility p{margin:0}.directory-visibility p{margin-top:5px;max-width:680px}.directory-visibility button{flex-shrink:0}
+.directory-search{margin:0 0 16px;padding:15px 17px}
+.directory-search label{display:block;font-weight:700;font-size:13px;margin:0 0 7px}
+.directory-search>div{display:flex;gap:8px;align-items:center}.directory-search input{flex:1;min-width:0;margin:0}
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px;margin:0 0 18px}
+.directory-card{--card-tone:#ab96f8;display:block;text-align:left;background:var(--raised);border:1px solid var(--line);color:var(--ink);border-radius:15px;padding:14px;min-width:0;transition:border-color .15s,background .15s}
+.directory-card[data-palette=emerald]{--card-tone:#5adab8}.directory-card[data-palette=ember]{--card-tone:#f3a674}.directory-card[data-palette=ice]{--card-tone:#86baff}
+.directory-card:hover,.directory-card:focus-visible{border-color:var(--card-tone);background:var(--soft)}
+.directory-card-top{display:flex;align-items:center;gap:11px;min-width:0}
+.directory-card .skin-avatar{width:48px;height:48px;flex:0 0 48px;box-shadow:0 0 0 1px var(--card-tone);border-radius:9px}
+.directory-card-name{min-width:0;flex:1;display:grid;gap:2px}.directory-card-name strong{font-size:15px;overflow-wrap:anywhere;line-height:1.2}.directory-card-name>span{font-size:11px;color:var(--muted)}
+.directory-arrow{font-size:17px;color:var(--muted)}
+.directory-card-icons{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:12px;min-height:31px}
+.directory-cosmetic-icon{--item-tone:#a78bfa;display:inline-grid;place-items:center;flex-shrink:0;width:29px;height:29px;border:1px solid color-mix(in srgb,var(--item-tone) 55%,transparent);border-radius:7px;color:var(--item-tone);background:color-mix(in srgb,var(--item-tone) 12%,#171823);font-size:19px;line-height:1;font-weight:900;text-shadow:0 0 5px color-mix(in srgb,var(--item-tone) 40%,transparent)}
+.directory-cosmetic-icon[data-slot=back]{font-size:12px}.directory-cosmetic-icon[data-slot=body]{font-size:17px}.directory-cosmetic-icon[data-slot=base]{font-size:19px}
+.directory-card .sr-only,.directory-item .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.directory-card-divider{height:20px;width:1px;background:var(--line);margin:0 2px}
+.directory-badge-icon{display:inline-flex;width:29px;height:29px;align-items:center;justify-content:center;overflow:hidden}
+.directory-badge-icon .np-badge-emblem{transform:scale(.62);transform-origin:center;flex-shrink:0}
+.directory-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px 0}
+.directory-detail{margin-top:12px}.directory-detail .profile-side h2{overflow-wrap:anywhere}
+.directory-detail-items h3{margin:18px 0 9px;font-size:15px}.directory-item-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px}
+.directory-item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff0b;min-width:0}
+.directory-item .directory-cosmetic-icon{width:36px;height:36px;font-size:23px}
+.directory-item b,.directory-badge-card b{display:block;font-size:13px;overflow-wrap:anywhere}.directory-item small{display:block;font-size:11px;color:#d3d0e3}
+.directory-achievements,.directory-stats{margin:12px 0}.directory-badge-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.directory-badge-card{display:flex;gap:9px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+.directory-badge-card small{display:block;color:var(--muted);font-size:11px}
+.directory-stats .profile-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+@media(min-width:761px) and (max-width:940px){.topin{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.nav button{min-width:0;padding:10px 8px;font-size:12px}.nav{gap:2px}.directory-nav{padding:8px}}
+@media(max-width:520px){.directory-nav{min-height:34px;padding:6px 9px}.directory-visibility{display:block;padding:13px}.directory-visibility button{margin-top:10px;width:100%}.directory-search{padding:12px}.directory-search>div{flex-wrap:wrap}.directory-search input{flex:1 1 100%;width:100%}.directory-search button{flex:1}.directory-grid{grid-template-columns:1fr;gap:8px}.directory-card{padding:12px}.directory-item-list{grid-template-columns:1fr 1fr}.directory-item b{font-size:11px}.directory-item small{font-size:10px}.directory-item{padding:6px;gap:5px}.directory-item .directory-cosmetic-icon{width:30px;height:30px}.directory-stats .stat{padding:9px 5px}}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
-<header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="shop">Магазин</button><button data-page="rules">Правила</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
+<header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="shop">Магазин</button><button data-page="rules">Правила</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="directory-nav" data-page="players" aria-label="Игроки"><span class="directory-nav-icon" aria-hidden="true"></span>Игроки</button><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
 <div class="mode" id="mode" role="status" hidden></div><div id="alert" role="status" aria-live="polite" aria-atomic="true"></div><section id="content"><div class="panel"><h3>Загрузка NullPoints…</h3><p class="muted">Устанавливаем соединение с базой.</p></div></section><noscript><div class="err">Включите JavaScript в браузере.</div></noscript>
 <footer class="footer"><span>NullPoints Tournaments · Minecraft</span><span>Честная игра · Без взносов и ставок</span></footer>
@@ -999,7 +1038,7 @@ document.addEventListener("pointerdown",e=>{if(e.target.closest?.("#content"))co
 function endContentPointer(e){if(contentPointer!==e.pointerId)return;contentPointer=null;setTimeout(()=>{if((interactionRedraw||sharedRenderPending)&&!busy&&!editingForm()){interactionRedraw=sharedRenderPending=false;render()}},100)}
 document.addEventListener("pointerup",endContentPointer,true);
 document.addEventListener("pointercancel",endContentPointer,true);
-function redrawAccount(){redrawSections(["account","admin","detail","bracket","shop","locker","chat","report-player","moderation"]);scheduleAccountRecovery();}
+function redrawAccount(){redrawSections(["account","admin","detail","bracket","shop","locker","chat","report-player","moderation","players"]);scheduleAccountRecovery();}
 async function loadAuthState(){
  const stamp=++authEpoch, identity=user?.id;resetTeams();resetBadgeState();
  if(!identity){profile=null;role=null;assurance=null;mfaFactors=[];pendingFactor=null;entries=[];reports=[];audit=[];authStatus=profileStatus=mfaStatus=privateStatus=reportsStatus=auditStatus="ready";return}
@@ -1018,8 +1057,8 @@ function loadPrivateView(){
  const task=(name,q,ok,failed,sections)=>readData(name,q).then(v=>{if(same()){ok(v);redrawSections(sections)}}).catch(e=>{if(same()){failed();redrawSections(sections)}console.warn("NullPoints account data:",e?.message)});
  if(staff()&&assurance!=="aal2"&&mfaStatus==="idle"&&["account","admin"].includes(page)){
  mfaStatus="checking";task("Настройки 2FA",api.auth.mfa.listFactors(),v=>{mfaFactors=v.totp||[];mfaStatus="ready"},()=>{mfaFactors=[];mfaStatus="error"},["account","admin"]);}
- if(profileStatus==="idle"&&["account","detail","shop","locker","chat","report-player","moderation"].includes(page)){
- profileStatus="checking";task("Игровой профиль",api.from("np_profiles").select("*").eq("id",identity).maybeSingle(),v=>{profile=v;profileStatus="ready"},()=>{profileStatus="error"},["account","detail","shop","locker","chat","report-player","moderation"]);}
+ if(profileStatus==="idle"&&["account","detail","shop","locker","chat","report-player","moderation","players"].includes(page)){
+ profileStatus="checking";task("Игровой профиль",api.from("np_profiles").select("*").eq("id",identity).maybeSingle(),v=>{profile=v;profileStatus="ready"},()=>{profileStatus="error"},["account","detail","shop","locker","chat","report-player","moderation","players"]);}
  if(profileStatus==="ready"&&profile?.nick&&teamStatus==="idle"&&["account","detail"].includes(page)){
  teamStatus="checking";task("Команды",api.rpc("np_team_action",{p_action:"list"}),v=>{myTeams=Array.isArray(v)?v:[];teamStatus="ready"},()=>{myTeams=[];teamStatus="error"},["account","detail"]);}
  if(page==="account"&&profileStatus==="ready"&&profile?.nick){loadAppearance();loadBadges();if(teamStatus==="ready")loadTeamAvatars();}
@@ -1307,7 +1346,7 @@ function account(){
  if(!demo&&user&&authStatus!=="ready")return title("Профиль",authStatus==="checking"?"Проверяем права аккаунта…":"Не удалось получить данные аккаунта"+(authError?" ("+authError+")":""),btn("Выйти","logout"))+`<div class="panel"><h3>${authStatus==="checking"?"Загружаем профиль":"Подключение нестабильно"}</h3><p class="muted">Сессия не сброшена. Права и двухфакторную защиту необходимо подтвердить через базу.</p>${authStatus==="error"?btn("Повторить проверку","refresh","","primary"):""}</div>`;
  if(!demo){const auth=authPage();if(auth!==null)return auth;}
  if(!user)return title("Профиль")+`<div class="panel"><h3>Попробуй сайт без личных данных</h3><p class="muted">Тестовые роли действуют только в локальной демонстрации.</p><div class="btnrow">${btn("Демо-игрок","demo-user","demo1","primary")}${btn("Демо-тиммейт","demo-user","demo2")}${btn("Демо-администратор","demo-admin")}</div></div>`;
- return title("Профиль",role==="owner"?"Владелец":admin()?"Администратор":staff()?"Требуется 2FA":"Игрок",btn("Выйти","logout"))+profileBanner()+`<div class="community-profile-actions">${communityButton("Пожаловаться на игрока","report-player")}${btn("Правила","page","rules")}</div>`+badgeShowcase()+mfaPanel()+teamPanel()+playerStats()+`<div class="panel"><h3>${esc(profile?.nick?"Настройки профиля":"Заполни игровой профиль")}</h3>${!demo&&profileStatus!=="ready"?`<p class="muted">${profileStatus!=="error"?"Загружаем игровой профиль…":"Игровой профиль пока недоступен."}</p>${profileStatus==="error"?btn("Повторить проверку","refresh"):""}` : !demo?`<form data-form="profile" class="formgrid">${input("nick","Minecraft-ник",`required pattern="[A-Za-z0-9_]{3,16}" value="${esc(profile?.nick||"")}" ${profile?.nick?"readonly":""}`)+ (profile?.nick?'<p class="sub full">Ник привязан к аккаунту. Для смены ника обратись к администратору.</p>':"")}${input("telegram","Telegram (необязательно)",`placeholder="@username" value="${esc(profile?.telegram||"")}"`)}<button class="primary full">Сохранить</button></form>`:""}</div><div class="panel" style="margin-top:12px"><h3>Мои турниры</h3>${!demo&&(privateStatus!=="ready"||publicStatus!=="ready")?`<p class="muted">${privateStatus==="error"||publicStatus==="error"?"Не удалось загрузить турниры или заявки.":"Загружаем турниры и заявки…"}</p>`:entries.filter(e=>own(e)&&e.state!=="declined"&&publicTournament(getT(e.tournament_id))).map(e=>`<div class="listline"><div><b>${esc(getT(e.tournament_id)?.title||"Турнир")}</b><div class="sub">${e.team_name?esc(e.team_name)+" · ":""}${esc(states[e.state])} · ${esc(e.server)}</div></div>${btn("Открыть","detail",e.tournament_id)}</div>`).join("")||'<p class="muted">Нет заявок.</p>'}</div>`;
+ return title("Профиль",role==="owner"?"Владелец":admin()?"Администратор":staff()?"Требуется 2FA":"Игрок",btn("Выйти","logout"))+profileBanner()+directoryVisibilityPanel()+`<div class="community-profile-actions">${communityButton("Пожаловаться на игрока","report-player")}${btn("Правила","page","rules")}</div>`+badgeShowcase()+mfaPanel()+teamPanel()+playerStats()+`<div class="panel"><h3>${esc(profile?.nick?"Настройки профиля":"Заполни игровой профиль")}</h3>${!demo&&profileStatus!=="ready"?`<p class="muted">${profileStatus!=="error"?"Загружаем игровой профиль…":"Игровой профиль пока недоступен."}</p>${profileStatus==="error"?btn("Повторить проверку","refresh"):""}` : !demo?`<form data-form="profile" class="formgrid">${input("nick","Minecraft-ник",`required pattern="[A-Za-z0-9_]{3,16}" value="${esc(profile?.nick||"")}" ${profile?.nick?"readonly":""}`)+ (profile?.nick?'<p class="sub full">Ник привязан к аккаунту. Для смены ника обратись к администратору.</p>':"")}${input("telegram","Telegram (необязательно)",`placeholder="@username" value="${esc(profile?.telegram||"")}"`)}<button class="primary full">Сохранить</button></form>`:""}</div><div class="panel" style="margin-top:12px"><h3>Мои турниры</h3>${!demo&&(privateStatus!=="ready"||publicStatus!=="ready")?`<p class="muted">${privateStatus==="error"||publicStatus==="error"?"Не удалось загрузить турниры или заявки.":"Загружаем турниры и заявки…"}</p>`:entries.filter(e=>own(e)&&e.state!=="declined"&&publicTournament(getT(e.tournament_id))).map(e=>`<div class="listline"><div><b>${esc(getT(e.tournament_id)?.title||"Турнир")}</b><div class="sub">${e.team_name?esc(e.team_name)+" · ":""}${esc(states[e.state])} · ${esc(e.server)}</div></div>${btn("Открыть","detail",e.tournament_id)}</div>`).join("")||'<p class="muted">Нет заявок.</p>'}</div>`;
 }
 function auditPanel(){return demo?"":`<div class="panel" style="margin-top:14px"><h3>Последние действия</h3>${auditStatus!=="ready"?`<p class="muted">${auditStatus==="error"?"Журнал временно недоступен.":"Загружаем журнал…"}</p>${auditStatus==="error"?btn("Повторить проверку","refresh-private"):""}`:audit.length?audit.map(a=>`<div class="listline"><b>${esc(({create:"Создан турнир",edit_prizes:"Изменены призовые",checkin:"Регистрация закрыта, открыт чек-ин",finish:"Турнир завершён",cancel_tournament:"Турнир отменён",start:"Проведена жеребьёвка",score:"Подтверждён результат",announce:"Опубликован анонс"})[a.action]||a.action)}</b><span class="sub">${esc(date(a.created_at))}</span></div>`).join(""):'<p class="muted">История пока пуста.</p>'}</div>`;}
 const tournamentServers=Object.freeze(["aormio.ru","Feelz.gg","pvpcult.ru","161prac.xyz","meedway.su"]);
@@ -1321,7 +1360,7 @@ function adminPage(){if(!admin())return staff()?title("Панель админи
 let lastRenderedView="";
 function render(){communityReset();saveBracketPosition();const kitScroll=$("#content .kit-filters")?.scrollLeft||0;const selectedEvent=getT(selected);if(["detail","bracket","edit-prizes"].includes(page)&&selectedEvent&&!publicTournament(selectedEvent)){page="tournaments";selected=null;}showMode();updateNav();let t=(publicTournament(getT(selected))?getT(selected):null)||visibleTournaments()[0];let body="";
  if(page==="home"){const active=sortedTournaments(tour.filter(activeEvent))[0];const recent=sortedTournaments(visibleTournaments()).slice(0,3);body=`<div class="hero"><div><div class="eyebrow">Minecraft · NullPoints</div><h1>Играй. Побеждай.<br>Забирай своё.</h1><p>Турниры по Minecraft, честное соперничество и командная игра.</p><div class="btnrow">${btn("Смотреть турниры →","page","tournaments","primary")}</div></div><aside class="feature"><small>Ближайшее событие</small><span class="hero-cubes" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>${esc(active?.title||(publicStatus==="loading"?"Загружаем турниры…":"Новые турниры скоро"))}</strong><small>${active?esc(eventDate(active)):""}</small>${countdownHTML(active)}</div>${active?btn("Подробнее","detail",active.id):""}</aside></div><div class="stats"><div class="stat"><b>${tour.filter(t=>t.status==="completed").length}</b><span>Завершено турниров</span></div><div class="stat"><b>${publicStatus==="ready"||demo?tour.filter(t=>t.status==="open").length:"—"}</b><span>Открыта регистрация</span></div><div class="stat"><b>8</b><span>Китов</span></div></div>${rankTeaser()}${title("Турниры","",btn("Все турниры","page","tournaments"))}${publicStatus==="loading"?loadingState("Обновляем список турниров…"):""}${cards(recent)}${news.length?`<section class="home-news">${title("Анонсы")}${news.slice(0,3).map(n=>`<article class="panel"><h3>${esc(n.title)}</h3><p style="white-space:pre-wrap">${esc(n.body)}</p></article>`).join("")}</section>`:""}${installShortcut()}`;}
- else if(page==="ranking")body=rankingPage();else if(page==="shop")body=shopPage();else if(page==="locker")body=lockerPage();else if(page==="rules")body=rulesPage();else if(page==="chat")body=chatPage();else if(page==="report-player")body=reportPage();else if(page==="moderation")body=moderationPage();
+ else if(page==="players")body=directoryPage();else if(page==="ranking")body=rankingPage();else if(page==="shop")body=shopPage();else if(page==="locker")body=lockerPage();else if(page==="rules")body=rulesPage();else if(page==="chat")body=chatPage();else if(page==="report-player")body=reportPage();else if(page==="moderation")body=moderationPage();
  else if(page==="tournaments"){const statusLabels={all:"Все",active:"Активные",completed:"Завершённые"};body=title("Турниры","Выбери турнир и открой его сетку.")+`<div class="status-tabs">${Object.entries(statusLabels).map(([v,label])=>btn(label,"status-filter",v,statusFilter===v?"primary":"secondary")).join("")}</div>`+kitFilters()+cards(visibleTournaments().filter(t=>(filter==="Все"||t.kit===filter)&&(statusFilter==="all"||(statusFilter==="active"?activeEvent(t):t.status===statusFilter))));}
  else if(["detail","bracket"].includes(page)&&selected&&!selectedEvent)body=(publicStatus==="loading"?loadingState("Загружаем выбранный турнир…"):title("Турнир недоступен","",btn("Все турниры","page","tournaments"))+'<div class="empty">Этот турнир пока не найден.</div>');else if(page==="detail")body=detail(t);else if(page==="bracket")body=bracket(t);else if(page==="account")body=account();else if(page==="admin")body=adminPage();else if(page==="edit-prizes")body=editPrizes(t);else if(page==="news"){page="home";return render();}
  clearCaptcha();const view=page+":"+String(["detail","bracket","edit-prizes"].includes(page)?selected||"":"");const animate=view!==lastRenderedView;lastRenderedView=view;const previousCosmetics=stashCosmeticModels();stopCosmeticPreviews();$("#content").innerHTML='<div class="section'+(animate?' page-enter':'')+'">'+body+'</div>';if(previousCosmetics.size&&["shop","locker"].includes(page))restoreCosmeticModels(previousCosmetics,previewLook());hydratePlayerSkins();syncCosmeticPreviews();const kitRow=$("#content .kit-filters");if(kitRow)kitRow.scrollLeft=kitScroll;restoreBracketPosition();rememberView();syncCountdowns();setupCaptcha();loadPublicView();loadPrivateView();loadCommunityView();notifyNextOpponent();scheduleAccountRecovery();
@@ -1347,10 +1386,10 @@ async function submit(form,formType=form.dataset.form){if(offline||(!demo&&!remo
  if(type==="announce"){if(!admin())throw Error("Недостаточно прав");if(demo){db.news.unshift({id:crypto.randomUUID(),title:f.title,body:f.body});save()}else await rpc("announce",{p_title:f.title,p_body:f.body});msg("Анонс опубликован");return}
  if(type==="score"||type==="report"){const a=Number(f.a),b=Number(f.b);if(a===b||!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>99||b>99)throw Error("Введите корректный счёт");if(demo){let m=db.matches.find(x=>x.id===id);if(!m||m.winner||!m.a||!m.b)throw Error("Матч недоступен");if(type==="report"){db.reports=db.reports.filter(x=>x.match_id!==id||x.reporter!==user.id);db.reports.push({match_id:id,reporter:user.id,score_a:a,score_b:b})}else{if(!admin())throw Error("Недостаточно прав");let max=Math.max(...db.matches.filter(x=>x.tournament_id===m.tournament_id).map(x=>x.round));m.winner=a>b?m.a:m.b;m.score_a=a;m.score_b=b;let wn=a>b?m.a_name:m.b_name,l=a>b?m.b:m.a,ln=a>b?m.b_name:m.a_name;if(m.round>0&&m.round<max){let next=db.matches.find(x=>x.tournament_id===m.tournament_id&&x.round===m.round+1&&x.slot===Math.ceil(m.slot/2)),side=m.slot%2?"a":"b";next[side]=m.winner;next[side+"_name"]=wn;if(m.round===max-1){let bronze=db.matches.find(x=>x.tournament_id===m.tournament_id&&x.round===0);if(bronze){bronze[side]=l;bronze[side+"_name"]=ln}}}if(db.matches.filter(x=>x.tournament_id===m.tournament_id).every(x=>x.winner))getT(m.tournament_id).status="completed"}save()}else await rpc(type,{p_match:id,p_a:a,p_b:b,...(type==="report"?{p_note:""}:{})});msg(type==="report"?"Счёт отправлен на проверку":"Счёт подтверждён");}
 }
-function updateNav(){const tab=["detail","bracket","tournaments","chat"].includes(page)?"tournaments":["account","admin","edit-prizes","locker","moderation","report-player"].includes(page)?"account":["shop","rules"].includes(page)?page:"home";document.querySelectorAll("#nav [data-page]").forEach(b=>{const active=b.dataset.page===tab;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+function updateNav(){const tab=["detail","bracket","tournaments","chat"].includes(page)?"tournaments":["account","admin","edit-prizes","locker","moderation","report-player"].includes(page)?"account":["shop","rules","players"].includes(page)?page:"home";document.querySelectorAll("#nav [data-page],.directory-nav[data-page]").forEach(b=>{const active=b.dataset.page===tab;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
 async function retryPublic(){if(offline){location.reload();return}if(!remoteReady||demo)return;await refreshPublic();if(!busy&&!editingForm()&&page!=="edit-prizes")render();else showMode();}
 async function run(fn,kind="data"){if(offline){try{await fn();render()}catch(e){console.warn("Archive display error",e)}return}if(!demo&&(!remoteReady||sessionStatus!=="ready")){msg("База данных или сессия пока недоступны.",true);return;}if(busy){msg("Операция ещё выполняется. Подождите.");return;}if(!demo&&kind==="data"&&publicStatus!=="ready"){msg("Сначала обновите данные турниров.",true);return;}busy=true;msg("Обращаемся к базе данных…");try{await fn();if(demo){await refresh();render();}else if(kind==="auth"||kind==="account"){const p=loadAuthState();if(user)render();await p;render();}else if(kind==="mfa-enroll"){render();}else{await refresh();render();}if($("#alert").textContent.includes("Обращаемся к базе данных"))msg("");}catch(e){msg(e.message||"Не удалось выполнить действие",true)}finally{busy=false;updateNav();}}
-function navigate(action,id){if(action==="page"){if(!["home","tournaments","account","admin","ranking","shop","locker","rules","moderation"].includes(id))return;if(id==="admin"&&!staff()||id==="moderation"&&!admin())return;if(["shop","locker"].includes(id)&&id!==page)communityFilter="all";if(id==="tournaments"&&page!=="tournaments"){filter="Все";statusFilter="all"}page=id;}else if(action==="filter"){if(!["Все",...kits].includes(id))return;filter=id;}else if(action==="status-filter"){if(!["all","active","completed"].includes(id))return;statusFilter=id;}else if(action==="auth-mode"){if(offline||demo||user||sessionStatus!=="ready"||authRequest||!["login","signup","reset","verify-email"].includes(id)||(id==="signup"&&!registrationEnabled))return;const currentEmail=$("#content form[data-form] input[name=email]");if(currentEmail?.value&&["login","verify-email"].includes(id))authEmail=currentEmail.value.trim();authMode=id;page="account";}else if(["detail","bracket","edit-prizes"].includes(action)){if(!publicTournament(getT(id))||action==="edit-prizes"&&(!admin()||offline))return;page=action;selected=id;}else return;msg("");render();if(!["filter","status-filter"].includes(action))window.scrollTo?.({top:0,behavior:"auto"});}
+function navigate(action,id){if(action==="page"){if(!["home","tournaments","account","admin","ranking","shop","locker","rules","moderation","players"].includes(id))return;if(id==="admin"&&!staff()||id==="moderation"&&!admin())return;if(id==="players")directoryEnter();if(["shop","locker"].includes(id)&&id!==page)communityFilter="all";if(id==="tournaments"&&page!=="tournaments"){filter="Все";statusFilter="all"}page=id;}else if(action==="filter"){if(!["Все",...kits].includes(id))return;filter=id;}else if(action==="status-filter"){if(!["all","active","completed"].includes(id))return;statusFilter=id;}else if(action==="auth-mode"){if(offline||demo||user||sessionStatus!=="ready"||authRequest||!["login","signup","reset","verify-email"].includes(id)||(id==="signup"&&!registrationEnabled))return;const currentEmail=$("#content form[data-form] input[name=email]");if(currentEmail?.value&&["login","verify-email"].includes(id))authEmail=currentEmail.value.trim();authMode=id;page="account";}else if(["detail","bracket","edit-prizes"].includes(action)){if(!publicTournament(getT(id))||action==="edit-prizes"&&(!admin()||offline))return;page=action;selected=id;}else return;msg("");render();if(!["filter","status-filter"].includes(action))window.scrollTo?.({top:0,behavior:"auto"});}
 document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.page)navigate("page",b.dataset.page);else if(b.dataset.action){e.preventDefault();const act=b.dataset.action;if(Object.hasOwn(tournamentCloseChoices,act)){requestTournamentClose(act,b.dataset.id);return}if(act==="dismiss-toast"){dismissToast();return}if(["cancel","checkin","start","confirm-report"].includes(act)&&!window.confirm(act==="cancel"?"Отменить свою заявку?":act==="checkin"?"Закрыть регистрацию и открыть подтверждение готовности?":act==="start"?"Сформировать сетку? Неготовые заявки будут исключены, повторная жеребьёвка невозможна.":"Подтвердить этот счёт? Победитель пройдёт дальше, изменить результат нельзя."))return;if(act==="retry-public"){retryPublic();return}if(act==="retry-session"){if(offline)location.reload();else checkSession();return}if(act==="refresh-private"){run(async()=>{},"account");return}if(act.startsWith("team-")){if(["team-disband","team-kick","team-leave"].includes(act)&&!window.confirm(act==="team-disband"?"Распустить команду? Уже зарегистрированные составы сохранятся.":act==="team-kick"?"Удалить игрока из состава?":"Покинуть команду или отклонить приглашение?"))return;run(()=>update(act,b.dataset.id),"account");return}if(["page","filter","status-filter","detail","bracket","edit-prizes","auth-mode"].includes(act))navigate(act,b.dataset.id);else if(act==="refresh"&&!["account","admin"].includes(page)){retryPublic();return}else run(()=>update(act,b.dataset.id),act==="mfa-enroll"?"mfa-enroll":act==="logout"||act==="refresh"?"account":"data")}else if(b.id==="account")navigate("page","account");else if(b.id==="admin")navigate("page","admin")});
 document.addEventListener("change",e=>{const dirty=e.target.closest("#content form");if(dirty)dirty.dataset.dirty="true";const f=e.target.closest('form[data-form="create"],form[data-form="edit-prizes"]');if(!f)return;if(f.dataset.form==="create"&&["kit","size"].includes(e.target.name))syncTournamentTitle(f);if(["capacity","prizeCount"].includes(e.target.name))refreshPrizeInputs(f);if(e.target.name==="capacity")syncPointFields(f)});
 document.addEventListener("input",e=>{const dirty=e.target.closest("#content form");if(dirty)dirty.dataset.dirty="true";const f=e.target.closest('form[data-form="create"],form[data-form="edit-prizes"]');if(f&&e.target.name?.startsWith("prize_"))updatePrizeTotal(f)});
@@ -1653,8 +1692,8 @@ document.addEventListener("touchstart",e=>{const v=e.target.closest?.(".bracket-
 document.addEventListener("touchmove",e=>{const p=bracketPinch;if(!p||e.touches.length!==2||p.d<10)return;if(e.cancelable)e.preventDefault();const r=p.v.getBoundingClientRect();applyZoom(p.w,p.zoom*pinchDistance(e.touches)/p.d,(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top)},{passive:false});
 document.addEventListener("touchend",()=>{bracketPinch=null});document.addEventListener("touchcancel",()=>{bracketPinch=null});
 
-function rememberView(){try{if(!["home","tournaments","detail","bracket","ranking","account","admin","edit-prizes","shop","locker","rules"].includes(page))return;sessionStorage.setItem("np-view-v1",JSON.stringify({page:["admin","edit-prizes"].includes(page)?"account":page,selected,filter,statusFilter}))}catch{}}
-function restoreView(){try{const p=JSON.parse(sessionStorage.getItem("np-view-v1")||"null");if(!p)return;if(["home","tournaments","ranking","account","detail","bracket","shop","locker","rules"].includes(p.page)){page=p.page;if(["detail","bracket"].includes(page)&&typeof p.selected==="string")selected=p.selected;else if(["detail","bracket"].includes(page))page="tournaments"}if(["Все",...kits].includes(p.filter))filter=p.filter;if(["all","active","completed"].includes(p.statusFilter))statusFilter=p.statusFilter}catch{}}
+function rememberView(){try{if(!["home","tournaments","detail","bracket","ranking","account","admin","edit-prizes","shop","locker","rules","players"].includes(page))return;sessionStorage.setItem("np-view-v1",JSON.stringify({page:["admin","edit-prizes"].includes(page)?"account":page,selected,filter,statusFilter}))}catch{}}
+function restoreView(){try{const p=JSON.parse(sessionStorage.getItem("np-view-v1")||"null");if(!p)return;if(["home","tournaments","ranking","account","detail","bracket","shop","locker","rules","players"].includes(p.page)){page=p.page;if(["detail","bracket"].includes(page)&&typeof p.selected==="string")selected=p.selected;else if(["detail","bracket"].includes(page))page="tournaments"}if(["Все",...kits].includes(p.filter))filter=p.filter;if(["all","active","completed"].includes(p.statusFilter))statusFilter=p.statusFilter}catch{}}
 
 let installPrompt=null;
 function installShortcut(){if(window.matchMedia?.("(display-mode: standalone)").matches||window.navigator?.standalone)return "";return `<div class="install-shortcut"><div><strong>NullPoints на главном экране</strong><p>Открывай турниры как приложение</p></div><button type="button" class="secondary" data-install-app>Установить</button></div><div class="install-help" id="install-help" hidden>На iPhone открой сайт в Safari, нажми «Поделиться» и «На экран Домой». На Android в Chrome открой меню ⋮ и выбери «Установить приложение» или «Добавить на главный экран».</div>`}
@@ -2200,7 +2239,7 @@ async function mutePlayer(nick,action){
 }
 function rulesPage(){return title("Правила NullPoints","Обязательны для всех участников",btn("← На главную","page","home"))+`<div class="panel null-rules"><a class="secondary rules-download" href="./rules.txt" download="NullPoints_rules.txt">Скачать правила (.txt)</a><p class="sub">Редакция 28.12.2026</p>${COMMUNITY_RULES.map(([heading,items],i)=>`<section><h3>${i+1}. ${esc(heading)}</h3><ol>${items.map(text=>`<li>${esc(text)}</li>`).join("")}</ol></section>`).join("")}</div>`;}
 function loadCommunityView(){
- communityReset();
+ communityReset();directoryReset();loadDirectory();
  if(!communityReady())return;
  if(["account","shop","locker"].includes(page))loadWallet();
  if(["locker","shop"].includes(page))loadAppearance();
@@ -2238,6 +2277,115 @@ async function onCommunitySubmit(e){
  }
 }
 document.addEventListener("click",onCommunityClick);document.addEventListener("submit",onCommunitySubmit);setInterval(()=>{if(document.hidden)return;if(page==="chat")fetchChat();if(page==="moderation")loadModeration();if(["account","shop","locker"].includes(page))loadWallet();},5000);
+
+/* Player directory: verified members only; each player controls their showcase. */
+const directoryState={owner:null,epoch:-1,visible:null,status:"idle",rows:[],query:"",cursor:"",history:[],next:null,detailNick:"",detail:null,detailStatus:"idle",serial:0,saving:false};
+function directoryReset(){
+ const d=directoryState,owner=user?.id||null;
+ if(d.owner===owner&&d.epoch===authEpoch)return;
+ Object.assign(d,{owner,epoch:authEpoch,visible:null,status:"idle",rows:[],query:"",cursor:"",history:[],next:null,detailNick:"",detail:null,detailStatus:"idle",serial:d.serial+1,saving:false});
+}
+function directoryItems(ids){return Array.isArray(ids)?[...new Set(ids)].map(id=>COMMUNITY_CATALOG.find(x=>x[0]===id)).filter(Boolean).slice(0,5):[]}
+function directoryBadges(ids){return Array.isArray(ids)?[...new Set(ids)].map(id=>badgeCatalog.find(x=>x[0]===id)).filter(Boolean).slice(0,3):[]}
+function directoryCosmeticIcon(item){
+ const symbol={head:"♛",body:"▦",back:"◀▶",aura:"✦",base:"▰"}[item[2]]||"◆";
+ return '<span class="directory-cosmetic-icon" data-slot="'+esc(item[2])+'" title="'+esc(item[1])+'" style="--item-tone:'+esc(item[4])+'"><span aria-hidden="true">'+symbol+'</span><span class="sr-only">'+esc(item[1])+'</span></span>';
+}
+function directoryBadgeIcon(b){return '<span class="directory-badge-icon" title="'+esc(b[1])+'">'+badgeIcon(b,true)+'<span class="sr-only">'+esc(b[1])+'</span></span>'}
+function directoryVisibilityInner(){
+ const d=directoryState;
+ if(!communityReady())return "";
+ if(d.visible===null)return '<div><h3>Видимость профиля</h3><p class="sub">'+(d.status==="error"?"Не удалось проверить видимость.":"Проверяем видимость…")+'</p></div>'+(d.status==="error"?'<button type="button" class="secondary" data-directory-action="retry">Повторить</button>':"");
+ return '<div><h3>Видимость профиля</h3><p class="sub">'+(d.visible?'Твой игровой образ виден участникам.':'Твой профиль скрыт из каталога.')+' Только ник, скин, надетая косметика, витрина достижений и игровая статистика. Без контактов и баланса.</p></div><button type="button" class="'+(d.visible?"secondary":"primary")+'" data-directory-action="'+(d.visible?"hide":"show")+'" '+(d.saving?"disabled":"")+'>'+(d.saving?"Сохраняем…":d.visible?"Скрыть профиль":"Показать мой профиль")+'</button>';
+}
+function directoryVisibilityPanel(){return communityReady()?'<section class="panel directory-visibility" id="directory-visibility">'+directoryVisibilityInner()+'</section>':""}
+function directoryCard(row){
+ const items=directoryItems(row.equipped),badges=directoryBadges(row.badges),palette=normalAppearance(row).palette;
+ return '<button type="button" class="directory-card" data-directory-nick="'+esc(row.nick)+'" data-palette="'+palette+'"><div class="directory-card-top">'+playerFaceHTML(row.nick)+'<div class="directory-card-name"><strong>'+esc(row.nick)+'</strong><span>Игрок NullPoints'+(String(profile?.nick||"").toLowerCase()===String(row.nick).toLowerCase()?" · ты":"")+'</span></div><span class="directory-arrow" aria-hidden="true">↗</span></div><div class="directory-card-icons">'+(items.length?items.map(directoryCosmeticIcon).join(""):'<span class="sub">Без косметики</span>')+(badges.length?'<span class="directory-card-divider"></span>'+badges.map(directoryBadgeIcon).join(""):"")+'</div></button>';
+}
+function directoryListInner(){
+ const d=directoryState;
+ if(d.status==="idle"||d.status==="loading")return loadingState("Загружаем игроков…");
+ if(d.status==="error")return '<div class="err">Не удалось загрузить список игроков. <button class="secondary" type="button" data-directory-action="retry">Повторить</button></div>';
+ return (d.rows.length?'<div class="directory-grid">'+d.rows.map(directoryCard).join("")+'</div>':'<div class="empty">'+(d.query?"Игроки не найдены или скрыли свои профили.":"Пока никто не открыл свой профиль. Ты можешь открыть свой выше.")+'</div>')+((d.history.length||d.next)?'<div class="directory-pagination"><button type="button" class="secondary" data-directory-action="prev" '+(!d.history.length?"disabled":"")+'>← Назад</button><span class="sub">Страница '+(d.history.length+1)+'</span><button type="button" class="secondary" data-directory-action="next" '+(!d.next?"disabled":"")+'>Далее →</button></div>':"");
+}
+function directoryDetailInner(){
+ const d=directoryState,row=d.detail;
+ if(d.detailStatus==="loading"||d.detailStatus==="idle")return loadingState("Загружаем профиль…");
+ if(d.detailStatus==="error")return '<div class="err">Не удалось открыть профиль. <button class="secondary" type="button" data-directory-action="retry">Повторить</button></div>';
+ if(!row)return '<div class="empty">Этот профиль скрыт или больше недоступен.</div>';
+ const look=normalAppearance(row),items=directoryItems(row.equipped),badges=directoryBadges(row.badges),stats=row.stats||{};
+ const metric=(value,label)=>'<div class="stat"><b>'+Math.max(0,Number(value)||0)+'</b><span>'+label+'</span></div>';
+ return '<section class="profile-custom directory-detail" data-palette="'+look.palette+'"><div class="profile-side"><span class="profile-role">Игрок NullPoints</span><h2>'+esc(row.nick)+'</h2><p>Игровой профиль</p><div class="directory-detail-items"><h3>Надетая косметика</h3>'+(items.length?'<div class="directory-item-list">'+items.map(item=>'<div class="directory-item">'+directoryCosmeticIcon(item)+'<div><b>'+esc(item[1])+'</b><small>'+esc(COMMUNITY_SLOTS[item[2]])+'</small></div></div>').join("")+'</div>':'<p>Пока ничего не надето.</p>')+'</div></div><div class="profile-figure">'+wearStage("directory:"+row.nick,items.map(x=>x[0]),row.nick,look.skin,look.palette)+'</div></section><section class="panel directory-achievements"><h3>Витрина достижений</h3>'+(badges.length?'<div class="directory-badge-list">'+badges.map(b=>'<div class="directory-badge-card">'+badgeIcon(b,true)+'<div><b>'+esc(b[1])+'</b><small>'+esc(b[2])+'</small></div></div>').join("")+'</div>':'<p class="muted">Игрок пока не выбрал достижения для витрины.</p>')+'</section><section class="panel directory-stats"><h3>Игровая статистика</h3><div class="profile-metrics">'+metric(stats.events,"Турниры")+metric(stats.matches,"Матчи")+metric(stats.wins,"Победы")+'</div><p class="sub">Только подтверждённые матчи, привязанные к аккаунту.</p></section>';
+}
+function directoryPage(){
+ directoryReset();const d=directoryState;
+ const heading=title("Игроки","Профили участников NullPoints",btn("Рейтинг","page","ranking"));
+ if(!communityReady())return heading+communityGate();
+ if(d.detailNick)return title(d.detailNick,"Игровой профиль",'<button class="secondary" type="button" data-directory-action="back">← Все игроки</button>')+'<div id="directory-detail">'+directoryDetailInner()+'</div>';
+ return heading+directoryVisibilityPanel()+'<form class="directory-search panel" data-directory-search><label for="directory-query">Ник игрока</label><div><input class="field" id="directory-query" name="query" type="search" pattern="[A-Za-z0-9_]{0,16}" maxlength="16" placeholder="Например, Player123" autocomplete="off" value="'+esc(d.query)+'"><button class="primary" type="submit">Найти</button><button type="button" class="secondary" data-directory-action="clear">Сбросить</button></div></form><div id="directory-list" aria-live="polite">'+directoryListInner()+'</div>';
+}
+function redrawDirectory(){
+ if(!communityReady())return;
+ const visibility=$("#directory-visibility");if(visibility)visibility.innerHTML=directoryVisibilityInner();
+ if(page!=="players")return;
+ const list=$("#directory-list"),detail=$("#directory-detail");
+ if(list){list.innerHTML=directoryListInner();hydratePlayerSkins(list)}
+ if(detail){detail.innerHTML=directoryDetailInner();hydratePlayerSkins(detail)}
+}
+async function loadDirectory(force=false){
+ directoryReset();if(!communityReady()||!["account","players"].includes(page))return;
+ const d=directoryState,detail=page==="players"&&Boolean(d.detailNick);
+ const action=detail?"detail":page==="players"?"list":"state";
+ if(!force){
+  if(action==="detail"&&d.detailStatus!=="idle")return;
+  if(action==="list"&&d.status!=="idle"&&d.status!=="state-ready")return;
+  if(action==="state"&&(d.visible!==null||d.status==="loading"||d.status==="error"))return;
+ }
+ if(d.saving)return;
+ const stamp=++d.serial,owner=d.owner,epoch=d.epoch,nick=d.detailNick,q=d.query;
+ const alive=()=>d.owner===owner&&user?.id===owner&&authEpoch===epoch&&d.serial===stamp;
+ if(detail)d.detailStatus="loading";else d.status="loading";redrawDirectory();
+ try{
+  const args=action==="detail"?{p_action:action,p_query:nick}:action==="list"?{p_action:action,p_query:q,p_after:d.cursor}:{p_action:action};
+  const data=await readData("Каталог игроков",api.rpc("np_player_directory",args));
+  if(!alive())return;
+  if(detail){d.detail=data&&typeof data.nick==="string"?data:null;d.detailStatus="ready"}
+  else{if(typeof data?.visible!=="boolean")throw Error("Некорректный ответ");d.visible=data.visible;
+   if(action==="list"){d.rows=Array.isArray(data.players)?data.players.filter(r=>/^[A-Za-z0-9_]{3,16}$/.test(r?.nick||"")):[];d.next=typeof data.next==="string"?data.next:null;d.status="ready";}
+   else d.status="state-ready";
+  }
+ }catch(e){if(!alive())return;if(detail)d.detailStatus="error";else d.status="error";console.warn("NullPoints directory:",e.message)}
+ if(alive()){redrawDirectory();if(action==="state"&&page==="players"&&!d.detailNick&&d.status==="state-ready")loadDirectory();}
+}
+function directoryEnter(){
+ directoryReset();const d=directoryState;d.serial++;d.detailNick="";d.detail=null;d.detailStatus="idle";d.query="";d.cursor="";d.history=[];d.next=null;d.rows=[];d.status="idle";
+}
+function directoryNewSearch(q){
+ const d=directoryState;d.serial++;d.detailNick="";d.detail=null;d.detailStatus="idle";d.query=q;d.cursor="";d.history=[];d.next=null;d.rows=[];d.status="idle";
+ const field=$("#directory-query");if(field)field.value=q;loadDirectory(true);
+}
+async function directoryVisibility(visible){
+ directoryReset();const d=directoryState;if(!communityReady()||d.saving||typeof d.visible!=="boolean")return;
+ const identity=d.owner,epoch=d.epoch;
+ if(visible&&!window.confirm("Показать другим зарегистрированным игрокам ник, скин, надетую косметику, выбранные достижения и игровую статистику? Скрыть профиль можно в любой момент."))return;
+ d.saving=true;d.serial++;redrawDirectory();
+ try{const data=await rpc("player_directory",{p_action:"visibility",p_visible:visible});if(identity!==user?.id||epoch!==authEpoch)return;if(typeof data?.visible!=="boolean")throw Error("Нет подтверждения изменения");d.visible=data.visible;d.status="idle";d.rows=[];d.cursor="";d.history=[];d.next=null;msg(data.visible?"Игровой профиль открыт":"Игровой профиль скрыт")}
+ catch(e){if(identity===user?.id&&epoch===authEpoch){d.visible=null;d.status="idle";msg(e.message||"Не удалось изменить видимость",true)}}
+ finally{if(identity===user?.id&&epoch===authEpoch){d.saving=false;redrawDirectory();loadDirectory(true)}}
+}
+document.addEventListener("submit",e=>{if(!e.target.matches?.("[data-directory-search]"))return;e.preventDefault();const q=String(e.target.elements.query.value||"").trim();if(/^[A-Za-z0-9_]{0,16}$/.test(q))directoryNewSearch(q);else msg("Введи Minecraft-ник латиницей",true)});
+document.addEventListener("click",e=>{
+ const b=e.target.closest?.("[data-directory-action],[data-directory-nick]");if(!b)return;e.preventDefault();directoryReset();if(!communityReady())return;
+ const d=directoryState,action=b.dataset.directoryAction;
+ if(b.dataset.directoryNick){if(!/^[A-Za-z0-9_]{3,16}$/.test(b.dataset.directoryNick))return;d.serial++;d.detailNick=b.dataset.directoryNick;d.detail=null;d.detailStatus="idle";page="players";render();window.scrollTo?.({top:0});return}
+ if(action==="show"||action==="hide"){directoryVisibility(action==="show");return}
+ if(action==="retry"){loadDirectory(true);return}
+ if(action==="back"){d.serial++;d.detailNick="";d.detail=null;d.detailStatus="idle";d.status="idle";render();window.scrollTo?.({top:0});return}
+ if(action==="clear"){directoryNewSearch("");return}
+ if(action==="next"&&d.next){d.history.push(d.cursor);d.cursor=d.next;d.status="idle";loadDirectory(true);return}
+ if(action==="prev"&&d.history.length){d.cursor=d.history.pop();d.status="idle";loadDirectory(true);return}
+});
 
 init().catch(e=>{console.warn("NullPoints startup",e);$("#mode").hidden=false;$("#mode").textContent="Не удалось запустить сайт";$("#content").innerHTML='<div class="err">Обновите страницу и повторите попытку.</div>';});
 </script></body></html>
