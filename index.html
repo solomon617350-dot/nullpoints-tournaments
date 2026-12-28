@@ -570,6 +570,93 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 .community-chat{max-width:900px;margin:auto}.chat-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.chat-top h3{margin:0}.chat-feed{min-height:230px;height:min(50vh,460px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft);display:flex;flex-direction:column;gap:10px}.chat-message{background:var(--panel,#fff);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;align-self:flex-start;max-width:93%;min-width:0}.chat-message.mine{align-self:flex-end;background:var(--soft);border-color:var(--accent)}.chat-message.help{border-color:var(--accent)}.chat-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}.chat-meta time{color:var(--muted);font-size:10px}.chat-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;font-size:14px}.chat-message-actions{display:flex;gap:5px;flex-wrap:wrap}.chat-message-actions button,.match-chat button{padding:4px 7px;font-size:10px}.chat-compose{margin-top:12px}.chat-compose textarea{min-height:55px;max-height:140px}.chat-compose .btnrow{justify-content:flex-end}.match-chat{padding:6px}.moderation-link{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.moderation-link h3{margin:0}.moderation-panel{margin-bottom:14px}.moderation-report{padding:12px 0;border-bottom:1px solid var(--line)}.report-quote{border-left:3px solid var(--accent);margin:8px 0;padding:8px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.null-rules section{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}.null-rules li{margin:8px 0}.rules-download{display:inline-block;text-decoration:none}.report-player-form{max-width:660px}.report-player-form textarea{min-height:130px}
 @media(max-width:520px){.community-point-inputs{grid-template-columns:1fr}.cosmetic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cosmetic-card{padding:10px;gap:8px}.cosmetic-card h3{font-size:13px;overflow-wrap:anywhere}.cosmetic-card button{padding:8px;font-size:12px}.chat-feed{height:44vh;padding:8px}.chat-message{max-width:100%}.profile-wardrobe{gap:4px}.locker-preview{justify-content:center}.wallet-strip strong{font-size:25px}}[data-theme=dark] .chat-message{background:#24212d}[data-theme=dark] .chat-message.mine{background:#302747}
 
+
+/* NullPoints wardrobe — actual geometry lives inside the rotating avatar rig. */
+.np-cosmetic-mesh,.np-ring-segment,.np-wear-box{position:absolute;display:block;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;pointer-events:none}
+.np-cosmetic-mesh{inset:0}.np-ring-segment{width:6.2px;height:2px}
+.np-wear-box{width:var(--wear-w);height:var(--wear-h);transform-origin:center}
+.np-wear-face{position:absolute;display:block;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:var(--wear-color);background-image:linear-gradient(125deg,#ffffff22,transparent 55%,#00000023);box-shadow:inset 0 0 0 .19px #ffffff18}
+.np-front,.np-back{width:var(--wear-w);height:var(--wear-h);left:0;top:0}
+.np-front{transform:translateZ(calc(var(--wear-d)/2))}
+.np-back{transform:rotateY(180deg) translateZ(calc(var(--wear-d)/2));background-color:color-mix(in srgb,var(--wear-color) 76%,#101021)}
+.np-left,.np-right{width:var(--wear-d);height:var(--wear-h);left:calc((var(--wear-w) - var(--wear-d))/2);top:0}
+.np-left{transform:rotateY(-90deg) translateZ(calc(var(--wear-w)/2));background-color:color-mix(in srgb,var(--wear-color) 66%,#101021)}
+.np-right{transform:rotateY(90deg) translateZ(calc(var(--wear-w)/2));background-color:color-mix(in srgb,var(--wear-color) 83%,#101021)}
+.np-top,.np-bottom{width:var(--wear-w);height:var(--wear-d);left:0;top:calc((var(--wear-h) - var(--wear-d))/2)}
+.np-top{transform:rotateX(90deg) translateZ(calc(var(--wear-h)/2));background-color:color-mix(in srgb,var(--wear-color) 76%,#fff)}
+.np-bottom{transform:rotateX(-90deg) translateZ(calc(var(--wear-h)/2));background-color:color-mix(in srgb,var(--wear-color) 53%,#101021)}
+.np-fabric .np-wear-face{background-image:linear-gradient(135deg,#fff1,transparent 60%,#0002),repeating-linear-gradient(90deg,#ffffff08 0 1.4px,#00000008 1.4px 2.8px)}
+.np-ribbed .np-wear-face{background-image:repeating-linear-gradient(90deg,#fff2 0 1px,#0002 1px 2px)}
+.np-knit .np-wear-face,.np-fur .np-wear-face{background-image:repeating-linear-gradient(0deg,#fff1 0 1.2px,#0001 1.2px 2.4px),repeating-linear-gradient(90deg,#ffffff17 0 1.1px,#00000012 1.1px 2.2px)}
+.np-metal .np-wear-face{background-image:linear-gradient(150deg,#fff5 0%,#fff1 28%,transparent 33%,#0002 85%,#fff1 100%)}
+.np-gem .np-wear-face{background-image:linear-gradient(135deg,#fff7 0 34%,transparent 34% 64%,#170d473d 64%)}
+.np-neon .np-wear-face{background-image:linear-gradient(140deg,#ffffffa3,transparent 60%);box-shadow:0 0 2.3px var(--wear-color),inset 0 0 .4px #fff}
+.np-orbit-pixel{display:block;position:absolute;pointer-events:none;width:var(--particle-size);height:var(--particle-size);background:var(--particle-color);box-shadow:0 0 2px var(--particle-color),0 0 4px var(--particle-color);transform:rotateY(var(--angle)) translateZ(var(--radius));animation:npOrbitParticle var(--orbit-time) linear var(--orbit-delay) infinite;will-change:transform,opacity}
+.np-orbit-pixel.spark{clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);width:calc(var(--particle-size)*1.6);height:calc(var(--particle-size)*1.6)}
+@keyframes npOrbitParticle{0%{opacity:0;transform:rotateY(var(--angle)) translateZ(var(--radius)) translateY(3px) rotateZ(20deg)}15%{opacity:1}78%{opacity:.9}100%{opacity:0;transform:rotateY(calc(var(--angle) + 360deg)) translateZ(var(--radius)) translateY(calc(0px - var(--travel))) rotateZ(180deg)}}
+/* Dedicated display area: no halo, base or garment can overlap profile controls. */
+#content .profile-custom{grid-template-columns:minmax(0,1fr) minmax(240px,42%);gap:22px;padding:24px;align-items:start;background:radial-gradient(ellipse at 82% 18%,color-mix(in srgb,var(--profile-accent) 50%,transparent),transparent 56%),linear-gradient(125deg,#151423 10%,var(--profile-dark))}
+#content .profile-custom .profile-side{align-self:center}
+#content .profile-figure{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;position:relative;gap:8px}
+#content .profile-figure:before{display:none}
+.np-model-stage{position:relative;width:100%;height:280px;min-width:0;overflow:hidden;border-radius:15px;isolation:isolate;border:1px solid #ffffff19;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--preview-tone,#927de7) 24%,transparent),transparent 65%),linear-gradient(150deg,#181b2b,#0d101a 72%)}
+.np-model-stage:before{content:"";position:absolute;left:8%;right:8%;bottom:23px;height:38px;border-radius:50%;background:radial-gradient(ellipse,#0008,transparent 74%);pointer-events:none}
+.np-model-stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 20px);mask-image:linear-gradient(transparent,#0006);pointer-events:none;z-index:-1}
+#content .np-model-stage .skin-model{width:100%;height:100%;display:block;perspective:540px;position:relative;border:0;background:transparent;overflow:visible}
+#content .np-model-stage .skin-model .voxel-object{position:absolute;top:calc(50% - 23.5px);left:calc(50% - 23px);scale:2.52;transform-origin:center;transform:rotateX(-10deg) rotateY(var(--yaw,-22deg));animation:none}
+.np-stage-hint{position:absolute;bottom:9px;right:10px;font-size:10px;color:#c0c6d6;display:flex;align-items:center;gap:5px;pointer-events:none;letter-spacing:.1px}
+.np-stage-hint span{font-size:13px}
+#content .profile-custom .profile-wardrobe{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;align-items:center}
+#content .profile-wardrobe strong{grid-column:1/-1;font-size:20px;text-align:center;padding:5px;font-variant-numeric:tabular-nums}
+#content .profile-wardrobe button{font-size:12px;min-height:39px;min-width:0;white-space:normal;padding:8px}
+#content .profile-figure small{margin:0}
+#content .locker-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,40%);gap:18px;align-items:center;padding:18px}
+#content .locker-preview .np-model-stage{height:290px}
+#content .locker-preview .locker-model{min-width:0;min-height:0}
+.np-locker-info{display:flex;flex-direction:column;gap:10px}.np-locker-info h3{margin:0}
+.np-equipped-list{display:flex;gap:6px;flex-wrap:wrap}
+.np-equipped-chip{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.np-equipped-chip:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--chip-color)}
+/* Store product cards show actual 3D items on a model, using the same rig as the locker. */
+#content .cosmetic-grid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:13px;align-items:stretch}
+#content .cosmetic-card{padding:10px;display:flex;flex-direction:column;gap:10px;min-width:0;border-radius:14px;overflow:hidden}
+#content .cosmetic-card .np-model-stage{height:194px;border-radius:11px}
+#content .cosmetic-card .np-model-stage .skin-model .voxel-object{scale:1.75;top:calc(50% - 26px)}
+#content .cosmetic-card .np-model-stage[data-item-slot=back] .skin-model .voxel-object{scale:1.68}
+#content .cosmetic-card .np-model-stage[data-item-slot=body] .skin-model .voxel-object{scale:1.85}
+#content .cosmetic-card>div{flex:unset}
+#content .np-product-info{flex:1;display:flex;flex-direction:column;min-width:0;padding:1px 3px 4px}
+#content .np-product-info h3{font-size:15px;font-weight:750;margin:4px 0 8px;line-height:1.25;overflow-wrap:anywhere}
+#content .np-product-info .sub{font-size:11px}
+.np-price-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto}.np-price-line strong{font-size:16px;font-variant-numeric:tabular-nums}
+.np-price-line del{color:var(--muted);font-size:11px}
+#content .cosmetic-card>button{width:100%;min-height:41px;font-size:12px;line-height:1.22;white-space:normal;padding:9px 5px}
+#content .cosmetic-card .np-equipped-badge{position:absolute;left:8px;top:8px;border-radius:7px;font-size:10px;font-weight:750;color:#c4f6df;background:#183c30dc;border:1px solid #4d9b7466;padding:4px 6px;pointer-events:none}
+#content .cosmetic-filter{overflow-x:auto;display:flex;gap:7px;flex-wrap:wrap;padding:4px 0 7px}
+#content .cosmetic-filter button{white-space:nowrap;min-height:37px}
+.np-shop-note{font-size:12px;color:var(--muted);margin:7px 0 12px}
+@media(max-width:680px){
+ #content .profile-custom{grid-template-columns:1fr;gap:14px;padding:16px}
+ #content .profile-custom .profile-side{order:0}
+ #content .profile-custom .profile-figure{order:1}
+ #content .profile-custom .np-model-stage{height:270px}
+ #content .np-model-stage .skin-model .voxel-object{scale:2.38}
+ #content .locker-preview{grid-template-columns:1fr;gap:12px;padding:12px}
+ #content .locker-preview .np-model-stage{height:270px}
+ #content .cosmetic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #content .cosmetic-card{padding:7px;gap:7px}
+ #content .cosmetic-card .np-model-stage{height:164px}
+ #content .cosmetic-card .np-model-stage .skin-model .voxel-object{scale:1.44;top:calc(50% - 25px)}
+ #content .cosmetic-card .np-model-stage[data-item-slot=back] .skin-model .voxel-object{scale:1.4}
+ #content .cosmetic-card .np-model-stage[data-item-slot=body] .skin-model .voxel-object{scale:1.5}
+ #content .np-product-info h3{font-size:13px}
+ #content .cosmetic-card>button{font-size:11px;min-height:43px;padding:6px 3px}
+ #content .cosmetic-filter{flex-wrap:nowrap;scrollbar-width:thin}
+ #content .cosmetic-filter button{flex:none}
+}
+@media(max-width:350px){#content .cosmetic-card .np-model-stage{height:148px}#content .cosmetic-card .np-model-stage .skin-model .voxel-object,#content .cosmetic-card .np-model-stage[data-item-slot=back] .skin-model .voxel-object,#content .cosmetic-card .np-model-stage[data-item-slot=body] .skin-model .voxel-object{scale:1.25}}
+@media(prefers-reduced-motion:reduce){.np-orbit-pixel{animation:none;will-change:auto}}
+
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
 <header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="shop">Магазин</button><button data-page="rules">Правила</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
@@ -1313,7 +1400,7 @@ function currentLook(){const identity=user?.id||null;if(lookState.owner!==identi
 function getAppearance(){return currentLook().value||localAppearance()}
 function acceptAppearance(state,p){if(state!==currentLook()||!user||state.owner!==user.id)return false;const before=getAppearance(),next=normalAppearance(p);state.value=next;state.loaded=true;try{localStorage.setItem(appearanceKey(state.owner),JSON.stringify(next))}catch{}if(before.palette!==next.palette||before.skin!==next.skin)redrawAppearance();return true}
 async function loadAppearance(force=false){
- if(demo||offline||!remoteReady||!user||authStatus!=="ready"||profileStatus!=="ready"||!profile?.nick||!["account","locker"].includes(page))return;
+ if(demo||offline||!remoteReady||!user||authStatus!=="ready"||profileStatus!=="ready"||!profile?.nick||!["account","locker","shop"].includes(page))return;
  const state=currentLook();if(state.reading||state.writing||(!force&&(state.loaded||Date.now()-state.lastAttempt<3000)))return;
  state.reading=true;state.lastAttempt=Date.now();const revision=state.revision;
  const fresh=()=>state===currentLook()&&state.revision===revision&&!state.writing;
@@ -1344,8 +1431,8 @@ const skinUV={
  "leg-right":[[20,52,4,12],[28,52,4,12],[24,52,4,12],[16,52,4,12],[20,48,4,4],[24,48,4,4]]
 };
 function skinBlock(kind){return '<span class="voxel-part voxel-'+kind+'">'+["front","back","left","right","top","bottom"].map((face,i)=>{const [x,y,w,h]=skinUV[kind][i];return '<span class="voxel-face voxel-'+face+'" style="--texture-size:'+(6400/w)+'% '+(6400/h)+'%;--texture-position:'+(100*x/(64-w))+'% '+(100*y/(64-h))+'%">'+(kind==="head"&&face==="front"?"<i></i><i></i>":"")+'</span>'}).join("")+"</span>"}
-function profileBanner(){const a=getAppearance(),nick=profile?.nick||"Игровой профиль";return `<section class="profile-custom" data-palette="${a.palette}"><div class="profile-side"><span class="profile-role">${role==="owner"?"Владелец · игрок":admin()?"Администратор":staff()?"Требуется 2FA":"Игрок NullPoints"}</span><h2>${esc(nick)}</h2><p>Личный профиль</p><span class="profile-label">Цвет оформления</span><div class="palette-picker">${Object.entries(profilePalettes).map(([v,p])=>`<button type="button" data-profile-color="${v}" style="--swatch:${p.color}" aria-pressed="${v===a.palette}" aria-label="${p.label}" title="${p.label}">${v===a.palette?"✓":""}</button>`).join("")}</div><div class="profile-actions">${staff()?btn("Админ-панель →","page","admin","primary"):""}${role==="owner"?btn("Играть в турнирах","page","tournaments"):""}<label class="skin-upload">Загрузить скин<input type="file" accept="image/png" aria-label="Загрузить собственный PNG-скин 64 на 64" data-skin-upload></label>${a.skin?'<button class="secondary" type="button" data-reset-skin>Сбросить скин</button>':""}</div><p style="font-size:11px;margin:9px 0 0">Скин подбирается по Minecraft-нику. Свой PNG и цвет сохраняются в аккаунте и доступны на других устройствах.</p></div><div class="profile-figure">${playerFigureHTML(profile?.nick,"profile",a.skin)}<div id="profile-decorations" class="profile-decorations">${communityDecorHTML()}</div><small>↔ Поверни фигурку</small><div class="profile-wardrobe"><strong id="profile-wallet-balance">${walletBalanceText()+" NP"}</strong>${btn("Шкафчик","page","locker")}${btn("Магазин","page","shop")}</div></div></section>`;}
-function redrawAppearance(){if(page==="locker"){updateWalletUI();return;}const el=$("#content .profile-custom");if(el){el.outerHTML=profileBanner();hydratePlayerSkins()}}
+function profileBanner(){const a=getAppearance(),nick=profile?.nick||"Игровой профиль";return `<section class="profile-custom" data-palette="${a.palette}"><div class="profile-side"><span class="profile-role">${role==="owner"?"Владелец · игрок":admin()?"Администратор":staff()?"Требуется 2FA":"Игрок NullPoints"}</span><h2>${esc(nick)}</h2><p>Личный профиль</p><span class="profile-label">Цвет оформления</span><div class="palette-picker">${Object.entries(profilePalettes).map(([v,p])=>`<button type="button" data-profile-color="${v}" style="--swatch:${p.color}" aria-pressed="${v===a.palette}" aria-label="${p.label}" title="${p.label}">${v===a.palette?"✓":""}</button>`).join("")}</div><div class="profile-actions">${staff()?btn("Админ-панель →","page","admin","primary"):""}${role==="owner"?btn("Играть в турнирах","page","tournaments"):""}<label class="skin-upload">Загрузить скин<input type="file" accept="image/png" aria-label="Загрузить собственный PNG-скин 64 на 64" data-skin-upload></label>${a.skin?'<button class="secondary" type="button" data-reset-skin>Сбросить скин</button>':""}</div><p style="font-size:11px;margin:9px 0 0">Скин подбирается по Minecraft-нику. Свой PNG и цвет сохраняются в аккаунте и доступны на других устройствах.</p></div><div class="profile-figure">${wearStage("profile",communityWallet?.equipped||[],profile?.nick,a.skin,a.palette)}<div class="profile-wardrobe"><strong id="profile-wallet-balance">${walletBalanceText()+" NP"}</strong>${btn("Шкафчик","page","locker")}${btn("Магазин","page","shop")}</div></div></section>`;}
+function redrawAppearance(){if(["locker","shop"].includes(page)){updateWalletUI();return;}const el=$("#content .profile-custom");if(el){el.outerHTML=profileBanner();hydratePlayerSkins()}}
 async function uploadSkin(file){if(!user||!file)return;const identity=user.id;if(file.type!=="image/png"||file.size>512000){msg("Выбери PNG-скин размером до 500 КБ",true);return}let url;try{url=URL.createObjectURL(file);const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});if(img.naturalWidth!==64||img.naturalHeight!==64)throw Error("Нужен скин PNG 64×64");if(user?.id!==identity)return;const canvas=document.createElement("canvas");canvas.width=canvas.height=64;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0);if(await saveAppearance({skin:canvas.toDataURL("image/png")})){msg("Скин сохранён в аккаунте")}}catch(e){if(user?.id===identity)msg(e.message||"Не удалось открыть скин",true)}finally{if(url)URL.revokeObjectURL(url)}}
 
 function rankNicknames(label){return String(label||"").split(/\s*\+\s*/).filter(n=>/^[A-Za-z0-9_]{3,16}$/.test(n))}
@@ -1407,11 +1494,11 @@ function playerSkinBlock(kind,overlay=false){
  }).join("")+'</span>'
 }
 let playerSkinMesh="";
-function playerFigureHTML(nick,context,custom=""){
- const name=skinNick(nick),key="skin:"+context+":"+String(nick||"guest").toLowerCase(),yaw=Number(awardYaw.get(key)??-14);
+function playerFigureHTML(nick,context,custom="",cosmetics=[],initialYaw=-14){
+ const name=skinNick(nick),key="skin:"+context+":"+String(nick||"guest").toLowerCase(),yaw=Number(awardYaw.get(key)??initialYaw);
  if(!playerSkinMesh)playerSkinMesh=Object.keys(skinUV).map(k=>playerSkinBlock(k)+(k==="head"?"":playerSkinBlock(k,true))).join("");
  const manual=typeof custom==="string"&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(custom);
- return '<button class="voxel-spin skin-model" type="button" data-medal-spin data-award-key="'+esc(key)+'" data-yaw="'+yaw+'" '+(manual?'data-skin-ready data-skin-status="custom"':'data-player-skin="'+esc(name)+'"')+' style="--yaw:'+yaw+'deg'+(manual?';--skin-image:url('+custom+')':'')+'" aria-label="'+esc(context==="profile"?"Повернуть 3D-аватар":"Повернуть скин: "+String(nick||"Игрок"))+'"><span class="voxel-object" aria-hidden="true">'+playerSkinMesh+'</span></button>'
+ return '<button class="voxel-spin skin-model" type="button" data-medal-spin data-award-key="'+esc(key)+'" data-yaw="'+yaw+'" '+(manual?'data-skin-ready data-skin-status="custom"':'data-player-skin="'+esc(name)+'"')+' style="--yaw:'+yaw+'deg'+(manual?';--skin-image:url('+custom+')':'')+'" aria-label="'+esc(context==="profile"?"Повернуть 3D-аватар":"Повернуть скин: "+String(nick||"Игрок"))+'"><span class="voxel-object" aria-hidden="true">'+playerSkinMesh+(cosmetics.length||context==="profile"||context==="locker"?'<span class="np-cosmetic-mesh"'+(context==="profile"?' id="profile-decorations"':'')+'>'+communityDecorHTML(cosmetics)+'</span>':'')+'</span></button>'
 }
 function playerFaceHTML(nick){return '<span class="skin-avatar" data-player-skin="'+esc(skinNick(nick))+'" aria-hidden="true"></span>'}
 function paintPlayerSkin(el,entry){
@@ -1718,7 +1805,7 @@ window.addEventListener?.("focus",syncSharedState);
 window.addEventListener?.("online",syncSharedState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSharedState()});
 
-const COMMUNITY_CATALOG=[["aura-emerald","Изумрудное сияние","aura",60,"#34d399"],["aura-violet","Аметистовое сияние","aura",80,"#a78bfa"],["aura-ember","Огненное сияние","aura",100,"#fb923c"],["aura-ice","Ледяное сияние","aura",120,"#60a5fa"],["aura-void","Космическое сияние","aura",180,"#7c3aed"],["hat-halo","Световое кольцо","head",100,"#facc15"],["hat-crown","Корона арены","head",220,"#fbbf24"],["hat-visor","Неоновый визор","head",130,"#22d3ee"],["hat-antenna","Кибер-антенны","head",160,"#f472b6"],["hat-circlet","Кристальный обруч","head",190,"#c4b5fd"],["back-cape","Плащ чемпиона","back",150,"#dc2626"],["back-ice","Ледяной плащ","back",180,"#38bdf8"],["back-wings","Крылья аврора","back",300,"#a78bfa"],["back-solar","Солнечные крылья","back",350,"#f59e0b"],["back-void","Плащ звёзд","back",260,"#6366f1"],["base-crystal","Кристальная подставка","base",90,"#c084fc"],["base-steel","Стальная платформа","base",70,"#94a3b8"],["base-gold","Золотая платформа","base",180,"#fbbf24"],["base-ocean","Океаническая платформа","base",110,"#06b6d4"],["base-rainbow","Радужное кольцо","base",240,"#e879f9"]], COMMUNITY_REWARDS={"match1":24,"match5":40,"match10":60,"match25":120,"match50":220,"match100":250,"win1":24,"win3":32,"win10":60,"win25":120,"win50":220,"win100":250,"event1":24,"event3":32,"event5":40,"event10":60,"podium1":24,"podium3":32,"podium5":40,"bronze1":24,"silver1":24,"gold1":24,"gold3":32,"gold5":40,"solo1":24,"solo5":40,"duo1":24,"duo5":40,"kitop":24,"kitbeast":24,"kitvanilla":24,"kituhc":24,"kitnpot":24,"kitsmp":24,"kitaxe":24,"kitspear":24,"clean1":24,"clean5":40,"versatile3":32,"versatile8":52}, COMMUNITY_RULES=[["Участие и регистрация",["Участие в турнирах бесплатно. Вступительные взносы, ставки и покупка шансов на победу запрещены.","Один игрок — один аккаунт. Не выдавай себя за другого участника и не передавай свой аккаунт.","Указывай корректный Minecraft-ник и принимай участие только от своего имени.","Команда 2×2 подтверждает состав до начала турнира; замены после жеребьёвки — только с разрешения администрации.","Подтверди готовность в установленное время. Если не успеваешь, заранее сообщи в чат турнира.","Не занимай несколько мест в одной сетке и не участвуй через дополнительные аккаунты."]],["Матчи и результаты",["Соблюдай формат, кит и количество раундов, указанные в карточке конкретного турнира.","Выбирайте сервер из разрешённого списка, согласуйте время и место матча в чате.","Не начинайте матч с неподтверждённым составом или изменёнными условиями.","При проблемах со связью, сервером или спорной ситуации остановите игру и вызовите администратора.","Отправляйте точный счёт в порядке сторон, указанном в сетке. Не выдавайте неподтверждённый счёт за окончательный.","Сохраняйте подтверждение итогов матча, если возник спор. Не публикуйте личные данные и закрытые переписки.","Преднамеренный проигрыш, договорные матчи, подставные соперники и манипуляции результатом запрещены.","Не мешайте чужим матчам, не провоцируйте задержки и не используйте ошибки сайта или сервера."]],["Честная игра",["Читы, запрещённые модификации, макросы и автоматизация, дающие преимущество, запрещены.","Нельзя использовать баги, эксплойты, запрещённые предметы или стороннюю помощь для получения преимущества.","При подозрении на нарушение обращайся к администрации и предоставляй только относящиеся к матчу сведения.","Проверка спорной игры проводится по правилам сервера и безопасным доказательствам. Никто не должен требовать пароль, код, приватные файлы или удалённый доступ к устройству.","Не пытайся обходить ограничения или наказания с помощью других аккаунтов."]],["Чаты и безопасность",["Общайся уважительно: запрещены оскорбления, травля, угрозы, дискриминация и преследование.","Не публикуй личные данные свои или чужие: адреса, номера телефонов, пароли, коды, документы и закрытые контакты.","Не размещай спам, мошеннические ссылки, неприемлемые материалы или рекламу без разрешения.","Чат матча предназначен для согласования игры; общий чат турнира — для обсуждения турнира.","Если нужна помощь, используй кнопку «Позвать администратора». Не отправляй личные данные в чат.","Пользуйся жалобой на игрока при нарушении правил. Заведомо ложные жалобы и злоупотребление жалобами запрещены.","При необходимости скрой сообщения игрока с помощью функции отключения его сообщений. Не отвечай на провокации."]],["Рейтинг, поинты и косметика",["Рейтинговые очки показывают результаты соревнований; косметические поинты — отдельная внутренняя награда.","Поинты начисляются за подтверждённые места в новых турнирах и открытые достижения; архивы без привязки к аккаунту не начисляются.","Поинты нельзя покупать за деньги, обменивать на деньги, передавать другим игрокам или использовать для ставок.","Косметические предметы украшают профиль на сайте и не дают преимущества в игре. Владелец и администраторы после подтверждения двухфакторной защиты получают косметику без списания поинтов.","Запрещены накрутка достижений, фиктивные матчи, использование ошибок магазина и обход ограничений.","Содержимое магазина и размеры наград объявляются заранее; полученные предметы привязаны к аккаунту."]],["Рассмотрение нарушений",["Администрация рассматривает жалобы и доказательства с учётом обстоятельств, а не только их количества.","Возможные меры: предупреждение, скрытие сообщения, ограничение доступа к чату, аннулирование результата или дисквалификация в соответствии с обстоятельствами.","Окончательный результат спорного матча определяется на основе подтверждённых сведений; администратор не должен единолично подтверждать собственный спорный матч.","Решение можно попросить пересмотреть через поддержку. Обращайся спокойно и указывай конкретный матч или нарушение.","При изменении правил новая редакция применяется к будущим событиям, если не требуется немедленно устранить проблему безопасности."]]], COMMUNITY_SLOTS={aura:"Сияние",head:"Головные украшения",back:"Плащи и крылья",base:"Подставки"}; 
+const COMMUNITY_CATALOG=[["aura-emerald","Изумрудное сияние","aura",60,"#34d399"],["aura-violet","Аметистовое сияние","aura",80,"#a78bfa"],["aura-ember","Огненное сияние","aura",100,"#fb923c"],["aura-ice","Ледяное сияние","aura",120,"#60a5fa"],["aura-void","Космическое сияние","aura",180,"#7c3aed"],["hat-halo","Световое кольцо","head",100,"#facc15"],["hat-crown","Корона арены","head",220,"#fbbf24"],["hat-visor","Неоновый визор","head",130,"#22d3ee"],["hat-antenna","Кибер-антенны","head",160,"#f472b6"],["hat-circlet","Кристальный обруч","head",190,"#c4b5fd"],["back-cape","Плащ чемпиона","back",150,"#dc2626"],["back-ice","Ледяной плащ","back",180,"#38bdf8"],["back-wings","Крылья аврора","back",300,"#a78bfa"],["back-solar","Солнечные крылья","back",350,"#f59e0b"],["back-void","Плащ звёзд","back",260,"#6366f1"],["base-crystal","Кристальная подставка","base",90,"#c084fc"],["base-steel","Стальная платформа","base",70,"#94a3b8"],["base-gold","Золотая платформа","base",180,"#fbbf24"],["base-ocean","Океаническая платформа","base",110,"#06b6d4"],["base-rainbow","Радужное кольцо","base",240,"#e879f9"],["hat-santa","Новогодний колпак","head",160,"#e34846"],["hat-headphones","Наушники «Pulse»","head",180,"#79dae8"],["hat-beanie","Шапка «Снежный день»","head",125,"#e4ded2"],["hat-cap","Кепка NullPoints","head",145,"#9c8bff"],["body-hoodie","Худи NullPoints","body",220,"#8b72ed"],["body-winter","Зимний пуховик","body",260,"#81b7e9"],["body-varsity","Бомбер «Champion»","body",290,"#c64e56"],["body-tech","Технокуртка «Neon»","body",330,"#46dfca"],["body-coat","Пальто «Midnight»","body",310,"#7f83be"],["body-snow","Свитер «Snowfall»","body",190,"#eddcba"]], COMMUNITY_REWARDS={"match1":24,"match5":40,"match10":60,"match25":120,"match50":220,"match100":250,"win1":24,"win3":32,"win10":60,"win25":120,"win50":220,"win100":250,"event1":24,"event3":32,"event5":40,"event10":60,"podium1":24,"podium3":32,"podium5":40,"bronze1":24,"silver1":24,"gold1":24,"gold3":32,"gold5":40,"solo1":24,"solo5":40,"duo1":24,"duo5":40,"kitop":24,"kitbeast":24,"kitvanilla":24,"kituhc":24,"kitnpot":24,"kitsmp":24,"kitaxe":24,"kitspear":24,"clean1":24,"clean5":40,"versatile3":32,"versatile8":52}, COMMUNITY_RULES=[["Участие и регистрация",["Участие в турнирах бесплатно. Вступительные взносы, ставки и покупка шансов на победу запрещены.","Один игрок — один аккаунт. Не выдавай себя за другого участника и не передавай свой аккаунт.","Указывай корректный Minecraft-ник и принимай участие только от своего имени.","Команда 2×2 подтверждает состав до начала турнира; замены после жеребьёвки — только с разрешения администрации.","Подтверди готовность в установленное время. Если не успеваешь, заранее сообщи в чат турнира.","Не занимай несколько мест в одной сетке и не участвуй через дополнительные аккаунты."]],["Матчи и результаты",["Соблюдай формат, кит и количество раундов, указанные в карточке конкретного турнира.","Выбирайте сервер из разрешённого списка, согласуйте время и место матча в чате.","Не начинайте матч с неподтверждённым составом или изменёнными условиями.","При проблемах со связью, сервером или спорной ситуации остановите игру и вызовите администратора.","Отправляйте точный счёт в порядке сторон, указанном в сетке. Не выдавайте неподтверждённый счёт за окончательный.","Сохраняйте подтверждение итогов матча, если возник спор. Не публикуйте личные данные и закрытые переписки.","Преднамеренный проигрыш, договорные матчи, подставные соперники и манипуляции результатом запрещены.","Не мешайте чужим матчам, не провоцируйте задержки и не используйте ошибки сайта или сервера."]],["Честная игра",["Читы, запрещённые модификации, макросы и автоматизация, дающие преимущество, запрещены.","Нельзя использовать баги, эксплойты, запрещённые предметы или стороннюю помощь для получения преимущества.","При подозрении на нарушение обращайся к администрации и предоставляй только относящиеся к матчу сведения.","Проверка спорной игры проводится по правилам сервера и безопасным доказательствам. Никто не должен требовать пароль, код, приватные файлы или удалённый доступ к устройству.","Не пытайся обходить ограничения или наказания с помощью других аккаунтов."]],["Чаты и безопасность",["Общайся уважительно: запрещены оскорбления, травля, угрозы, дискриминация и преследование.","Не публикуй личные данные свои или чужие: адреса, номера телефонов, пароли, коды, документы и закрытые контакты.","Не размещай спам, мошеннические ссылки, неприемлемые материалы или рекламу без разрешения.","Чат матча предназначен для согласования игры; общий чат турнира — для обсуждения турнира.","Если нужна помощь, используй кнопку «Позвать администратора». Не отправляй личные данные в чат.","Пользуйся жалобой на игрока при нарушении правил. Заведомо ложные жалобы и злоупотребление жалобами запрещены.","При необходимости скрой сообщения игрока с помощью функции отключения его сообщений. Не отвечай на провокации."]],["Рейтинг, поинты и косметика",["Рейтинговые очки показывают результаты соревнований; косметические поинты — отдельная внутренняя награда.","Поинты начисляются за подтверждённые места в новых турнирах и открытые достижения; архивы без привязки к аккаунту не начисляются.","Поинты нельзя покупать за деньги, обменивать на деньги, передавать другим игрокам или использовать для ставок.","Косметические предметы украшают профиль на сайте и не дают преимущества в игре. Владелец и администраторы после подтверждения двухфакторной защиты получают косметику без списания поинтов.","Запрещены накрутка достижений, фиктивные матчи, использование ошибок магазина и обход ограничений.","Содержимое магазина и размеры наград объявляются заранее; полученные предметы привязаны к аккаунту."]],["Рассмотрение нарушений",["Администрация рассматривает жалобы и доказательства с учётом обстоятельств, а не только их количества.","Возможные меры: предупреждение, скрытие сообщения, ограничение доступа к чату, аннулирование результата или дисквалификация в соответствии с обстоятельствами.","Окончательный результат спорного матча определяется на основе подтверждённых сведений; администратор не должен единолично подтверждать собственный спорный матч.","Решение можно попросить пересмотреть через поддержку. Обращайся спокойно и указывай конкретный матч или нарушение.","При изменении правил новая редакция применяется к будущим событиям, если не требуется немедленно устранить проблему безопасности."]]], COMMUNITY_SLOTS={head:"Головные уборы",body:"Одежда",back:"Плащи и крылья",aura:"Частицы",base:"Подставки"}; 
 let communityOwner=null,communityWallet=null,communityWalletStatus="idle",walletLoading=false,walletTime=0,communityFilter="all",chatMid=null,chatResult=null,chatStatus="idle",chatKey="",chatBusy=false,chatError="",reportNick="",reportMessage=null,reportReturn=null,moderationData=null,moderationStatus="idle",moderationBusy=false,muteData=[],screenEpoch=0;
 function communityButton(label,cmd,fields={},cl="secondary"){
  return `<button type="button" class="${cl}" data-community="${esc(cmd)}"${Object.entries(fields).map(([k,v])=>` data-c-${k}="${esc(v??"")}"`).join("")}>${esc(label)}</button>`;
@@ -1746,10 +1833,146 @@ function syncPointFields(form){
 }
 function readPoints(f,cap){return Array.from({length:Math.min(3,cap)},(_,i)=>{const n=Number(f["cosmetic_"+i]||0);if(!Number.isInteger(n)||n<0||n>5000)throw Error("Поинты должны быть целыми числами от 0 до 5 000");return n;});}
 function rewardLine(t){const p=Array.isArray(t?.cosmetic_points)?t.cosmetic_points:[];return p.some(x=>x>0)?`<div class="community-reward"><b>Поинты за места</b> <span>${p.map((x,i)=>`${i+1}-е: ${Number(x).toLocaleString("ru-RU")}`).join(" · ")}</span></div>`:"";}
-function cosmeticArt(item){return `<span class="cosmetic-art" data-cosmetic="${esc(item[0])}" data-slot="${esc(item[2])}" style="--cosmetic-tone:${esc(item[4])}"><i></i><b></b><em></em></span>`;}
-function communityDecorHTML(){
- const eq=communityWallet?.equipped||[];
- return eq.map(id=>COMMUNITY_CATALOG.find(x=>x[0]===id)).filter(Boolean).map(e=>`<span aria-hidden="true" class="skin-decoration" data-skin-cosmetic="${esc(e[0])}" data-slot="${esc(e[2])}" style="--cosmetic-tone:${esc(e[4])}"><i></i><b></b><em></em></span>`).join("");
+function wearBox(x,y,z,w,h,d,c,rot=0,detail=""){
+  const faces=["front","back","left","right","top","bottom"];
+  return `<span class="np-wear-box ${detail}" style="left:${x}px;top:${y}px;--wear-w:${w}px;--wear-h:${h}px;--wear-d:${d}px;--wear-color:${c};transform:translateZ(${z}px) rotateZ(${rot}deg)">${faces.map(face=>`<span class="np-wear-face np-${face}"></span>`).join("")}</span>`;
+}
+function wearParticles(id,tone){
+ const colors=({"aura-emerald":["#65f7b0","#2dd4bf","#d0ffdc"],"aura-violet":["#c084fc","#8b5cf6","#f5d0fe"],"aura-ember":["#fdba74","#f97316","#facc15"],"aura-ice":["#e0f2fe","#7dd3fc","#a5f3fc"],"aura-void":["#a78bfa","#60a5fa","#f0abfc"]})[id]||[tone];
+ const shape=id==="aura-ice"||id==="aura-void"?"spark":"square";
+ return Array.from({length:16},(_,i)=>`<span class="np-orbit-pixel ${shape}" style="--particle-color:${colors[i%colors.length]};--angle:${Math.round(i*137.5)}deg;--radius:${18+(i*7%13)}px;--particle-size:${(i%4===0?2.8:1.55)}px;--travel:${9+i%7}px;--orbit-time:${3.2+i%6*.54}s;--orbit-delay:${-i*.43}s;left:23px;top:${6+i*19%54}px"></span>`).join("");
+}
+function wearGarment(id){
+ const p=({
+  "body-hoodie":{main:"#29213e",light:"#9579ea",trim:"#211a33",inner:"#493366",kind:"hood"},
+  "body-winter":{main:"#426a97",light:"#a5cce6",trim:"#ddebf0",inner:"#283f5a",kind:"puffer"},
+  "body-varsity":{main:"#992f40",light:"#f7e9d8",trim:"#e7c171",inner:"#5d2535",kind:"varsity"},
+  "body-tech":{main:"#182a34",light:"#43e8c1",trim:"#0c1a21",inner:"#304a54",kind:"tech"},
+  "body-coat":{main:"#252b43",light:"#7c86ba",trim:"#181c2f",inner:"#3a4464",kind:"coat"},
+  "body-snow":{main:"#d7c6a9",light:"#f2f0e5",trim:"#ac393e",inner:"#ad8175",kind:"sweater"}
+ })[id];if(!p)return "";
+ const {main,light,trim,inner,kind}=p;
+ const b=wearBox;let a=[];
+ const coat=kind==="coat",vest=kind==="tech",pu=kind==="puffer",sweater=kind==="sweater";
+ a.push(b(12.8,20.8,0,20.4,22.9,15.2,main,0,"np-fabric"));
+ for(const x of [3.9,32.4]){
+  a.push(b(x,20.8,0,10.3,17.9,12.5,kind==="varsity"?light:main,0,"np-fabric"));
+  a.push(b(x+.2,37.9,0,9.9,3.8,12.4,kind==="varsity"?main:trim,0,"np-ribbed"));
+  if(pu)for(let y of [26.8,32.8])a.push(b(x-.12,y,0,10.55,1.1,12.7,inner,0,"np-ribbed"));
+  if(kind==="tech"){a.push(b(x+.7,23.2,6.6,8.7,1.8,1.3,light,0,"np-metal"));a.push(b(x+2,30,6.9,5.6,2.1,1.1,inner))}
+  if(sweater)for(let y of [25.8,31.8])a.push(b(x-.1,y,0,10.5,1.8,12.7,trim,0,"np-knit"));
+ }
+ a.push(b(12.6,40.4,0,20.8,3.4,15.6,trim,0,"np-ribbed"));
+ if(kind==="hood"){
+  // A folded hood rests behind the neck, and a front kangaroo pocket sits below the drawstrings.
+  a.push(b(12.5,17.6,-6.8,21,6.1,9.4,inner,0,"np-fabric"),b(14,19.5,-4.8,18,3.1,10.6,light,0,"np-fabric"));
+  a.push(b(15.7,32.7,7.9,14.7,6.1,1.3,inner,0,"np-fabric"),b(17.6,24,8.1,1.1,7,0.8,light),b(27.4,24,8.1,1.1,7,.8,light),b(21.3,28.5,8.4,3.4,3.4,.6,light,45,"np-metal"));
+ }else if(pu){
+  a.push(b(12.5,21,-1,21,4.1,15.9,trim,0,"np-ribbed"));
+  for(let y of [27.2,33.6,39.4])a.push(b(12.55,y,0,20.9,1.15,15.65,inner,0,"np-ribbed"));
+  a.push(b(22.5,24.8,8,1.15,15.7,1.2,trim,0,"np-metal"),b(23.9,28.6,8.2,1.8,2.1,1.1,light,0,"np-metal"));
+  for(let x of [14.2,28])a.push(b(x,35,8.2,4.2,1.9,1.1,light,-15,"np-ribbed"));
+ }else if(kind==="varsity"){
+  a.push(b(12.4,20.4,0,21.2,3.1,15.8,trim,0,"np-ribbed"),b(22.3,23.5,8,1.4,17.1,1,light,0,"np-ribbed"));
+  for(let y of [26,30.2,34.4,38.6])a.push(b(22.2,y,8.9,1.6,1.6,.9,trim,0,"np-metal"));
+  a.push(b(25.2,26.1,8.2,4.5,3.8,.9,light),b(26.6,26.7,8.8,1.8,2.5,.7,main),b(15,35.6,8.2,5,1.8,1.2,trim,-14),b(26,35.6,8.2,5,1.8,1.2,trim,14));
+ }else if(kind==="tech"){
+  a.push(b(13,21,0,20,3.8,15.5,trim,0,"np-ribbed"),b(22.4,24.8,8,1.25,15.6,1,light,0,"np-neon"));
+  for(let x of [14.1,26.8])a.push(b(x,25,8.1,5,4.4,1.6,inner,0,"np-fabric"),b(x+.5,25.9,9.15,4,1,0.7,light,0,"np-neon"),b(x,35,8.1,5,4,1.4,trim,0,"np-fabric"));
+  a.push(b(18,21.5,-8.6,10,7,3.4,inner,0,"np-fabric"),b(21,23,-10.7,4,2,.8,light,0,"np-neon"));
+ }else if(coat){
+  // Separate long coat tails leave the character's legs and articulation visible.
+  for(let x of [12.4,23.1])a.push(b(x,42.4,-3.6,10.5,12,8.3,main,0,"np-fabric"));
+  a.push(b(13,21.6,7.8,7.8,9,1.25,inner,-13,"np-fabric"),b(25.4,21.6,7.8,7.8,9,1.25,inner,13,"np-fabric"),b(22,28.6,8.1,2.1,13,1.1,trim,0,"np-ribbed"),b(13,35.3,8.2,20,2.8,1.2,trim,0,"np-ribbed"),b(21.2,35.3,9.1,3.7,2.8,.8,light,0,"np-metal"));
+ }else if(sweater){
+  a.push(b(12.5,21,0,21,2.9,15.6,trim,0,"np-knit"),b(12.5,29,0,21,2.2,15.5,trim,0,"np-knit"),b(12.5,37,0,21,2,15.5,trim,0,"np-knit"));
+  for(const [x,y] of [[15,25],[18,26.3],[21,25],[24,26.3],[27,25],[30,26.3],[15,33],[18,34.2],[21,33],[24,34.2],[27,33],[30,34.2]])a.push(b(x,y,8,1.9,1.9,0.65,trim,45,"np-knit"));
+ }
+ return a.join("");
+}
+function wearMesh(id){
+ const item=COMMUNITY_CATALOG.find(x=>x[0]===id);if(!item)return "";
+ const [,label,slot,price,c]=item,b=wearBox;let a=[];
+ if(slot==="aura")return wearParticles(id,c);
+ if(slot==="body")return wearGarment(id);
+ if(id==="hat-santa"){
+  a=[b(10.8,-1.7,0,24.4,5.5,24.2,"#f1ece2",0,"np-fur"),
+    b(12.5,-8,0,21,7.5,21.1,"#d32631",0,"np-fabric"),
+    b(15.2,-13,0,19,6,18.3,"#e04443",11,"np-fabric"),
+    b(21,-17.8,0,15,7.8,13.6,"#cb2835",30,"np-fabric"),
+    b(29.1,-15,0,10.1,7,10.2,"#e34846",43,"np-fabric"),
+    b(35.3,-9.6,0,7,7,7,"#fff8e9",-14,"np-fur")];
+ }else if(id==="hat-crown"){
+  const gold="#e0b548",bright="#f7d879",dark="#ad7826";
+  // A hollow crown, with actual side walls, teeth and inset jewels.
+  a=[b(10.8,-1.8,11,24.4,5,2.1,gold,0,"np-metal"),b(10.8,-1.8,-11,24.4,5,2.1,gold,0,"np-metal"),b(10.8,-1.8,0,2.1,5,22,dark,0,"np-metal"),b(33.1,-1.8,0,2.1,5,22,gold,0,"np-metal")];
+  for(let z of [-11,11])for(let [x,h] of [[11.1,4],[17.7,6],[24.5,6],[31.2,4]])a.push(b(x,-1.8-h,z,4.4,h+1,2.2,bright,0,"np-metal"));
+  for(let x of [10.8,33.1])for(let z of [-8,0,8])a.push(b(x,-6,z,2.4,5,4.2,bright,0,"np-metal"));
+  a.push(b(20.3,-9.2,11.3,5.4,5.4,2.2,bright,45,"np-metal"),b(21,0,12.45,3.6,2.7,.8,"#a33965",0,"np-gem"));
+ }else if(id==="hat-halo"){
+  // Segments create a real ring lying over the head, not a screen overlay.
+  for(let i=0;i<12;i++){
+   let ang=i*Math.PI/6,x=23+12.6*Math.cos(ang),z=12.6*Math.sin(ang);
+   a.push(`<span class="np-ring-segment" style="left:${x-3.1}px;top:-8.5px;transform:translateZ(${z}px) rotateY(${-i*30-90}deg)">${b(0,0,0,6.2,1.6,2.3,"#f8d77d",0,"np-neon")}</span>`);
+  }
+ }else if(id==="hat-visor"){
+  a=[b(11.9,7.1,10.9,22.2,6,3,"#172e46",0,"np-metal"),b(13.3,8,12.7,19.4,3.4,1.2,"#5bf6ff",0,"np-neon"),b(10.7,7.7,0,2.5,5.3,19.5,"#29384e",0,"np-metal"),b(32.8,7.7,0,2.5,5.3,19.5,"#29384e",0,"np-metal")];
+ }else if(id==="hat-antenna"){
+  a=[b(9.8,2.3,0,4.1,10.8,5.5,"#282335",0,"np-metal"),b(32.2,2.3,0,4.1,10.8,5.5,"#282335",0,"np-metal"),
+   b(10.2,-11,0,2.3,15,2.3,"#bca9da",-12,"np-metal"),b(33.7,-9,0,2.3,13,2.3,"#bca9da",12,"np-metal"),b(7.7,-13.7,0,5,5,5,"#f472b6",0,"np-neon"),b(34.1,-11.8,0,4.6,4.6,4.6,"#f472b6",0,"np-neon")];
+ }else if(id==="hat-circlet"){
+  a=[b(11.8,1,10.85,22.4,3.2,2.2,"#6e60ad",0,"np-metal"),b(11.8,1,-10.85,22.4,3.2,2.2,"#6e60ad",0,"np-metal"),b(11.8,1,0,2.2,3.2,20.4,"#9a81d2",0,"np-metal"),b(32,1,0,2.2,3.2,20.4,"#9a81d2",0,"np-metal"),b(20.7,-4.1,11.7,4.6,7.5,3.5,"#d5bbff",45,"np-gem"),b(13.9,0.3,11.7,3,3,2.4,"#e8cfff",45,"np-gem"),b(29.1,.3,11.7,3,3,2.4,"#e8cfff",45,"np-gem")];
+ }else if(id==="hat-headphones"){
+  a=[b(12,-3.2,0,22,3.7,6.2,"#343c52",0,"np-ribbed"),b(9.2,1,0,3.7,12.4,6.4,"#343c52",0,"np-metal"),b(33.1,1,0,3.7,12.4,6.4,"#343c52",0,"np-metal"),b(8,7.2,0,5.4,10.4,11.4,"#25384b",0,"np-metal"),b(32.6,7.2,0,5.4,10.4,11.4,"#25384b",0,"np-metal"),b(7.4,9,0,1.9,6.5,7.6,"#79dae8",0,"np-neon"),b(36.8,9,0,1.9,6.5,7.6,"#79dae8",0,"np-neon")];
+ }else if(id==="hat-beanie"){
+  a=[b(11.5,-1.4,0,23,5.8,23,"#d2c2ad",0,"np-ribbed"),b(12.8,-7.7,0,20.4,7.4,20.3,"#f0e7d7",0,"np-knit"),b(15.2,-11,0,15.6,4.3,15.5,"#e2dacd",0,"np-knit"),b(20.1,-15.3,0,5.8,5.8,5.8,"#eee7db",0,"np-fur"),b(15.5,1.1,11.8,4.1,2.2,.7,"#b19476")];
+ }else if(id==="hat-cap"){
+  a=[b(12,-4.8,0,22,7,22,"#302a50",0,"np-fabric"),b(14,-7.5,0,18,3.5,18,"#514675",0,"np-fabric"),b(10.9,1.1,15.7,24.2,2.3,14.8,"#8b78df",0,"np-ribbed"),b(20.2,-3.2,11.8,5.6,3.8,.8,"#dacafa",0,"np-fabric")];
+ }else if(slot==="back"){
+  if(id==="back-wings"||id==="back-solar"){
+   const solar=id==="back-solar",primary=solar?"#d89b3c":"#8873db",edge=solar?"#ffe298":"#c5bafa",deep=solar?"#9c5e28":"#4f477f";
+   a=[b(17,21,-9.7,12,8,5.8,deep,0,"np-metal")];
+   for(let side of [-1,1]){
+    let cx=side===-1?18:28;
+    for(let i=0;i<5;i++){
+     let x=side===-1?cx-9-(i*4.9):cx+(i*4.9);
+     a.push(b(x,10.8+1.6*i,-12.1-i*.95,8.5,27-i*2.35,3.1,i%2?edge:primary,side*(-23+i*3),i%2?"np-gem":"np-metal"));
+     a.push(b(x+.5,24.6+i*.8,-14-i*.95,7.1,15.5-i*1.35,1.6,deep,side*(-20+i*3),"np-fabric"));
+    }
+    a.push(b(side<0?5:34,31,-12,7,13,2.1,primary,side*23,"np-metal"));
+   }
+  }else{
+   const palette=id==="back-cape"?["#a93344","#dca949","#741d2d"]:id==="back-ice"?["#487cb2","#cce7f7","#2a4d76"]:["#35336b","#b1a2ed","#1c2246"];
+   a=[b(13.6,21,-9.6,18.8,3.8,5.2,palette[1],0,"np-metal"),b(10.8,24,-10.7,24.4,30.7,2.8,palette[0],0,"np-fabric"),b(10.6,24,-11,2.5,30.9,3,palette[1],0,"np-ribbed"),b(32.9,24,-11,2.5,30.9,3,palette[1],0,"np-ribbed"),b(13,53,-11,20,2.4,3.3,palette[1],0,"np-ribbed"),b(21.2,26,-12.4,3.6,25.5,1.2,palette[2],0,"np-fabric")];
+   if(id==="back-void"){for(let [x,y] of [[15,27],[27,31],[17,39],[25,45],[29,49],[15,48]])a.push(b(x,y,-13.2,2,2,.8,palette[1],45,"np-neon"))}
+   else a.push(b(19.2,34,-13,7.6,7.7,1.2,palette[1],45,"np-metal"),b(21.1,36,-14,3.8,3.8,1,palette[0],45,"np-gem"));
+  }
+ }else if(slot==="base"){
+  const light=({"base-crystal":"#d4b8ff","base-steel":"#d9e1eb","base-gold":"#ffe39a","base-ocean":"#92e8f4","base-rainbow":"#eec8ff"})[id],dark=({"base-crystal":"#54417a","base-steel":"#414958","base-gold":"#8e5b24","base-ocean":"#215c72","base-rainbow":"#5d4579"})[id];
+  a=[b(3,63.4,0,40,4.2,31,dark,0,"np-metal"),b(5.2,62.9,0,35.6,1.6,28,c,0,"np-metal"),b(6.7,62.2,0,32.6,.9,25,light,0,"np-metal")];
+  if(id==="base-crystal"||id==="base-ocean")for(const [x,z,h] of [[4,-11,6],[36,-11,8],[6,11,5],[36,11,4]])a.push(b(x,62-h,z,4.2,h,4.4,light,0,"np-gem"));
+  else if(id==="base-rainbow")for(let i=0;i<8;i++){const colors=["#e879f9","#fb7185","#fbbf24","#65dcb0","#38bdf8","#818cf8","#a78bfa","#f0abfc"];a.push(b(4+i*4.75,62.6,15,4.7,1.8,1.6,colors[i],0,"np-neon"),b(4+i*4.75,62.6,-15,4.7,1.8,1.6,colors[7-i],0,"np-neon"))}
+  else for(let x of [5,36])for(let z of [-12,12])a.push(b(x,62.5,z,4.5,2.5,4.5,light,0,"np-metal"));
+ }
+ return a.join("");
+}
+function communityDecorHTML(items=communityWallet?.equipped||[]){return items.map(wearMesh).join("");}
+function wearStage(context,equipped,nick,skin,palette,slot="",tone="",active=false){
+ const key=String(context),isCard=key.startsWith("cosmetic:");
+ const yaw=isCard&&slot==="back"?-145:-22;
+ let color=tone||({amethyst:"#a38af7",ice:"#69b5fa",emerald:"#3cc9ac",ember:"#ed9964"})[palette]||"#927de7";
+ const previewNick=nick||"NPPreview";
+ const source=skin||(!nick?originalSkin(previewNick):"");
+ return `<div class="np-model-stage" style="--preview-tone:${esc(color)}" data-item-slot="${esc(slot)}">${playerFigureHTML(previewNick,key,source,equipped,yaw)}${active?'<span class="np-equipped-badge">Надето</span>':""}<span class="np-stage-hint" aria-hidden="true"><span>↔</span> 360°</span></div>`;
+}
+function cosmeticArt(item,active=false){
+ const [id,label,slot,price,c]=item;
+ const a=profile?.nick?getAppearance():{};
+ return wearStage("cosmetic:"+id,[id],profile?.nick||"",a.skin||"",a.palette,slot,c,active);
+}
+function lockerEquipped(){
+ const eq=(communityWallet?.equipped||[]).map(id=>COMMUNITY_CATALOG.find(x=>x[0]===id)).filter(Boolean);
+ return eq.length?`<div class="np-equipped-list">${eq.map(x=>`<span class="np-equipped-chip" style="--chip-color:${esc(x[4])}">${esc(x[1])}</span>`).join("")}</div>`:'<p class="muted">Пока ничего не надето.</p>';
 }
 function walletBalanceText(){return communityWalletStatus==="ready"?(communityWallet?.unlimited===true?"∞":Number(communityWallet?.balance||0).toLocaleString("ru-RU")):"—";}
 function walletSummary(){
@@ -1757,11 +1980,15 @@ function walletSummary(){
 }
 function walletView(locker){
  const gate=communityGate();if(locker&&gate)return gate;
- const owned=communityWallet?.owned||[],equipped=communityWallet?.equipped||[],ready=communityWalletStatus==="ready";
+ const owned=communityWallet?.owned||[],equipped=communityWallet?.equipped||[],ready=communityWalletStatus==="ready",unlimited=ready&&communityWallet?.unlimited===true;
  let catalog=COMMUNITY_CATALOG.filter(i=>(!locker||owned.includes(i[0]))&&(communityFilter==="all"||i[2]===communityFilter));
- return (gate||walletSummary())+`<div class="cosmetic-filter">${[["all","Все"],...Object.entries(COMMUNITY_SLOTS)].map(([key,l])=>communityButton(l,"cosmetic-filter",{value:key},communityFilter===key?"primary":"secondary")).join("")}</div>${communityWalletStatus==="error"&&communityReady()?'<div class="err">Не удалось загрузить баланс. Попробуй обновить.</div>':""}${locker?`<section class="panel locker-preview"><div><h3>Твой скин</h3><p class="muted">Можно надеть по одному предмету каждого типа.</p></div><div class="profile-figure locker-model">${playerFigureHTML(profile?.nick,"locker",getAppearance().skin)}<div class="profile-decorations">${communityDecorHTML()}</div></div></section>`:""}<div class="cosmetic-grid">${catalog.map(item=>{const [id,label,slot,price]=item,has=owned.includes(id),on=equipped.includes(id);return `<article class="panel cosmetic-card">${cosmeticArt(item)}<div><span class="sub">${esc(COMMUNITY_SLOTS[slot])}</span><h3>${esc(label)}</h3><strong>${ready&&communityWallet?.unlimited===true?"Бесплатно":price+" NP"}</strong></div>${on?communityButton("Снять","wallet-action",{value:id,action:"unequip"}):has?communityButton("Надеть","wallet-action",{value:id,action:"equip"},"primary"):locker?"":ready?communityButton("Получить","wallet-action",{value:id,action:"buy"},"primary"):'<button type="button" class="secondary" disabled>'+(!user?"Нужен аккаунт":"Загрузка…")+'</button>'}</article>`}).join("")||'<div class="empty">В шкафчике пока нет предметов этой категории. Получи косметику в магазине за заработанные поинты.</div>'}</div>`;
+ if(!locker)catalog.sort((a,b)=>{const index=x=>["body","head","back","aura","base"].indexOf(x[2]);return index(a)-index(b)||Number(b[0]==="hat-santa")-Number(a[0]==="hat-santa")});
+ const appearance=locker?getAppearance():null;
+ return (gate||walletSummary())+(locker?`<section class="panel locker-preview"><div class="np-locker-info"><h3>Твой образ</h3>${lockerEquipped()}<p class="muted">Поворачивай персонажа и сочетай одежду, головной убор, плащ, частицы и подставку.</p></div><div class="profile-figure locker-model">${wearStage("locker",equipped,profile?.nick,appearance.skin,appearance.palette)}</div></section>`:`<p class="np-shop-note">Поверни модель, чтобы рассмотреть предмет со всех сторон.</p>`)+`<div class="cosmetic-filter">${[["all","Все"],...Object.entries(COMMUNITY_SLOTS)].map(([key,l])=>communityButton(l,"cosmetic-filter",{value:key},communityFilter===key?"primary":"secondary")).join("")}</div>${communityWalletStatus==="error"&&communityReady()?'<div class="err">Не удалось загрузить баланс. Попробуй обновить.</div>':""}<div class="cosmetic-grid">${catalog.map(item=>{const [id,label,slot,price]=item,has=owned.includes(id),on=equipped.includes(id),cost=unlimited?0:price,buttonLabel=`Приобрести за ${cost} NP`;
+ let action=on?communityButton("Снять","wallet-action",{value:id,action:"unequip"}):has?communityButton("Надеть","wallet-action",{value:id,action:"equip"},"primary"):locker?"":ready?communityButton(buttonLabel,"wallet-action",{value:id,action:"buy"},"primary"):!user?btn(buttonLabel,"page","account","primary"):`<button type="button" class="secondary" disabled>${esc(buttonLabel)}</button>`;
+ return `<article class="panel cosmetic-card">${cosmeticArt(item,on)}<div class="np-product-info"><span class="sub">${esc(COMMUNITY_SLOTS[slot])}</span><h3>${esc(label)}</h3><div class="np-price-line">${has?'<strong>В шкафчике</strong>':`<strong>${cost} NP</strong>${unlimited?`<del>${price} NP</del>`:""}`}</div></div>${action}</article>`}).join("")||'<div class="empty">В шкафчике пока нет предметов этой категории. Приобрети косметику в магазине за заработанные поинты.</div>'}</div>`;
 }
-function shopPage(){return title("Магазин","Косметика для профиля · только за заработанные поинты",btn("Шкафчик","page","locker"))+`<div id="community-wallet">${walletView(false)}</div><p class="sub">Никаких покупок за деньги, ставок или случайных наград. Предметы не меняют игровой скин в Minecraft.</p>`;}
+function shopPage(){return title("Магазин","Одежда, головные уборы и эффекты для твоего профиля",btn("Шкафчик","page","locker"))+`<div id="community-wallet">${walletView(false)}</div><p class="sub">Никаких покупок за деньги, ставок или случайных наград. Предметы не меняют игровой скин в Minecraft.</p>`;}
 function lockerPage(){return title("Шкафчик","Настрой внешний вид своего профиля",btn("← Профиль","page","account"))+`<div id="community-wallet">${walletView(true)}</div>`;}
 function updateWalletUI(){
  const el=$("#community-wallet");if(el&&["shop","locker"].includes(page)){el.innerHTML=walletView(page==="locker");hydratePlayerSkins();}
@@ -1860,7 +2087,7 @@ function loadCommunityView(){
  communityReset();
  if(!communityReady())return;
  if(["account","shop","locker"].includes(page))loadWallet();
- if(page==="locker")loadAppearance();
+ if(["locker","shop"].includes(page))loadAppearance();
  if(page==="chat"){if(chatResult&&chatKey===selected+":"+(chatMid||""))chatMessagesUI();else if(chatStatus==="idle"&&!chatBusy)fetchChat();}
  if(page==="moderation"&&!moderationData&&moderationStatus==="idle")loadModeration();
 }
@@ -1873,7 +2100,7 @@ function onCommunityClick(e){
  if(cmd==="report-back"){reportBack();return;}
  if(cmd==="cosmetic-filter"){communityFilter=d.cValue;updateWalletUI();return;}
  if(cmd==="wallet-refresh"){loadWallet(true);return;}
- if(cmd==="wallet-action"){if(d.cAction==="buy"){const c=COMMUNITY_CATALOG.find(x=>x[0]===d.cValue);if(!c||!window.confirm(`Получить «${c[1]}» ${communityWallet?.unlimited===true?"бесплатно":`за ${c[3]} NP`}?`))return;}loadWallet(true,d.cAction,d.cValue);return;}
+ if(cmd==="wallet-action"){if(d.cAction==="buy"){const c=COMMUNITY_CATALOG.find(x=>x[0]===d.cValue);if(!c||!window.confirm(`Приобрести «${c[1]}» за ${communityWallet?.unlimited===true?0:c[3]} NP?`))return;}loadWallet(true,d.cAction,d.cValue);return;}
  if(cmd==="chat-refresh"){fetchChat();return;}
  if(cmd==="chat-help"){fetchChat("help");return;}
  if(cmd==="chat-moderate"){if(d.cAction==="hide"&&!window.confirm("Скрыть это сообщение?"))return;fetchChat(d.cAction,null,d.cMessage);return;}
