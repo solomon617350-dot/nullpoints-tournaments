@@ -1,5 +1,5 @@
 /* Only cache the public, static HTML shell. Never intercept Supabase or account requests. */
-const CACHE = "np-static-shell-v5";
+const CACHE = "np-static-shell-v6";
 const scopeURL = new URL(self.registration.scope);
 self.addEventListener("install", event => { self.skipWaiting(); });
 self.addEventListener("activate", event => {
