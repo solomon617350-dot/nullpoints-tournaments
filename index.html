@@ -591,7 +591,7 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 .np-metal .np-wear-face{background-image:linear-gradient(150deg,#fff5 0%,#fff1 28%,transparent 33%,#0002 85%,#fff1 100%)}
 .np-gem .np-wear-face{background-image:linear-gradient(135deg,#fff7 0 34%,transparent 34% 64%,#170d473d 64%)}
 .np-neon .np-wear-face{background-image:linear-gradient(140deg,#ffffffa3,transparent 60%);box-shadow:0 0 2.3px var(--wear-color),inset 0 0 .4px #fff}
-.np-orbit-pixel{display:block;position:absolute;pointer-events:none;width:var(--particle-size);height:var(--particle-size);background:var(--particle-color);box-shadow:0 0 2px var(--particle-color),0 0 4px var(--particle-color);transform:rotateY(var(--angle)) translateZ(var(--radius));animation:npOrbitParticle var(--orbit-time) linear var(--orbit-delay) infinite;will-change:transform,opacity}
+.np-orbit-pixel{display:block;position:absolute;pointer-events:none;width:var(--particle-size);height:var(--particle-size);background:var(--particle-color);box-shadow:0 0 2px var(--particle-color),0 0 4px var(--particle-color);transform:rotateY(var(--angle)) translateZ(var(--radius));animation:npOrbitParticle var(--orbit-time) linear var(--orbit-delay) infinite}
 .np-orbit-pixel.spark{clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);width:calc(var(--particle-size)*1.6);height:calc(var(--particle-size)*1.6)}
 @keyframes npOrbitParticle{0%{opacity:0;transform:rotateY(var(--angle)) translateZ(var(--radius)) translateY(3px) rotateZ(20deg)}15%{opacity:1}78%{opacity:.9}100%{opacity:0;transform:rotateY(calc(var(--angle) + 360deg)) translateZ(var(--radius)) translateY(calc(0px - var(--travel))) rotateZ(180deg)}}
 /* Dedicated display area: no halo, base or garment can overlap profile controls. */
@@ -657,6 +657,15 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 @media(max-width:350px){#content .cosmetic-card .np-model-stage{height:148px}#content .cosmetic-card .np-model-stage .skin-model .voxel-object,#content .cosmetic-card .np-model-stage[data-item-slot=back] .skin-model .voxel-object,#content .cosmetic-card .np-model-stage[data-item-slot=body] .skin-model .voxel-object{scale:1.25}}
 @media(prefers-reduced-motion:reduce){.np-orbit-pixel{animation:none;will-change:auto}}
 
+
+/* Lightweight placeholders: 3D geometry is mounted only close to the visible area. */
+#content .np-preview-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:100%;height:100%;border:0;background:transparent;color:#ced0dd;font-size:12px;cursor:pointer;padding:0}
+.np-preview-cube{height:30px;width:30px;background:linear-gradient(145deg,color-mix(in srgb,var(--preview-tone) 68%,#fff),var(--preview-tone));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.62;position:relative}
+.np-preview-cube:before{content:"";position:absolute;inset:0;background:linear-gradient(30deg,#0005 0 49%,transparent 50%),linear-gradient(151deg,transparent 0 50%,#0003 51%);clip-path:polygon(0 25%,50% 50%,100% 25%,100% 75%,50% 100%,0 75%)}
+.np-model-stage[data-np-preview][data-np-visible="0"] .np-orbit-pixel{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.np-orbit-pixel{animation:none}}
+
+#content .np-staff-wallet-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}#content .np-staff-wallet-notice h3{margin:0 0 4px}#content .np-staff-wallet-notice p{margin:0;font-size:13px}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
 <header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="shop">Магазин</button><button data-page="rules">Правила</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="shell">
@@ -1315,7 +1324,7 @@ function render(){communityReset();saveBracketPosition();const kitScroll=$("#con
  else if(page==="ranking")body=rankingPage();else if(page==="shop")body=shopPage();else if(page==="locker")body=lockerPage();else if(page==="rules")body=rulesPage();else if(page==="chat")body=chatPage();else if(page==="report-player")body=reportPage();else if(page==="moderation")body=moderationPage();
  else if(page==="tournaments"){const statusLabels={all:"Все",active:"Активные",completed:"Завершённые"};body=title("Турниры","Выбери турнир и открой его сетку.")+`<div class="status-tabs">${Object.entries(statusLabels).map(([v,label])=>btn(label,"status-filter",v,statusFilter===v?"primary":"secondary")).join("")}</div>`+kitFilters()+cards(visibleTournaments().filter(t=>(filter==="Все"||t.kit===filter)&&(statusFilter==="all"||(statusFilter==="active"?activeEvent(t):t.status===statusFilter))));}
  else if(["detail","bracket"].includes(page)&&selected&&!selectedEvent)body=(publicStatus==="loading"?loadingState("Загружаем выбранный турнир…"):title("Турнир недоступен","",btn("Все турниры","page","tournaments"))+'<div class="empty">Этот турнир пока не найден.</div>');else if(page==="detail")body=detail(t);else if(page==="bracket")body=bracket(t);else if(page==="account")body=account();else if(page==="admin")body=adminPage();else if(page==="edit-prizes")body=editPrizes(t);else if(page==="news"){page="home";return render();}
- clearCaptcha();const view=page+":"+String(["detail","bracket","edit-prizes"].includes(page)?selected||"":"");const animate=view!==lastRenderedView;lastRenderedView=view;$("#content").innerHTML='<div class="section'+(animate?' page-enter':'')+'">'+body+'</div>';hydratePlayerSkins();const kitRow=$("#content .kit-filters");if(kitRow)kitRow.scrollLeft=kitScroll;restoreBracketPosition();rememberView();syncCountdowns();setupCaptcha();loadPublicView();loadPrivateView();loadCommunityView();notifyNextOpponent();scheduleAccountRecovery();
+ clearCaptcha();const view=page+":"+String(["detail","bracket","edit-prizes"].includes(page)?selected||"":"");const animate=view!==lastRenderedView;lastRenderedView=view;const previousCosmetics=stashCosmeticModels();stopCosmeticPreviews();$("#content").innerHTML='<div class="section'+(animate?' page-enter':'')+'">'+body+'</div>';if(previousCosmetics.size&&["shop","locker"].includes(page))restoreCosmeticModels(previousCosmetics,previewLook());hydratePlayerSkins();syncCosmeticPreviews();const kitRow=$("#content .kit-filters");if(kitRow)kitRow.scrollLeft=kitScroll;restoreBracketPosition();rememberView();syncCountdowns();setupCaptcha();loadPublicView();loadPrivateView();loadCommunityView();notifyNextOpponent();scheduleAccountRecovery();
 }
 async function update(action,id){if(offline){if(action==="refresh"){location.reload();return}if(action==="page"&&["home","tournaments","bracket","news"].includes(id)){page=id;return}if(action==="filter"){filter=id;return}if(["detail","bracket"].includes(action)&&getT(id)){page=action;selected=id;return}return}if(action==="refresh")return;if(action==="confirm-report"){if(!admin()||privateStatus!=="ready"&&!demo)throw Error("Проверяем права и участие");const [mid,aa,bb]=id.split(":"),m=matches.find(x=>x.id===mid),a=Number(aa),b=Number(bb);if(!m||m.winner||getT(m.tournament_id)?.status!=="live")throw Error("Матч уже недоступен");const ag=scoreConsensus(m,reports.filter(r=>r.match_id===mid));if(!ag||ag.a!==a||ag.b!==b||entries.some(e=>own(e)&&[m.a,m.b].includes(e.id))&&!ag.both)throw Error("Заявленные результаты изменились. Обнови сетку.");if(demo)throw Error("Подтверждение заявки доступно в реальном турнире");await rpc("score",{p_match:mid,p_a:a,p_b:b});msg("Счёт подтверждён");return}if(!demo&&await authAction(action,id))return;if(!demo&&action.startsWith("team-")&&await updateTeam(action,id))return;if(action==="page"){page=id;window.scrollTo?.({top:0,behavior:"auto"});return}if(action==="filter"){filter=id;return}if(action==="detail"||action==="bracket"||action==="edit-prizes"){page=action;selected=id;window.scrollTo?.({top:0,behavior:"auto"});return}
  if(action==="logout"){if(!demo)await query(api.auth.signOut());user=null;role=null;profile=null;assurance=null;pendingFactor=null;recovery=false;page="home";return}
@@ -1519,9 +1528,9 @@ function drainSkinQueue(){
   image.onerror=()=>finish(false);image.src=entry.url;
  }
 }
-function hydratePlayerSkins(){
+function hydratePlayerSkins(root=document){
  if(typeof Image!=="function")return;
- for(const el of document.querySelectorAll("[data-player-skin]")){
+ for(const el of root.querySelectorAll("[data-player-skin]")){
   const nick=skinNick(el.dataset.playerSkin),key=nick.toLowerCase();
   let entry=npSkinCache.get(key);
   if(nick&&!entry){entry={status:"queued",url:skinSource(nick),legacy:false};npSkinCache.set(key,entry);npSkinQueue.push([key,entry])}
@@ -1806,12 +1815,14 @@ window.addEventListener?.("online",syncSharedState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSharedState()});
 
 const COMMUNITY_CATALOG=[["aura-emerald","Изумрудное сияние","aura",60,"#34d399"],["aura-violet","Аметистовое сияние","aura",80,"#a78bfa"],["aura-ember","Огненное сияние","aura",100,"#fb923c"],["aura-ice","Ледяное сияние","aura",120,"#60a5fa"],["aura-void","Космическое сияние","aura",180,"#7c3aed"],["hat-halo","Световое кольцо","head",100,"#facc15"],["hat-crown","Корона арены","head",220,"#fbbf24"],["hat-visor","Неоновый визор","head",130,"#22d3ee"],["hat-antenna","Кибер-антенны","head",160,"#f472b6"],["hat-circlet","Кристальный обруч","head",190,"#c4b5fd"],["back-cape","Плащ чемпиона","back",150,"#dc2626"],["back-ice","Ледяной плащ","back",180,"#38bdf8"],["back-wings","Крылья аврора","back",300,"#a78bfa"],["back-solar","Солнечные крылья","back",350,"#f59e0b"],["back-void","Плащ звёзд","back",260,"#6366f1"],["base-crystal","Кристальная подставка","base",90,"#c084fc"],["base-steel","Стальная платформа","base",70,"#94a3b8"],["base-gold","Золотая платформа","base",180,"#fbbf24"],["base-ocean","Океаническая платформа","base",110,"#06b6d4"],["base-rainbow","Радужное кольцо","base",240,"#e879f9"],["hat-santa","Новогодний колпак","head",160,"#e34846"],["hat-headphones","Наушники «Pulse»","head",180,"#79dae8"],["hat-beanie","Шапка «Снежный день»","head",125,"#e4ded2"],["hat-cap","Кепка NullPoints","head",145,"#9c8bff"],["body-hoodie","Худи NullPoints","body",220,"#8b72ed"],["body-winter","Зимний пуховик","body",260,"#81b7e9"],["body-varsity","Бомбер «Champion»","body",290,"#c64e56"],["body-tech","Технокуртка «Neon»","body",330,"#46dfca"],["body-coat","Пальто «Midnight»","body",310,"#7f83be"],["body-snow","Свитер «Snowfall»","body",190,"#eddcba"]], COMMUNITY_REWARDS={"match1":24,"match5":40,"match10":60,"match25":120,"match50":220,"match100":250,"win1":24,"win3":32,"win10":60,"win25":120,"win50":220,"win100":250,"event1":24,"event3":32,"event5":40,"event10":60,"podium1":24,"podium3":32,"podium5":40,"bronze1":24,"silver1":24,"gold1":24,"gold3":32,"gold5":40,"solo1":24,"solo5":40,"duo1":24,"duo5":40,"kitop":24,"kitbeast":24,"kitvanilla":24,"kituhc":24,"kitnpot":24,"kitsmp":24,"kitaxe":24,"kitspear":24,"clean1":24,"clean5":40,"versatile3":32,"versatile8":52}, COMMUNITY_RULES=[["Участие и регистрация",["Участие в турнирах бесплатно. Вступительные взносы, ставки и покупка шансов на победу запрещены.","Один игрок — один аккаунт. Не выдавай себя за другого участника и не передавай свой аккаунт.","Указывай корректный Minecraft-ник и принимай участие только от своего имени.","Команда 2×2 подтверждает состав до начала турнира; замены после жеребьёвки — только с разрешения администрации.","Подтверди готовность в установленное время. Если не успеваешь, заранее сообщи в чат турнира.","Не занимай несколько мест в одной сетке и не участвуй через дополнительные аккаунты."]],["Матчи и результаты",["Соблюдай формат, кит и количество раундов, указанные в карточке конкретного турнира.","Выбирайте сервер из разрешённого списка, согласуйте время и место матча в чате.","Не начинайте матч с неподтверждённым составом или изменёнными условиями.","При проблемах со связью, сервером или спорной ситуации остановите игру и вызовите администратора.","Отправляйте точный счёт в порядке сторон, указанном в сетке. Не выдавайте неподтверждённый счёт за окончательный.","Сохраняйте подтверждение итогов матча, если возник спор. Не публикуйте личные данные и закрытые переписки.","Преднамеренный проигрыш, договорные матчи, подставные соперники и манипуляции результатом запрещены.","Не мешайте чужим матчам, не провоцируйте задержки и не используйте ошибки сайта или сервера."]],["Честная игра",["Читы, запрещённые модификации, макросы и автоматизация, дающие преимущество, запрещены.","Нельзя использовать баги, эксплойты, запрещённые предметы или стороннюю помощь для получения преимущества.","При подозрении на нарушение обращайся к администрации и предоставляй только относящиеся к матчу сведения.","Проверка спорной игры проводится по правилам сервера и безопасным доказательствам. Никто не должен требовать пароль, код, приватные файлы или удалённый доступ к устройству.","Не пытайся обходить ограничения или наказания с помощью других аккаунтов."]],["Чаты и безопасность",["Общайся уважительно: запрещены оскорбления, травля, угрозы, дискриминация и преследование.","Не публикуй личные данные свои или чужие: адреса, номера телефонов, пароли, коды, документы и закрытые контакты.","Не размещай спам, мошеннические ссылки, неприемлемые материалы или рекламу без разрешения.","Чат матча предназначен для согласования игры; общий чат турнира — для обсуждения турнира.","Если нужна помощь, используй кнопку «Позвать администратора». Не отправляй личные данные в чат.","Пользуйся жалобой на игрока при нарушении правил. Заведомо ложные жалобы и злоупотребление жалобами запрещены.","При необходимости скрой сообщения игрока с помощью функции отключения его сообщений. Не отвечай на провокации."]],["Рейтинг, поинты и косметика",["Рейтинговые очки показывают результаты соревнований; косметические поинты — отдельная внутренняя награда.","Поинты начисляются за подтверждённые места в новых турнирах и открытые достижения; архивы без привязки к аккаунту не начисляются.","Поинты нельзя покупать за деньги, обменивать на деньги, передавать другим игрокам или использовать для ставок.","Косметические предметы украшают профиль на сайте и не дают преимущества в игре. Владелец и администраторы после подтверждения двухфакторной защиты получают косметику без списания поинтов.","Запрещены накрутка достижений, фиктивные матчи, использование ошибок магазина и обход ограничений.","Содержимое магазина и размеры наград объявляются заранее; полученные предметы привязаны к аккаунту."]],["Рассмотрение нарушений",["Администрация рассматривает жалобы и доказательства с учётом обстоятельств, а не только их количества.","Возможные меры: предупреждение, скрытие сообщения, ограничение доступа к чату, аннулирование результата или дисквалификация в соответствии с обстоятельствами.","Окончательный результат спорного матча определяется на основе подтверждённых сведений; администратор не должен единолично подтверждать собственный спорный матч.","Решение можно попросить пересмотреть через поддержку. Обращайся спокойно и указывай конкретный матч или нарушение.","При изменении правил новая редакция применяется к будущим событиям, если не требуется немедленно устранить проблему безопасности."]]], COMMUNITY_SLOTS={head:"Головные уборы",body:"Одежда",back:"Плащи и крылья",aura:"Частицы",base:"Подставки"}; 
-let communityOwner=null,communityWallet=null,communityWalletStatus="idle",walletLoading=false,walletTime=0,communityFilter="all",chatMid=null,chatResult=null,chatStatus="idle",chatKey="",chatBusy=false,chatError="",reportNick="",reportMessage=null,reportReturn=null,moderationData=null,moderationStatus="idle",moderationBusy=false,muteData=[],screenEpoch=0;
+let communityOwner=null,communityWallet=null,communityWalletStatus="idle",walletLoading=false,walletTime=0,walletAuthKey="",walletAuthEpoch=0,communityFilter="all",chatMid=null,chatResult=null,chatStatus="idle",chatKey="",chatBusy=false,chatError="",reportNick="",reportMessage=null,reportReturn=null,moderationData=null,moderationStatus="idle",moderationBusy=false,muteData=[],screenEpoch=0;
 function communityButton(label,cmd,fields={},cl="secondary"){
  return `<button type="button" class="${cl}" data-community="${esc(cmd)}"${Object.entries(fields).map(([k,v])=>` data-c-${k}="${esc(v??"")}"`).join("")}>${esc(label)}</button>`;
 }
 function communityReset(){
  const identity=user?.id||null;
+ const authKey=identity?identity+":"+String(role||"")+":"+String(assurance||""):"";
+ if(walletAuthKey!==authKey){walletAuthKey=authKey;walletAuthEpoch++;communityWallet=null;communityWalletStatus="idle";walletLoading=false;walletTime=0;}
  if(communityOwner===identity)return;
  communityOwner=identity;communityWallet=null;communityWalletStatus="idle";walletLoading=false;walletTime=0;chatResult=null;chatStatus="idle";chatKey="";chatBusy=false;chatError="";moderationData=null;moderationStatus="idle";moderationBusy=false;muteData=[];reportNick="";reportMessage=null;screenEpoch++;
 }
@@ -1956,7 +1967,8 @@ function wearMesh(id){
  }
  return a.join("");
 }
-function communityDecorHTML(items=communityWallet?.equipped||[]){return items.map(wearMesh).join("");}
+const npWearMeshCache=new Map();
+function communityDecorHTML(items=communityWallet?.equipped||[]){return items.map(id=>{if(!npWearMeshCache.has(id))npWearMeshCache.set(id,wearMesh(id));return npWearMeshCache.get(id);}).join("");}
 function wearStage(context,equipped,nick,skin,palette,slot="",tone="",active=false){
  const key=String(context),isCard=key.startsWith("cosmetic:");
  const yaw=isCard&&slot==="back"?-145:-22;
@@ -1965,18 +1977,122 @@ function wearStage(context,equipped,nick,skin,palette,slot="",tone="",active=fal
  const source=skin||(!nick?originalSkin(previewNick):"");
  return `<div class="np-model-stage" style="--preview-tone:${esc(color)}" data-item-slot="${esc(slot)}">${playerFigureHTML(previewNick,key,source,equipped,yaw)}${active?'<span class="np-equipped-badge">Надето</span>':""}<span class="np-stage-hint" aria-hidden="true"><span>↔</span> 360°</span></div>`;
 }
+let npPreviewState=null;
+function previewPlaceholder(id){
+ const item=COMMUNITY_CATALOG.find(x=>x[0]===id);return `<button type="button" class="np-preview-placeholder" data-np-preview-launch="${esc(id)}" aria-label="Показать 3D-модель: ${esc(item?.[1]||"Косметика")}"><span class="np-preview-cube" aria-hidden="true"></span><span>Показать 3D</span></button>`;
+}
 function cosmeticArt(item,active=false){
  const [id,label,slot,price,c]=item;
- const a=profile?.nick?getAppearance():{};
- return wearStage("cosmetic:"+id,[id],profile?.nick||"",a.skin||"",a.palette,slot,c,active);
+ return `<div class="np-model-stage" style="--preview-tone:${esc(c)}" data-item-slot="${esc(slot)}" data-np-preview="${esc(id)}">${previewPlaceholder(id)}${active?'<span class="np-equipped-badge">Надето</span>':""}<span class="np-stage-hint" aria-hidden="true"><span>↔</span> 360°</span></div>`;
 }
+function previewLook(){
+ const nick=profile?.nick||"",skin=nick?(getAppearance().skin||""):originalSkin("NPPreview");
+ return {nick,skin};
+}
+function previewSame(a,b){return !!a&&!!b&&a.nick===b.nick&&a.skin===b.skin;}
+function stashCosmeticModels(){
+ const models=new Map();
+ document.querySelectorAll("#content .np-model-stage[data-np-preview]").forEach(stage=>{
+  const model=stage.querySelector(".skin-model");
+  if(model&&stage._npLook)models.set(stage.dataset.npPreview,{model,look:stage._npLook});
+ });
+ return models;
+}
+function restoreCosmeticModels(models,look){
+ if(!models?.size)return;
+ document.querySelectorAll("#content .np-model-stage[data-np-preview]").forEach(stage=>{
+  const old=models.get(stage.dataset.npPreview);
+  if(!old||!previewSame(old.look,look))return;
+  stage.querySelector(".np-preview-placeholder")?.replaceWith(old.model);
+  stage._npLook=look;
+ });
+}
+function mountCosmeticModel(stage,look=previewLook()){
+ if(!stage?.isConnected||stage.querySelector(".skin-model"))return;
+ const item=COMMUNITY_CATALOG.find(x=>x[0]===stage.dataset.npPreview);if(!item)return;
+ const [id,,slot]=item,nick=look.nick||"NPPreview",yaw=slot==="back"?-145:-22;
+ const placeholder=stage.querySelector(".np-preview-placeholder");
+ if(!placeholder)return;
+ placeholder.insertAdjacentHTML("beforebegin",playerFigureHTML(nick,"cosmetic:"+id,look.skin,[id],yaw));
+ placeholder.remove();stage._npLook=look;
+ hydratePlayerSkins(stage);
+}
+function unmountCosmeticModel(stage){
+ const model=stage.querySelector(".skin-model");if(!model)return;
+ if(model.matches("[data-dragging]")||document.activeElement===model)return;
+ model.insertAdjacentHTML("beforebegin",previewPlaceholder(stage.dataset.npPreview));
+ model.remove();stage._npLook=null;
+}
+function stopCosmeticPreviews(){
+ if(!npPreviewState)return;
+ npPreviewState.observer?.disconnect();
+ npPreviewState.visibilityObserver?.disconnect();
+ if(npPreviewState.frame)cancelAnimationFrame(npPreviewState.frame);
+ npPreviewState=null;
+}
+function queueCosmeticModels(state){
+ if(npPreviewState!==state||state.frame)return;
+ state.frame=requestAnimationFrame(()=>{
+  state.frame=0;if(npPreviewState!==state||document.hidden)return;
+  // Build just one rig per frame so scrolling and taps do not wait on a long HTML parse.
+  const waiting=[...state.near].filter(stage=>stage.isConnected&&!stage.querySelector(".skin-model"));
+  if(!waiting.length)return;
+  const distance=stage=>{const r=stage.getBoundingClientRect();return Math.max(0,-r.bottom,r.top-window.innerHeight)*10+Math.abs((r.top+r.bottom)/2-window.innerHeight/2)};
+  waiting.sort((a,b)=>distance(a)-distance(b));
+  mountCosmeticModel(waiting[0],state.look);
+  if(waiting.length>1)queueCosmeticModels(state);
+ });
+}
+function syncCosmeticPreviews(){
+ stopCosmeticPreviews();
+ if(!["shop","locker"].includes(page))return;
+ const stages=[...document.querySelectorAll("#content .np-model-stage[data-np-preview]")];
+ if(!stages.length)return;
+ const state={stages,look:previewLook(),near:new Set(),frame:0,observer:null,visibilityObserver:null};npPreviewState=state;
+ if(typeof IntersectionObserver==="function"){
+  // Only cards in or immediately adjacent to the viewport acquire the expensive CSS 3D model.
+  state.observer=new IntersectionObserver(entries=>{
+   if(npPreviewState!==state)return;
+   for(const {target,isIntersecting} of entries){
+    if(isIntersecting){state.near.add(target);}
+    else{state.near.delete(target);unmountCosmeticModel(target);}
+   }
+   queueCosmeticModels(state);
+  },{root:null,rootMargin:"90px 0px",threshold:0});
+  // Preloaded, off-screen particle effects remain paused; no background animation.
+  state.visibilityObserver=new IntersectionObserver(entries=>{
+   if(npPreviewState!==state)return;
+   for(const {target,isIntersecting} of entries)target.dataset.npVisible=isIntersecting?"1":"0";
+  },{threshold:0});
+  stages.forEach(stage=>{stage.dataset.npVisible="0";state.observer.observe(stage);state.visibilityObserver.observe(stage);});
+ }else updateFallbackPreviews();
+}
+function updateFallbackPreviews(){
+ const state=npPreviewState;if(!state||state.observer)return;
+ for(const stage of state.stages){
+  const r=stage.getBoundingClientRect(),visible=r.bottom>0&&r.top<window.innerHeight;
+  stage.dataset.npVisible=visible?"1":"0";
+  if(r.bottom>=-90&&r.top<=window.innerHeight+90)state.near.add(stage);
+  else{state.near.delete(stage);unmountCosmeticModel(stage);}
+ }
+ queueCosmeticModels(state);
+}
+function handlePreviewLaunch(e){
+ const b=e.target.closest?.("[data-np-preview-launch]");if(!b)return;
+ e.preventDefault();const stage=b.closest("[data-np-preview]");if(!stage)return;
+ mountCosmeticModel(stage,npPreviewState?.look||previewLook());
+ stage.querySelector(".skin-model")?.focus({preventScroll:true});
+}
+window.addEventListener('scroll',updateFallbackPreviews,{passive:true});window.addEventListener('resize',updateFallbackPreviews,{passive:true});document.addEventListener('click',handlePreviewLaunch);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&npPreviewState)queueCosmeticModels(npPreviewState);});
+
 function lockerEquipped(){
  const eq=(communityWallet?.equipped||[]).map(id=>COMMUNITY_CATALOG.find(x=>x[0]===id)).filter(Boolean);
  return eq.length?`<div class="np-equipped-list">${eq.map(x=>`<span class="np-equipped-chip" style="--chip-color:${esc(x[4])}">${esc(x[1])}</span>`).join("")}</div>`:'<p class="muted">Пока ничего не надето.</p>';
 }
 function walletBalanceText(){return communityWalletStatus==="ready"?(communityWallet?.unlimited===true?"∞":Number(communityWallet?.balance||0).toLocaleString("ru-RU")):"—";}
 function walletSummary(){
- return `<div class="wallet-strip"><div><span class="sub">Баланс косметических поинтов${communityWallet?.unlimited===true?" · Администрация":""}</span><strong>${walletBalanceText()} <small>NP</small></strong></div><div class="btnrow">${communityButton("Обновить","wallet-refresh")}${page==="shop"?btn("Шкафчик","page","locker","primary"):btn("Магазин","page","shop","primary")}</div></div>`;
+ const requiresStaff2FA=staff()&&assurance!=="aal2";
+ return (requiresStaff2FA?`<div class="panel np-staff-wallet-notice"><div><h3>∞ NP для администратора</h3><p class="muted">Подтверди двухфакторную защиту в профиле. После этого косметика будет бесплатной.</p></div>${btn("Подтвердить 2FA","page","account","primary")}</div>`:"")+`<div class="wallet-strip"><div><span class="sub">Баланс косметических поинтов${communityWallet?.unlimited===true?" · Администрация":""}</span><strong>${walletBalanceText()} <small>NP</small></strong></div><div class="btnrow">${communityButton("Обновить","wallet-refresh")}${page==="shop"?btn("Шкафчик","page","locker","primary"):btn("Магазин","page","shop","primary")}</div></div>`;
 }
 function walletView(locker){
  const gate=communityGate();if(locker&&gate)return gate;
@@ -1985,13 +2101,13 @@ function walletView(locker){
  if(!locker)catalog.sort((a,b)=>{const index=x=>["body","head","back","aura","base"].indexOf(x[2]);return index(a)-index(b)||Number(b[0]==="hat-santa")-Number(a[0]==="hat-santa")});
  const appearance=locker?getAppearance():null;
  return (gate||walletSummary())+(locker?`<section class="panel locker-preview"><div class="np-locker-info"><h3>Твой образ</h3>${lockerEquipped()}<p class="muted">Поворачивай персонажа и сочетай одежду, головной убор, плащ, частицы и подставку.</p></div><div class="profile-figure locker-model">${wearStage("locker",equipped,profile?.nick,appearance.skin,appearance.palette)}</div></section>`:`<p class="np-shop-note">Поверни модель, чтобы рассмотреть предмет со всех сторон.</p>`)+`<div class="cosmetic-filter">${[["all","Все"],...Object.entries(COMMUNITY_SLOTS)].map(([key,l])=>communityButton(l,"cosmetic-filter",{value:key},communityFilter===key?"primary":"secondary")).join("")}</div>${communityWalletStatus==="error"&&communityReady()?'<div class="err">Не удалось загрузить баланс. Попробуй обновить.</div>':""}<div class="cosmetic-grid">${catalog.map(item=>{const [id,label,slot,price]=item,has=owned.includes(id),on=equipped.includes(id),cost=unlimited?0:price,buttonLabel=`Приобрести за ${cost} NP`;
- let action=on?communityButton("Снять","wallet-action",{value:id,action:"unequip"}):has?communityButton("Надеть","wallet-action",{value:id,action:"equip"},"primary"):locker?"":ready?communityButton(buttonLabel,"wallet-action",{value:id,action:"buy"},"primary"):!user?btn(buttonLabel,"page","account","primary"):`<button type="button" class="secondary" disabled>${esc(buttonLabel)}</button>`;
+ let action=on?communityButton("Снять","wallet-action",{value:id,action:"unequip"}):has?communityButton("Надеть","wallet-action",{value:id,action:"equip"},"primary"):locker?"":staff()&&assurance!=="aal2"?btn("Подтвердить 2FA","page","account","secondary"):ready?communityButton(buttonLabel,"wallet-action",{value:id,action:"buy"},"primary"):!user?btn(buttonLabel,"page","account","primary"):`<button type="button" class="secondary" disabled>${esc(buttonLabel)}</button>`;
  return `<article class="panel cosmetic-card">${cosmeticArt(item,on)}<div class="np-product-info"><span class="sub">${esc(COMMUNITY_SLOTS[slot])}</span><h3>${esc(label)}</h3><div class="np-price-line">${has?'<strong>В шкафчике</strong>':`<strong>${cost} NP</strong>${unlimited?`<del>${price} NP</del>`:""}`}</div></div>${action}</article>`}).join("")||'<div class="empty">В шкафчике пока нет предметов этой категории. Приобрети косметику в магазине за заработанные поинты.</div>'}</div>`;
 }
 function shopPage(){return title("Магазин","Одежда, головные уборы и эффекты для твоего профиля",btn("Шкафчик","page","locker"))+`<div id="community-wallet">${walletView(false)}</div><p class="sub">Никаких покупок за деньги, ставок или случайных наград. Предметы не меняют игровой скин в Minecraft.</p>`;}
 function lockerPage(){return title("Шкафчик","Настрой внешний вид своего профиля",btn("← Профиль","page","account"))+`<div id="community-wallet">${walletView(true)}</div>`;}
 function updateWalletUI(){
- const el=$("#community-wallet");if(el&&["shop","locker"].includes(page)){el.innerHTML=walletView(page==="locker");hydratePlayerSkins();}
+ const el=$("#community-wallet");if(el&&["shop","locker"].includes(page)){const old=stashCosmeticModels();stopCosmeticPreviews();el.innerHTML=walletView(page==="locker");if(old.size)restoreCosmeticModels(old,previewLook());hydratePlayerSkins(el);syncCosmeticPreviews();}
  const balance=$("#profile-wallet-balance");if(balance)balance.textContent=walletBalanceText()+" NP";
  const decorations=$("#profile-decorations");if(decorations)decorations.innerHTML=communityDecorHTML();
 }
@@ -2000,16 +2116,16 @@ async function loadWallet(force=false,action="state",item=null){
  if(walletLoading)return;
  if(!force&&communityWalletStatus==="ready"&&Date.now()-walletTime<30000)return;
  if(!force&&communityWalletStatus==="error")return;
- walletLoading=true;const actor=user.id,epoch=screenEpoch;
+ walletLoading=true;const actor=user.id,epoch=screenEpoch,walletEpoch=walletAuthEpoch;
  if(!communityWallet)communityWalletStatus="checking";
  try{const data=await readData("Косметические поинты",api.rpc("np_wallet",{p_action:action,p_item:item}));
- if(actor!==user?.id||epoch!==screenEpoch)return;
+ if(actor!==user?.id||epoch!==screenEpoch||walletEpoch!==walletAuthEpoch)return;
  const changed=communityWalletStatus!=="ready"||JSON.stringify(data)!==JSON.stringify(communityWallet);
  communityWallet=data;communityWalletStatus="ready";walletTime=Date.now();
  if(changed||force)updateWalletUI();
  if(action!=="state")msg(action==="buy"?"Предмет добавлен в шкафчик":action==="equip"?"Косметика надета":"Косметика снята");
- }catch(e){if(actor===user?.id&&epoch===screenEpoch){if(!communityWallet)communityWalletStatus="error";updateWalletUI();msg(e.message||"Не удалось выполнить действие",true);}}
- finally{if(actor===user?.id&&epoch===screenEpoch)walletLoading=false;}
+ }catch(e){if(actor===user?.id&&epoch===screenEpoch&&walletEpoch===walletAuthEpoch){if(!communityWallet)communityWalletStatus="error";updateWalletUI();msg(e.message||"Не удалось выполнить действие",true);}}
+ finally{if(actor===user?.id&&epoch===screenEpoch&&walletEpoch===walletAuthEpoch)walletLoading=false;}
 }
 function communityChatAvailable(t){
  return Boolean(!demo&&!offline&&t&&!archived(t)&&user&&(admin()||ownTournamentEntries(t).some(e=>["accepted","ready"].includes(e.state))));
@@ -2100,7 +2216,7 @@ function onCommunityClick(e){
  if(cmd==="report-back"){reportBack();return;}
  if(cmd==="cosmetic-filter"){communityFilter=d.cValue;updateWalletUI();return;}
  if(cmd==="wallet-refresh"){loadWallet(true);return;}
- if(cmd==="wallet-action"){if(d.cAction==="buy"){const c=COMMUNITY_CATALOG.find(x=>x[0]===d.cValue);if(!c||!window.confirm(`Приобрести «${c[1]}» за ${communityWallet?.unlimited===true?0:c[3]} NP?`))return;}loadWallet(true,d.cAction,d.cValue);return;}
+ if(cmd==="wallet-action"){if(d.cAction==="buy"){if(staff()&&assurance!=="aal2"){msg("Для бесплатной косметики подтверди 2FA в профиле.");navigate("page","account");return;}const c=COMMUNITY_CATALOG.find(x=>x[0]===d.cValue);if(!c||!window.confirm(`Приобрести «${c[1]}» за ${communityWallet?.unlimited===true?0:c[3]} NP?`))return;}loadWallet(true,d.cAction,d.cValue);return;}
  if(cmd==="chat-refresh"){fetchChat();return;}
  if(cmd==="chat-help"){fetchChat("help");return;}
  if(cmd==="chat-moderate"){if(d.cAction==="hide"&&!window.confirm("Скрыть это сообщение?"))return;fetchChat(d.cAction,null,d.cMessage);return;}
