@@ -1,5 +1,5 @@
 /* Only cache the public, static HTML shell. Never intercept Supabase or account requests. */
-const CACHE = "np-static-shell-v4";
+const CACHE = "np-static-shell-v5";
 const scopeURL = new URL(self.registration.scope);
 self.addEventListener("install", event => { self.skipWaiting(); });
 self.addEventListener("activate", event => {
@@ -25,5 +25,21 @@ self.addEventListener("fetch", event => {
       if (fallback) return fallback;
       throw error;
     }
+  })());
+});
+
+self.addEventListener("notificationclick", event => {
+  const id = event.notification.data?.tournamentId;
+  event.notification.close();
+  if (typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return;
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({type:"window",includeUncontrolled:true});
+    const client = windows.find(c=>{
+      const u=new URL(c.url);
+      return u.origin===scopeURL.origin&&(u.pathname===scopeURL.pathname||u.pathname===scopeURL.pathname+"index.html");
+    });
+    if(client){await client.focus();client.postMessage({type:"NP_OPEN_CHECKIN",id});return;}
+    const url=new URL(scopeURL.href);url.searchParams.set("np_checkin",id);
+    await self.clients.openWindow(url.href);
   })());
 });
