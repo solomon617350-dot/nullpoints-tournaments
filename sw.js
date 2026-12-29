@@ -1,5 +1,5 @@
 /* Only cache the public, static HTML shell. Never intercept Supabase or account requests. */
-const CACHE = "np-static-shell-v6";
+const CACHE = "np-static-shell-v7";
 const scopeURL = new URL(self.registration.scope);
 self.addEventListener("install", event => { self.skipWaiting(); });
 self.addEventListener("activate", event => {
@@ -11,7 +11,9 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request, url = new URL(request.url);
   if (request.method !== "GET" || request.mode !== "navigate" || url.origin !== scopeURL.origin ||
-      (url.pathname !== scopeURL.pathname && url.pathname !== scopeURL.pathname+"index.html") || url.search) return;
+      (url.pathname !== scopeURL.pathname && url.pathname !== scopeURL.pathname+"index.html")) return;
+  // Allow only public navigation parameters. Auth callbacks, password recovery, and cache-busting requests bypass this worker.
+  if ([...url.searchParams.keys()].some(key => !["np_page","np_event","np_view","np_checkin"].includes(key))) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
