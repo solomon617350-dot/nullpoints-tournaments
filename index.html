@@ -1050,13 +1050,13 @@ const archived=t=>archiveData[t?.archive_key||t?.id];
 const eventDate=t=>t.archive_date?new Date(t.archive_date+"T00:00:00Z").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}):t.starts_at?date(t.starts_at):"Дата уточняется";
 const redirectBase=()=>location.href.split(/[?#]/)[0];
 const captchaKey=()=>window.NP_CONFIG?.turnstileSiteKey||"";
-function authOptions(extra={}){if(captchaKey()&&!captchaToken)throw Error("Пройдите проверку, что вы не робот");return {...extra,...(captchaKey()?{captchaToken}: {})};}
+function authOptions(extra={}){if(captchaKey()&&!captchaToken)throw Error(captchaStatus==="domain"?"Проверка безопасности не настроена для этого адреса. Сообщи администрации (код 110200).":"Пройдите проверку, что вы не робот");return {...extra,...(captchaKey()?{captchaToken}: {})};}
 let captchaLoader,captchaEpoch=0,captchaStatus="idle",captchaTimer=null;
 function captchaHTML(){return captchaKey()?'<div class="np-captcha-wrap"><div id="np-captcha"></div><div class="np-captcha-status" role="status"><span data-captcha-copy>Загружаем проверку безопасности…</span><button type="button" class="secondary" data-action="captcha-retry" hidden>Повторить проверку</button></div></div>':"";}
 function syncCaptchaUI(){
  const copy=$("[data-captcha-copy]"),retry=$('[data-action="captcha-retry"]');if(!copy)return;
- const notes={idle:"Загружаем проверку безопасности…",loading:"Загружаем проверку безопасности…",verify:"Дождись проверки безопасности. Если появится окно, подтверди, что ты не робот.",ready:"Проверка безопасности пройдена.",expired:"Проверка устарела. Повтори её перед отправкой.",slow:"Проверка занимает больше времени. Можно повторить её.",error:"Не удалось загрузить проверку. Нажми «Повторить проверку». Если не поможет, открой сайт в обычном браузере и проверь интернет."};
- copy.textContent=notes[captchaStatus]||notes.verify;if(retry)retry.hidden=!["error","slow","expired"].includes(captchaStatus);
+ const notes={idle:"Загружаем проверку безопасности…",loading:"Загружаем проверку безопасности…",verify:"Дождись проверки безопасности. Если появится окно, подтверди, что ты не робот.",ready:"Проверка безопасности пройдена.",expired:"Проверка устарела. Повтори её перед отправкой.",slow:"Проверка занимает больше времени. Можно повторить её.",domain:"На этом адресе не настроена проверка безопасности. Вход и регистрация временно недоступны; сообщи администрации NullPoints (код 110200).",error:"Не удалось загрузить проверку. Нажми «Повторить проверку». Если не поможет, открой сайт в обычном браузере и проверь интернет."};
+ copy.textContent=notes[captchaStatus]||notes.verify;if(retry)retry.hidden=!["domain","error","slow","expired"].includes(captchaStatus);
 }
 function clearCaptcha(){captchaEpoch++;clearTimeout(captchaTimer);captchaTimer=null;captchaToken=null;captchaStatus="idle";if(captchaWidget!==null&&window.turnstile){try{window.turnstile.remove(captchaWidget)}catch{}}captchaWidget=null;}
 function captchaPending(epoch){
@@ -1070,7 +1070,7 @@ function setupCaptcha(){
  if(epoch!==captchaEpoch||host!==document.querySelector("#np-captcha"))return;
  if(!window.turnstile)throw Error("Captcha unavailable");captchaStatus="verify";syncCaptchaUI();
  const change=(state,token=null)=>{if(epoch!==captchaEpoch)return;captchaToken=token;captchaStatus=state;clearTimeout(captchaTimer);syncCaptchaUI();};
- captchaWidget=window.turnstile.render(host,{sitekey:captchaKey(),callback:token=>change("ready",token),"expired-callback":()=>change("expired"),"error-callback":()=>change("error")});
+ captchaWidget=window.turnstile.render(host,{sitekey:captchaKey(),callback:token=>change("ready",token),"expired-callback":()=>change("expired"),"error-callback":code=>{change(String(code)==="110200"?"domain":"error");}});
  }).catch(()=>{if(epoch!==captchaEpoch)return;clearTimeout(captchaTimer);captchaStatus="error";syncCaptchaUI();});
 }
 let authRequest="",authNotice="",authEmail="";
