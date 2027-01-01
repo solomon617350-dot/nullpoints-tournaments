@@ -758,8 +758,71 @@ body{background:radial-gradient(ellipse at 9% 0%,var(--accent-soft) 0%,transpare
 .np-slot-info{display:grid;gap:4px;padding:12px 15px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:11px;background:var(--panel);margin:8px 0 14px}.np-slot-info b{font-size:14px}.np-slot-info span{font-size:13px;color:var(--muted);line-height:1.45}
 
 .np-more-cosmetics{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.np-more-cosmetics button{min-width:170px}.np-resume{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.np-resume h3{margin:0 0 4px}.np-share-button{margin-left:auto}.launch-my-events .listline{gap:12px}.launch-my-events .listline>div{min-width:0;overflow-wrap:anywhere}.launch-my-events .listline button{flex-shrink:0}@media(max-width:520px){.np-share-button{margin-left:0}.np-resume button{width:100%}.launch-my-events .listline{align-items:flex-start;flex-direction:column}.launch-my-events .listline button{width:100%}.np-more-cosmetics button{width:100%}}
-</style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script></head><body>
-<header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="ranking" title="Рейтинг игроков">Рейтинг</button><button data-page="shop">Магазин</button><button data-page="rules">Правила</button><button data-page="account" id="account">Профиль</button></nav><div class="account"><button type="button" id="np-reminder-bell" class="np-reminder-bell" data-np-reminder="toggle" aria-label="Уведомления" aria-expanded="false" aria-controls="np-reminder-panel" hidden><span aria-hidden="true">🔔</span><span data-np-count hidden></span></button><button type="button" class="directory-nav" data-page="players" aria-label="Поиск игроков" title="Поиск игроков"><span class="directory-nav-icon" aria-hidden="true"></span></button><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button></div></div></header>
+
+/* NullPoints navigation refresh — player identity, calm surfaces, responsive spacing. */
+:root{--np-header: #fff;--np-header-fg: #20212b;--np-nav-surface:#f4f3f8}
+:root[data-theme=dark]{--np-header:#121119;--np-header-fg:#f6f3fc;--np-nav-surface:#1b1924;--bg:#100f16;--surface:#181720;--panel:#181720;--raised:#201e2a;--line:#312e3d;--soft:#252331;--muted:#a9a6b8}
+body{background:radial-gradient(ellipse at 9% 0%,color-mix(in srgb,var(--accent-soft) 45%,transparent),transparent 30%),var(--bg);background-attachment:fixed}
+.top{min-height:0;height:auto;background:var(--np-header);border-bottom:1px solid var(--line);box-shadow:none;backdrop-filter:none}
+.top .topin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;gap:14px;min-height:74px;padding-top:7px;padding-bottom:7px;align-items:center}
+.top .brand{display:flex;flex-direction:column;justify-content:center;line-height:1.04;font-size:23px;letter-spacing:-1px;color:var(--np-header-fg)}
+.top .brand small{font-size:9px;letter-spacing:1.75px;margin-top:5px;font-weight:750;color:var(--accent)}
+.top .nav{display:flex!important;justify-content:center;align-items:center;gap:4px;width:auto;min-width:0;grid-column:auto;grid-row:auto;order:0;padding:4px;overflow:visible;border-radius:12px;background:var(--np-nav-surface)}
+.top .nav button{min-width:0;padding:10px 12px;white-space:nowrap;line-height:1.25;font-size:13px;font-weight:700;border-radius:8px;transition:background .16s,color .16s}
+.top .nav button.active{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px #0001}
+.topin>.account{grid-column:auto;grid-row:auto;justify-self:end;display:flex;flex-wrap:nowrap;align-items:center;gap:7px}
+.topin>.account .directory-nav,.topin>.account .theme-toggle,.topin>.account .np-reminder-bell{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:11px}
+.topin>.account .directory-nav:hover,.topin>.account .directory-nav.active,.topin>.account .theme-toggle:hover,.topin>.account .np-reminder-bell:hover,.topin>.account .np-reminder-bell[aria-expanded=true]{background:var(--accent-soft);color:var(--accent);border-color:transparent;transform:none}
+.topin>.account .np-profile-nav{padding:0 11px 0 0;display:flex;align-items:center;gap:9px;min-height:56px;max-width:184px;min-width:112px;border-radius:13px;border:1px solid var(--line);background:var(--raised);color:var(--ink);text-align:left;overflow:hidden;flex-shrink:0;transition:border-color .15s,background .15s}
+.topin>.account .np-profile-nav:hover,.topin>.account .np-profile-nav.active{border-color:var(--accent);background:var(--accent-soft)}
+.np-profile-avatar{height:54px;width:58px;flex:0 0 58px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--nav-profile-tone,var(--accent)) 29%,transparent),transparent 76%)}
+.np-profile-avatar .np-nav-skin{position:absolute;inset:0;display:block;perspective:400px;pointer-events:none}
+.np-profile-avatar .np-nav-skin .voxel-object{position:absolute;left:calc(50% - 23px);top:9px;scale:1.05;transform-origin:50% 0;transform:rotateX(-8deg) rotateY(-16deg);animation:none;transition:none}
+.np-profile-avatar .np-profile-guest{position:relative;width:28px;height:30px;color:var(--muted)}
+.np-profile-guest:before{content:"";position:absolute;left:8px;top:1px;width:11px;height:11px;border:2px solid currentColor;border-radius:50%}
+.np-profile-guest:after{content:"";position:absolute;bottom:2px;left:3px;width:22px;height:12px;border:2px solid currentColor;border-radius:13px 13px 4px 4px}
+.np-profile-label{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.np-profile-label b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-profile-label small{font-size:11px;color:var(--muted);margin-top:4px}
+.top :is(button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card,.stat,.panel{box-shadow:0 3px 14px #0000000a}
+:root[data-theme=dark] .card,:root[data-theme=dark] .stat,:root[data-theme=dark] .panel{box-shadow:none}
+.rank-table .rank-row:not(.head-row){border:1px solid var(--line);border-radius:12px;background:var(--raised);padding:11px 12px;min-height:62px;margin-top:7px}
+.rank-table .head-row{padding-inline:12px}
+.rank-table .rank-name .skin-avatar{width:37px;height:37px;flex:0 0 37px;border-radius:8px}
+.rank-table .rank-row:nth-of-type(even):not(.head-row){background:var(--surface)}
+.directory-card{border-radius:14px;box-shadow:none}
+@media(max-width:1060px){
+ .top .topin{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 10px;padding-top:8px;padding-bottom:8px;min-height:0}
+ .top .nav{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;max-width:none;width:100%}
+ .top .nav button{padding:11px 5px}
+ .topin>.account{grid-column:2;grid-row:1}
+}
+@media(max-width:520px){
+ .top .topin{gap:7px 6px;padding-inline:12px;padding-top:6px;padding-bottom:6px}
+ .top .brand{font-size:20px;letter-spacing:-.7px}
+ .top .brand small{font-size:8px;letter-spacing:1.35px;margin-top:4px}
+ .topin>.account{gap:3px}
+ .topin>.account .directory-nav,.topin>.account .theme-toggle,.topin>.account .np-reminder-bell{width:39px;min-width:39px;height:44px;min-height:44px}
+ .topin>.account .np-profile-nav{min-width:54px;max-width:54px;min-height:54px;padding:0;gap:0;border-radius:12px}
+ .np-profile-avatar{width:52px;flex:0 0 52px;height:52px}
+ .np-profile-label{display:none}
+ .top .nav button{padding:10px 2px;font-size:12px}
+ .rank-table .rank-row:not(.head-row){padding:9px 7px;min-height:57px}
+ .rank-table .head-row{padding-inline:7px}
+ .rank-table .rank-name .skin-avatar{width:32px;height:32px;flex:0 0 32px}
+}
+@media(max-width:350px){
+ .top .topin{padding-inline:10px;gap:5px 4px}
+ .top .brand{font-size:18px}
+ .topin>.account{gap:2px}
+ .topin>.account .directory-nav,.topin>.account .theme-toggle,.topin>.account .np-reminder-bell{width:35px;min-width:35px}
+ .top .nav{gap:1px;padding:3px}
+ .top .nav button{font-size:11px;padding:10px 1px}
+}
+@media(prefers-reduced-motion:reduce){.top .nav button,.topin>.account .np-profile-nav{transition:none}}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark"}</script></head><body>
+<header class="top"><div class="shell topin"><button class="brand" data-page="home" aria-label="NullPoints — на главную">NullPoints<small>TOURNAMENTS</small></button><nav class="nav" id="nav" aria-label="Навигация"><button data-page="home">Главная</button><button data-page="tournaments">Турниры</button><button data-page="ranking" title="Рейтинг игроков">Рейтинг</button><button data-page="shop">Магазин</button><button data-page="rules">Правила</button></nav><div class="account"><button type="button" id="np-reminder-bell" class="np-reminder-bell" data-np-reminder="toggle" aria-label="Уведомления" aria-expanded="false" aria-controls="np-reminder-panel" hidden><span aria-hidden="true">🔔</span><span data-np-count hidden></span></button><button type="button" class="directory-nav" data-page="players" aria-label="Поиск игроков" title="Поиск игроков"><span class="directory-nav-icon" aria-hidden="true"></span></button><button type="button" class="theme-toggle" id="theme-toggle" title="Переключить цвет сайта" aria-label="Тёмная тема" aria-pressed="false"><span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☀</span></button><button type="button" class="np-profile-nav" data-page="account" id="account" aria-label="Войти в профиль" title="Войти в профиль"><span class="np-profile-avatar" aria-hidden="true"><span class="np-profile-guest"></span></span><span class="np-profile-label"><b>Войти</b><small>Профиль</small></span></button></div></div></header>
 <main class="shell">
 <div class="mode" id="mode" role="status" hidden></div><div id="alert" role="status" aria-live="polite" aria-atomic="true"></div><section class="np-reminder-box" id="np-reminder-urgent" aria-label="Подтверждение готовности" aria-live="polite" hidden></section><section class="np-reminder-box" id="np-reminder-panel" aria-label="Уведомления" hidden></section><section id="content"><div class="panel"><h3>Загрузка NullPoints…</h3><p class="muted">Устанавливаем соединение с базой.</p></div></section><noscript><div class="err">Включите JavaScript в браузере.</div></noscript>
 <footer class="footer"><span>NullPoints Tournaments · Minecraft</span><div class="footer-actions"><button type="button" class="footer-help" data-page="guide">Как участвовать</button><button type="button" class="footer-help" data-action="refresh-shell">Обновить сайт</button></div><span>Честная игра · Без взносов и ставок</span></footer>
@@ -1118,7 +1181,7 @@ document.addEventListener("pointerdown",e=>{if(e.target.closest?.("#content"))co
 function endContentPointer(e){if(contentPointer!==e.pointerId)return;contentPointer=null;setTimeout(()=>{if((interactionRedraw||sharedRenderPending)&&!busy&&!editingForm()){interactionRedraw=sharedRenderPending=false;render()}},100)}
 document.addEventListener("pointerup",endContentPointer,true);
 document.addEventListener("pointercancel",endContentPointer,true);
-function redrawAccount(){redrawSections(["home","account","admin","detail","bracket","shop","locker","chat","report-player","moderation","players"]);scheduleAccountRecovery();}
+function redrawAccount(){redrawSections(["home","account","admin","detail","bracket","shop","locker","chat","report-player","moderation","players","ranking","rules","guide"]);scheduleAccountRecovery();}
 async function loadAuthState(){
  const stamp=++authEpoch, identity=user?.id;resetTeams();resetBadgeState();
  if(!identity){profile=null;role=null;assurance=null;mfaFactors=[];pendingFactor=null;entries=[];reports=[];audit=[];authStatus=profileStatus=mfaStatus=privateStatus=reportsStatus=auditStatus="ready";return}
@@ -1137,7 +1200,7 @@ function loadPrivateView(){
  const task=(name,q,ok,failed,sections)=>readData(name,q).then(v=>{if(same()){ok(v);redrawSections(sections)}}).catch(e=>{if(same()){failed();redrawSections(sections)}console.warn("NullPoints account data:",e?.message)});
  if(staff()&&assurance!=="aal2"&&mfaStatus==="idle"&&["account","admin"].includes(page)){
  mfaStatus="checking";task("Настройки 2FA",api.auth.mfa.listFactors(),v=>{mfaFactors=v.totp||[];mfaStatus="ready"},()=>{mfaFactors=[];mfaStatus="error"},["account","admin"]);}
- if(profileStatus==="idle"&&["home","account","detail","shop","locker","chat","report-player","moderation","players"].includes(page)){
+ if(profileStatus==="idle"){
  profileStatus="checking";task("Игровой профиль",api.from("np_profiles").select("*").eq("id",identity).maybeSingle(),v=>{profile=v;profileStatus="ready"},()=>{profileStatus="error"},["home","account","detail","shop","locker","chat","report-player","moderation","players"]);}
  if(profileStatus==="ready"&&profile?.nick&&teamStatus==="idle"&&["account","detail"].includes(page)){
  teamStatus="checking";task("Команды",api.rpc("np_team_action",{p_action:"list"}),v=>{myTeams=Array.isArray(v)?v:[];teamStatus="ready"},()=>{myTeams=[];teamStatus="error"},["account","detail"]);}
@@ -1479,7 +1542,7 @@ async function submit(form,formType=form.dataset.form){if(offline||(!demo&&!remo
  if(type==="announce"){if(!admin())throw Error("Недостаточно прав");if(demo){db.news.unshift({id:crypto.randomUUID(),title:f.title,body:f.body});save()}else await rpc("announce",{p_title:f.title,p_body:f.body});msg("Анонс опубликован");return}
  if(type==="score"||type==="report"){const a=Number(f.a),b=Number(f.b);if(a===b||!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>99||b>99)throw Error("Введите корректный счёт");if(demo){let m=db.matches.find(x=>x.id===id);if(!m||m.winner||!m.a||!m.b)throw Error("Матч недоступен");if(type==="report"){db.reports=db.reports.filter(x=>x.match_id!==id||x.reporter!==user.id);db.reports.push({match_id:id,reporter:user.id,score_a:a,score_b:b})}else{if(!admin())throw Error("Недостаточно прав");let max=Math.max(...db.matches.filter(x=>x.tournament_id===m.tournament_id).map(x=>x.round));m.winner=a>b?m.a:m.b;m.score_a=a;m.score_b=b;let wn=a>b?m.a_name:m.b_name,l=a>b?m.b:m.a,ln=a>b?m.b_name:m.a_name;if(m.round>0&&m.round<max){let next=db.matches.find(x=>x.tournament_id===m.tournament_id&&x.round===m.round+1&&x.slot===Math.ceil(m.slot/2)),side=m.slot%2?"a":"b";next[side]=m.winner;next[side+"_name"]=wn;if(m.round===max-1){let bronze=db.matches.find(x=>x.tournament_id===m.tournament_id&&x.round===0);if(bronze){bronze[side]=l;bronze[side+"_name"]=ln}}}if(db.matches.filter(x=>x.tournament_id===m.tournament_id).every(x=>x.winner))getT(m.tournament_id).status="completed"}save()}else await rpc(type,{p_match:id,p_a:a,p_b:b,...(type==="report"?{p_note:""}:{})});msg(type==="report"?"Счёт отправлен на проверку":"Счёт подтверждён");}
 }
-function updateNav(){const tab=["detail","bracket","tournaments","chat"].includes(page)?"tournaments":["account","admin","edit-prizes","locker","moderation","report-player"].includes(page)?"account":["ranking","shop","rules","players"].includes(page)?page:"home";document.querySelectorAll("#nav [data-page],.directory-nav[data-page]").forEach(b=>{const active=b.dataset.page===tab;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+function updateNav(){const tab=["detail","bracket","tournaments","chat"].includes(page)?"tournaments":["account","admin","edit-prizes","locker","moderation","report-player"].includes(page)?"account":["ranking","shop","rules","players"].includes(page)?page:"home";document.querySelectorAll("#nav [data-page],.directory-nav[data-page],.np-profile-nav[data-page]").forEach(b=>{const active=b.dataset.page===tab;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});syncHeaderProfile();}
 async function retryPublic(){if(offline){location.reload();return}if(!remoteReady||demo)return;await refreshPublic();if(!busy&&!editingForm()&&!guestAuthFormVisible()&&page!=="edit-prizes")render();else showMode();}
 async function run(fn,kind="data"){if(offline){try{await fn();render()}catch(e){console.warn("Archive display error",e)}return}if(!demo&&(!remoteReady||sessionStatus!=="ready")){msg("База данных или сессия пока недоступны.",true);return;}if(busy){msg("Операция ещё выполняется. Подождите.");return;}if(!demo&&kind==="data"&&publicStatus!=="ready"){msg("Сначала обновите данные турниров.",true);return;}busy=true;msg("Обращаемся к базе данных…");try{await fn();if(demo){await refresh();render();}else if(kind==="auth"||kind==="account"){const p=loadAuthState();if(user)render();await p;render();}else if(kind==="mfa-enroll"){render();}else{await refresh();render();}if($("#alert").textContent.includes("Обращаемся к базе данных"))msg("");}catch(e){msg(e.message||"Не удалось выполнить действие",true);if(!demo&&/Все места уже подтверждены/.test(String(e?.message||""))){countsStatus="idle";countsKnown=false;loadPublicView();}}finally{busy=false;updateNav();refreshReminders(true);}}
 function navigate(action,id){const oldPage=page,oldSelected=selected;if(action==="page"){if(!["home","tournaments","account","admin","ranking","shop","locker","rules","moderation","players","guide"].includes(id))return;if(id==="admin"&&!staff()||id==="moderation"&&!admin())return;if(id==="account"&&oldPage==="detail"&&(!user||!profile?.nick))rememberResumeTournament(oldSelected);if(id==="players")directoryEnter();if(["shop","locker"].includes(id)&&id!==page){communityFilter="all";cosmeticLimit=12;}if(id==="tournaments"&&page!=="tournaments"){filter="Все";statusFilter="all"}page=id;}else if(action==="filter"){if(!["Все",...kits].includes(id))return;filter=id;}else if(action==="status-filter"){if(!["all","active","completed"].includes(id))return;statusFilter=id;}else if(action==="auth-mode"){if(offline||demo||user||sessionStatus!=="ready"||authRequest||!["login","signup","reset","verify-email"].includes(id)||(id==="signup"&&!registrationEnabled))return;const currentEmail=$("#content form[data-form] input[name=email]");if(currentEmail?.value)authEmail=currentEmail.value.trim();authMode=id;page="account";}else if(["detail","bracket","edit-prizes"].includes(action)){if(!publicTournament(getT(id))||action==="edit-prizes"&&(!admin()||offline))return;page=action;selected=id;if(action==="detail"&&user&&profile?.nick){try{if(getT(sessionStorage.getItem("np-resume-event"))?.id===id)clearResumeTournament()}catch{}}}else return;msg("");render();if(!["filter","status-filter"].includes(action)&&(action!=="auth-mode"||oldPage!==page))recordPublicRoute(oldPage,oldSelected);if(!["filter","status-filter"].includes(action))window.scrollTo?.({top:0,behavior:"auto"});}
@@ -1541,7 +1604,7 @@ function currentLook(){const identity=user?.id||null;if(lookState.owner!==identi
 function getAppearance(){return currentLook().value||localAppearance()}
 function acceptAppearance(state,p){if(state!==currentLook()||!user||state.owner!==user.id)return false;const before=getAppearance(),next=normalAppearance(p);state.value=next;state.loaded=true;try{localStorage.setItem(appearanceKey(state.owner),JSON.stringify(next))}catch{}if(before.palette!==next.palette||before.skin!==next.skin)redrawAppearance();return true}
 async function loadAppearance(force=false){
- if(demo||offline||!remoteReady||!user||authStatus!=="ready"||profileStatus!=="ready"||!profile?.nick||!["account","locker","shop"].includes(page))return;
+ if(demo||offline||!remoteReady||!user||authStatus!=="ready"||profileStatus!=="ready"||!profile?.nick)return;
  const state=currentLook();if(state.reading||state.writing||(!force&&(state.loaded||Date.now()-state.lastAttempt<3000)))return;
  state.reading=true;state.lastAttempt=Date.now();const revision=state.revision;
  const fresh=()=>state===currentLook()&&state.revision===revision&&!state.writing;
@@ -1573,7 +1636,7 @@ const skinUV={
 };
 function skinBlock(kind){return '<span class="voxel-part voxel-'+kind+'">'+["front","back","left","right","top","bottom"].map((face,i)=>{const [x,y,w,h]=skinUV[kind][i];return '<span class="voxel-face voxel-'+face+'" style="--texture-size:'+(6400/w)+'% '+(6400/h)+'%;--texture-position:'+(100*x/(64-w))+'% '+(100*y/(64-h))+'%">'+(kind==="head"&&face==="front"?"<i></i><i></i>":"")+'</span>'}).join("")+"</span>"}
 function profileBanner(){const a=getAppearance(),nick=profile?.nick||"Игровой профиль";return `<section class="profile-custom" data-palette="${a.palette}"><div class="profile-side"><span class="profile-role">${role==="owner"?"Владелец · игрок":admin()?"Администратор":staff()?"Требуется 2FA":"Игрок NullPoints"}</span><h2>${esc(nick)}</h2><p>Личный профиль</p><span class="profile-label">Цвет оформления</span><div class="palette-picker">${Object.entries(profilePalettes).map(([v,p])=>`<button type="button" data-profile-color="${v}" style="--swatch:${p.color}" aria-pressed="${v===a.palette}" aria-label="${p.label}" title="${p.label}">${v===a.palette?"✓":""}</button>`).join("")}</div><div class="profile-actions">${staff()?btn("Админ-панель →","page","admin","primary"):""}${role==="owner"?btn("Играть в турнирах","page","tournaments"):""}<label class="skin-upload">Загрузить скин<input type="file" accept="image/png" aria-label="Загрузить собственный PNG-скин 64 на 64" data-skin-upload></label>${a.skin?'<button class="secondary" type="button" data-reset-skin>Сбросить скин</button>':""}</div><p style="font-size:11px;margin:9px 0 0">Скин подбирается по Minecraft-нику. Свой PNG и цвет сохраняются в аккаунте и доступны на других устройствах.</p></div><div class="profile-figure">${wearStage("profile",communityWallet?.equipped||[],profile?.nick,a.skin,a.palette)}<div class="profile-wardrobe"><strong id="profile-wallet-balance">${walletBalanceText()+" NP"}</strong>${btn("Шкафчик","page","locker")}${btn("Магазин","page","shop")}</div></div></section>`;}
-function redrawAppearance(){if(["locker","shop"].includes(page)){updateWalletUI();return;}if(page!=="account"||!profile?.nick)return;const el=$("#content .profile-custom");if(el){const parent=el.parentElement;el.outerHTML=profileBanner();hydratePlayerSkins(parent||document)}}
+function redrawAppearance(){syncHeaderProfile();if(["locker","shop"].includes(page)){updateWalletUI();return;}if(page!=="account"||!profile?.nick)return;const el=$("#content .profile-custom");if(el){const parent=el.parentElement;el.outerHTML=profileBanner();hydratePlayerSkins(parent||document)}}
 async function uploadSkin(file){if(!user||!file)return;const identity=user.id;if(file.type!=="image/png"||file.size>512000){msg("Выбери PNG-скин размером до 500 КБ",true);return}let url;try{url=URL.createObjectURL(file);const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});if(img.naturalWidth!==64||img.naturalHeight!==64)throw Error("Нужен скин PNG 64×64");if(user?.id!==identity)return;const canvas=document.createElement("canvas");canvas.width=canvas.height=64;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0);if(await saveAppearance({skin:canvas.toDataURL("image/png")})){msg("Скин сохранён в аккаунте")}}catch(e){if(user?.id===identity)msg(e.message||"Не удалось открыть скин",true)}finally{if(url)URL.revokeObjectURL(url)}}
 
 function rankNicknames(label){return String(label||"").split(/\s*\+\s*/).filter(n=>/^[A-Za-z0-9_]{3,16}$/.test(n))}
@@ -1640,6 +1703,36 @@ function playerFigureHTML(nick,context,custom="",cosmetics=[],initialYaw=-14){
  if(!playerSkinMesh)playerSkinMesh=Object.keys(skinUV).map(k=>playerSkinBlock(k)+(k==="head"?"":playerSkinBlock(k,true))).join("");
  const manual=typeof custom==="string"&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(custom);
  return '<button class="voxel-spin skin-model" type="button" data-medal-spin data-award-key="'+esc(key)+'" data-yaw="'+yaw+'" '+(manual?'data-skin-ready data-skin-status="custom"':'data-player-skin="'+esc(name)+'"')+' style="--yaw:'+yaw+'deg'+(manual?';--skin-image:url('+custom+')':'')+'" aria-label="'+esc(context==="profile"?"Повернуть 3D-аватар":"Повернуть скин: "+String(nick||"Игрок"))+'"><span class="voxel-object" aria-hidden="true">'+playerSkinMesh+(cosmetics.length||context==="profile"||context==="locker"?'<span class="np-cosmetic-mesh"'+(context==="profile"?' id="profile-decorations"':'')+'>'+communityDecorHTML(cosmetics)+'</span>':'')+'</span></button>'
+}
+
+/* A static, lightweight bust uses the same skin atlas and fallback as the player pages.
+   Only mount the mesh again when the active identity or appearance actually changes. */
+let headerProfileSnapshot=null,headerBustMesh="";
+function syncHeaderProfile(){
+ const b=$("#account"),avatar=b?.querySelector(".np-profile-avatar");
+ if(!avatar)return;
+ const nick=user?skinNick(profile?.nick):"",auth=!!user,look=nick?getAppearance():null,custom=look?.skin||"",palette=look?.palette||"amethyst";
+ const label=nick||(!auth?"Войти":"Профиль");
+ const title=nick?"Открыть профиль: "+nick:auth?"Открыть профиль":"Войти в профиль";
+ b.setAttribute("aria-label",title);b.title=title;
+ b.querySelector(".np-profile-label b").textContent=label;
+ b.querySelector(".np-profile-label small").textContent=nick?"Мой профиль":auth?"Настройки":"Профиль";
+ const changed=!headerProfileSnapshot||headerProfileSnapshot.id!==user?.id||headerProfileSnapshot.nick!==nick||headerProfileSnapshot.custom!==custom||headerProfileSnapshot.palette!==palette;
+ if(changed){
+  headerProfileSnapshot={id:user?.id,nick,custom,palette};
+  avatar.style.setProperty("--nav-profile-tone",profilePalettes[palette].color);
+  if(!nick){avatar.innerHTML='<span class="np-profile-guest"></span>';}
+  else {
+   if(!headerBustMesh)headerBustMesh=["head","torso","arm-left","arm-right"].map(k=>playerSkinBlock(k)+(k==="head"?"":playerSkinBlock(k,true))).join("");
+   const skin=document.createElement("span");skin.className="skin-model np-nav-skin";
+   if(custom){skin.setAttribute("data-skin-ready","");skin.dataset.skinStatus="custom";skin.style.setProperty("--skin-image",'url("'+custom+'")');}
+   else skin.dataset.playerSkin=nick;
+   skin.innerHTML='<span class="voxel-object">'+headerBustMesh+'</span>';
+   avatar.replaceChildren(skin);
+   if(!custom)hydratePlayerSkins(avatar);
+  }
+ }
+ if(nick)loadAppearance();
 }
 function playerFaceHTML(nick){return '<span class="skin-avatar" data-player-skin="'+esc(skinNick(nick))+'" aria-hidden="true"></span>'}
 function paintPlayerSkin(el,entry){
